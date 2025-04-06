@@ -23,7 +23,7 @@ include .env
 ## Sets up environment when env needs updating
 .PHONY: setup-env              ## I need this to be run multiple times, potentially
 setup-env:
-	@export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env)
+	@export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env) > /dev/null 2>&1
 
 ## Kubernetes
 K8S_NAMESPACE=ccf
@@ -33,7 +33,7 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check: setup-env docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
+demo-go-check: setup-env check-tools docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
 demo-restart:  demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
 demo-destroy:  demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
 demo-up:       demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
@@ -72,6 +72,11 @@ load-catalogs:                               ## Load in the catalogs for the dem
 	@echo "... done"
 
 ## PRE-FLIGHT CHECKS
+check-tools:                               # Checks that needed programs are available
+	@if ! command -v jq &>/dev/null; then echo "❌ ERROR: jq must be installed."; exit 1; fi
+	@if ! command -v aws &>/dev/null; then echo "❌ ERROR: aws must be installed."; exit 1; fi
+	@if ! command -v az &>/dev/null; then echo "❌ ERROR: az must be installed."; exit 1; fi
+
 docker-check:                                # Check docker command works
 	@echo "================================================================================"
 	@echo "Checking compose command: $$COMPOSE_COMMAND"
@@ -147,10 +152,6 @@ azure-create-service-principal: azure-init-env azure-check-subscription-id setup
 	@./scripts/azure-create-service-principal.sh
 	@echo "... done"
 
-azure-login: azure-check-creds             ## Log in to Azure, using already-setup creds in env
-	# BUG? Sometimes I get this error here, but I don't know why: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app '3b3d5734-f0e8-4ba9-a3d8-9e16eab863cb'. Trace ID: 1c15b796-6739-4b3f-a90e-430644694e00 Correlation ID: 93ea3d47-9a6e-454e-a0f2-96de10550eab Timestamp: 2025-04-06 13:06:26Z
-	az login --service-principal --username "$(AZURE_CLIENT_ID)" --password "$(AZURE_CLIENT_SECRET)" --tenant "$(AZURE_TENANT_ID)"
-
 minikube-check-tools:                        ## Check tools are available for running kube locally
 	@if ! command -v minikube &>/dev/null || ! command -v kubectl &>/dev/null; then \
 		echo "❌ ERROR: Both minikube and kubectl must be installed."; \
@@ -186,14 +187,14 @@ aws-tf-destroy: aws-check-creds              ## Destroy Terraform for aws
 	fi
 
 ## Azure TF
-azure-tf: azure-login  ## Set up Terraform for Azure
+azure-tf: setup-env  ## Set up Terraform for Azure
 	@pushd ./terraform/azure && \
 	terraform init -input=false && \
 	terraform plan -input=false -var "subscription_id=${AZURE_SUBSCRIPTION_ID}" -var "tenant_id=${AZURE_TENANT_ID}" -out tfplan && \
 	terraform apply -auto-approve tfplan; \
 	popd
 
-azure-tf-destroy: azure-login
+azure-tf-destroy: setup-env
 	@pushd ./terraform/azure && terraform init; \
 	if [ $$? -ne 0 ]; then \
 		echo "Azure Terraform init failed. Exiting."; \
