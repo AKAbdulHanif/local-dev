@@ -16,23 +16,27 @@ help: ## Display this concise help, ie only the porcelain target.
 help-all: ## Display all help items, ie including plumbing targets.
 	@awk 'BEGIN {FS = ":.*#"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?#/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
-## AZURE
-AZURE_SUBSCRIPTION_ID := $(shell . ./.env; echo $$AZURE_SUBSCRIPTION_ID)
-AZURE_CLIENT_ID       := $(shell . ./.env; echo $$AZURE_CLIENT_ID)
-AZURE_TENANT_ID       := $(shell . ./.env; echo $${AZURE_TENANT_ID})
-AZURE_CLIENT_SECRET   := $(shell . ./.env; echo $$AZURE_CLIENT_SECRET)
+
+## Set up environment at start
+export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env)
+include .env
+## Sets up environment when env needs updating
+.PHONY: setup-env              ## I need this to be run multiple times, potentially
+setup-env:
+	@export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env)
 
 ## Kubernetes
 K8S_NAMESPACE=ccf
 
 ## DOCKER COMPOSE
-COMPOSE_COMMAND   := $(shell echo $$COMPOSE_COMMAND)
+COMPOSE_COMMAND ?= podman-compose
+export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check: docker-check aws-check-creds azure-check-creds
-demo-restart: demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
-demo-destroy: demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
-demo-up:      demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
+demo-go-check: setup-env docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
+demo-restart:  demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
+demo-destroy:  demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
+demo-up:       demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
 
 ## DEV
 compose-restart: compose-down compose-up     ## Tear down environment and setup new one. (Preserves Volumes)
@@ -64,20 +68,18 @@ build: docker-check                          ## Bring up common services and age
 load-catalogs:                               ## Load in the catalogs for the demo
 	@echo "================================================================================"
 	@echo "Loading catalogs... (duplicate errors are OK)"
-	@curl --request POST --url http://localhost:8080/api/catalogs --header 'Content-Type: multipart/form-data' --form file=@./catalogs/SAMA_CSF_1.0_catalog.json
-	@curl --request POST --url http://localhost:8080/api/catalogs --header 'Content-Type: multipart/form-data' --form file=@./catalogs/SAMA_ITGF_1.0_catalog.json
-	@curl --request POST --url http://localhost:8080/api/catalogs --header 'Content-Type: multipart/form-data' --form file=@./catalogs/NIST_SP-800-53_rev5_catalog.json
+	@./scripts/load-catalogs.sh
 	@echo "... done"
 
 ## PRE-FLIGHT CHECKS
 docker-check:                                # Check docker command works
 	@echo "================================================================================"
-	@echo "Checking compose command..."
-	@if eval $$COMPOSE_COMMAND ls >/dev/null 2>&1 || podman info >/dev/null 2>&1; then \
+	@echo "Checking compose command: $$COMPOSE_COMMAND"
+	@if eval $$COMPOSE_COMMAND ls >/dev/null 2>&1 || podman-info >/dev/null 2>&1; then \
 		true; \
 	else \
 		echo '================================================================================'; \
-		echo 'Docker should be running and the compose command set up, eg: export COMPOSE_COMMAND="docker compose"'; \
+		echo 'Docker should be running and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"\n'; \
 		echo '================================================================================'; \
 		exit 1; \
 	fi
@@ -88,29 +90,23 @@ init-env: aws-init-env azure-init-env        # Ensure the .env file is set up fo
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
 	@for var in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
-aws-check-creds: aws-init-env                      # Check AWS credentials exist
+aws-check-creds: aws-init-env setup-env         # Check AWS credentials exist
 	@echo "================================================================================"
 	@echo "Checking AWS creds..."
-	@if [ -z "$$AWS_ACCESS_KEY_ID" ] || [ -z "$$AWS_SECRET_ACCESS_KEY" ] || [ -z "$$AWS_SESSION_TOKEN" ]; then \
-		echo "================================================================================"; \
-		echo "AWS credentials not set (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN)."; \
-		echo "Run: source <(grep '^[A-Z_]' .env | sed 's/^/export /')"; \
-		echo "================================================================================"; \
-		exit 1; \
-	fi
 	@if aws sts get-caller-identity >/dev/null 2>&1; then \
 		true; \
 	else \
-		echo "'aws sts get-caller-identity' was not run successfully, make sure you are logged in by running: make aws-get-sts && source <(grep '^[A-Z_]' .env | sed 's/^/export /')"; \
+		echo "'aws sts get-caller-identity' was not run successfully, run 'make aws-get-sts' and follow instructions"; \
+		exit 1; \
 	fi
 	@echo "...done."
 
-aws-get-sts: aws-init-env                          # Update .env file with aws details
+aws-get-sts: aws-init-env setup-env                         # Update .env file with aws details
 	@echo "================================================================================"
-	@echo "Getting AWS creds..."
+	@echo "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
-	@echo "Run: source <(grep '^[A-Z_]' .env | sed 's/^/export /')"
 	@echo "...done."
+	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n"
 
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
@@ -127,40 +123,33 @@ azure-check-subscription-id: azure-check-tools
 	@echo "================================================================================"
 	@echo "Checking subscription id..."
 	@if [ -z "$$AZURE_SUBSCRIPTION_ID" ]; then \
-		echo "Azure subscription ID not set: Please export AZURE_SUBSCRIPTION_ID."; \
+		echo "Azure subscription ID not set: Please set AZURE_SUBSCRIPTION_ID in the '.env' file."; \
 		exit 1; \
 	fi
-	@if [ "$$AZURE_SUBSCRIPTION_ID" != "$$(az account show --query id --output tsv)" ]; then echo "AZURE_SUBSCRIPTION_ID different from output of: az account show --query id --output tsv"; fi
+	@if [ "$$AZURE_SUBSCRIPTION_ID" != "$$(az account show --query id --output tsv)" ]; then \
+		echo "AZURE_SUBSCRIPTION_ID different from output of: az account show --query id --output tsv"; \
+		exit 1; \
+	fi
 	@echo "...done."
 
-azure-check-creds: azure-check-subscription-id azure-check-tools
+azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-service-principal setup-env
 	@echo "================================================================================"
 	@echo "Checking Azure creds..."
 	@if [ -z "$$AZURE_CLIENT_ID" ] || [ -z "$$AZURE_CLIENT_SECRET" ] || [ -z "$$AZURE_TENANT_ID" ] || [ -z "$$AZURE_SUBSCRIPTION_ID" ]; then \
-		echo "Azure credentials not set. Please export AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_TENANT_ID and AZURE_SUBSCRIPTION_ID."; \
+		echo "Azure credentials not set. Run\n\n\tmake azure-create-service-principal\n\nbefore retrying."; \
 		exit 1; \
 	fi
 	@echo "...done."
 
-azure-create-service-principal: azure-init-env azure-check-subscription-id    ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
+azure-create-service-principal: azure-init-env azure-check-subscription-id setup-env   ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
 	@echo "================================================================================"
 	@echo "Getting Azure creds and updating .env file..."
-	@az ad sp create-for-rbac \
-		--name terraform-sp-$(USER) \
-		--role Contributor \
-		--scopes /subscriptions/$(AZURE_SUBSCRIPTION_ID) | \
-			grep -E "(appId|password|tenant)" | \
-			sed 's/",/"/' | \
-			sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)"/\1=\2/' | \
-			sed 's/appId/AZURE_CLIENT_ID/;s/password/AZURE_CLIENT_SECRET/;s/tenant/AZURE_TENANT_ID/' | \
-			while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
-	@echo "... done, now run: source <(grep '^[A-Z_]' .env | sed 's/^/export /')"
+	@./scripts/azure-create-service-principal.sh
+	@echo "... done"
 
 azure-login: azure-check-creds             ## Log in to Azure, using already-setup creds in env
-	@az login --service-principal \
-	  --username "$(AZURE_CLIENT_ID)" \
-	  --password "$(AZURE_CLIENT_SECRET)" \
-	  --tenant "$(AZURE_TENANT_ID)"
+	# BUG? Sometimes I get this error here, but I don't know why: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app '3b3d5734-f0e8-4ba9-a3d8-9e16eab863cb'. Trace ID: 1c15b796-6739-4b3f-a90e-430644694e00 Correlation ID: 93ea3d47-9a6e-454e-a0f2-96de10550eab Timestamp: 2025-04-06 13:06:26Z
+	az login --service-principal --username "$(AZURE_CLIENT_ID)" --password "$(AZURE_CLIENT_SECRET)" --tenant "$(AZURE_TENANT_ID)"
 
 minikube-check-tools:                        ## Check tools are available for running kube locally
 	@if ! command -v minikube &>/dev/null || ! command -v kubectl &>/dev/null; then \
@@ -233,3 +222,4 @@ kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 ## DEBUG
 print-env:                                   ## Prints environment (for debug)
 	env
+	exit 1
