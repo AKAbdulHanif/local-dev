@@ -18,12 +18,7 @@ help-all: ## Display all help items, ie including plumbing targets.
 
 
 ## Set up environment at start
-export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env)
 include .env
-## Sets up environment when env needs updating
-.PHONY: setup-env              ## I need this to be run multiple times, potentially
-setup-env:
-	@export $(shell touch .env && sed -n 's/^\([A-Z_][A-Z0-9_]*\)=.*/\1/p' .env) > /dev/null 2>&1
 
 ## Kubernetes
 K8S_NAMESPACE=ccf
@@ -33,7 +28,7 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check: setup-env check-tools docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
+demo-go-check: check-tools docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
 demo-restart:  demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
 demo-destroy:  demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
 demo-up:       demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
@@ -95,7 +90,7 @@ init-env: aws-init-env azure-init-env        # Ensure the .env file is set up fo
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
 	@for var in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
-aws-check-creds: aws-init-env setup-env         # Check AWS credentials exist
+aws-check-creds: aws-init-env         # Check AWS credentials exist
 	@echo "================================================================================"
 	@echo "Checking AWS creds..."
 	@if aws sts get-caller-identity >/dev/null 2>&1; then \
@@ -106,12 +101,11 @@ aws-check-creds: aws-init-env setup-env         # Check AWS credentials exist
 	fi
 	@echo "...done."
 
-aws-get-sts: aws-init-env setup-env                         # Update .env file with aws details
+aws-get-sts: aws-init-env                         # Update .env file with aws details
 	@echo "================================================================================"
 	@echo "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
 	@echo "...done."
-	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n"
 
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
@@ -137,7 +131,7 @@ azure-check-subscription-id: azure-check-tools
 	fi
 	@echo "...done."
 
-azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-service-principal setup-env
+azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-service-principal
 	@echo "================================================================================"
 	@echo "Checking Azure creds..."
 	@if [ -z "$$AZURE_CLIENT_ID" ] || [ -z "$$AZURE_CLIENT_SECRET" ] || [ -z "$$AZURE_TENANT_ID" ] || [ -z "$$AZURE_SUBSCRIPTION_ID" ]; then \
@@ -146,7 +140,7 @@ azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-se
 	fi
 	@echo "...done."
 
-azure-create-service-principal: azure-init-env azure-check-subscription-id setup-env   ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
+azure-create-service-principal: azure-init-env azure-check-subscription-id   ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
 	@echo "================================================================================"
 	@echo "Getting Azure creds and updating .env file..."
 	@./scripts/azure-create-service-principal.sh
@@ -187,14 +181,14 @@ aws-tf-destroy: aws-check-creds              ## Destroy Terraform for aws
 	fi
 
 ## Azure TF
-azure-tf: setup-env  ## Set up Terraform for Azure
+azure-tf:  ## Set up Terraform for Azure
 	@pushd ./terraform/azure && \
 	terraform init -input=false && \
 	terraform plan -input=false -var "subscription_id=${AZURE_SUBSCRIPTION_ID}" -var "tenant_id=${AZURE_TENANT_ID}" -out tfplan && \
 	terraform apply -auto-approve tfplan; \
 	popd
 
-azure-tf-destroy: setup-env
+azure-tf-destroy:
 	@pushd ./terraform/azure && terraform init; \
 	if [ $$? -ne 0 ]; then \
 		echo "Azure Terraform init failed. Exiting."; \

@@ -28,109 +28,15 @@ First step, is to set the environment values for the pieces you'll use.
 
 Copy the .env.example file to a .env file and fill out the field you are interested in.
 
-## Using Makefile
+### Getting Started
 
-First, specify your compose command:
-
-```
-export COMPOSE_COMMAND='docker compose'
-export COMPOSE_COMMAND='podman-compose'
-```
-
-### Starting/Restarting All Services
-
-Then, if you want to bring the services up (or restart):
+Run this:
 
 ```shell
-# Running all services
-make compose-restart
+make demo-up
 ```
 
-### Uploading Catalogs
-
-```shell
-curl --request POST \
-  --url http://localhost:8080/api/catalogs \
-  --header 'Content-Type: multipart/form-data' \
-  --form file=@./catalogs/SAMA_CSF_1.0_catalog.json
-
-curl --request POST \
-  --url http://localhost:8080/api/catalogs \
-  --header 'Content-Type: multipart/form-data' \
-  --form file=@./catalogs/SAMA_ITGF_1.0_catalog.json
-
-curl --request POST \
-  --url http://localhost:8080/api/catalogs \
-  --header 'Content-Type: multipart/form-data' \
-  --form file=@./catalogs/NIST_SP-800-53_rev5_catalog.json
-```
-
-### Azure setup
-
-#### Azure Setup Prerequisites
-
-- `az` command
-
-- Go to onePassword and get azure creds (`Azure CCF Login`)
-
-### Azure Setup Steps
-
-- Copy the creds to .env for export
-
-- `make azure-login`
-
-If you wish to to create them from scratch and provision elsewhere:
-
-- `make azure-create-service-principal`
-
-- take response from this and export new creds
-
-- `make azure-login`
-
-### AWS Setup
-
-#### AWS Setup Prerequisites
-
-- `aws` command
-
-- `aws` account with administrator access
-
-#### AWS Setup Steps
-
-1. Create access keys for your AWS account.
-
-2. Add to the file `~/.aws/configure`:
-
-```
-[profile ccf-demo-1]
-region=us-east-1
-```
-
-3. Add to the file `~/.aws/credentials`:
-
-```
-[ccf-demo-1]
-aws_access_key_id=<<YOUR KEYID>>
-aws_secret_access_key=<<YOUR KEY>>
-```
-
-4. Get the creds into the .env file
-
-```
-make aws-get-sts
-```
-
-5. Set up env variables
-
-```
-source <(grep '^[A-Z_]' .env | sed 's/^/export /')
-```
-
-6. Set up Terraform
-
-```
-make aws-tf
-```
+and follow instructions.
 
 ### Running Only Data Stores
 

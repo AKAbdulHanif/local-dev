@@ -293,7 +293,7 @@ resource "aws_instance" "app" {
 resource "random_password" "db_master_password" {
   length           = 16
   special          = true
-  override_special = "@"
+  override_special = ""
 }
 
 # 🔹 Create a KMS Key for Encryption
