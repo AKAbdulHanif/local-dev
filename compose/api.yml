@@ -1,6 +1,6 @@
 services:
   configuration-service:
-    image: ghcr.io/compliance-framework/configuration-service:0.2.0
+    image: ghcr.io/compliance-framework/configuration-service:0.2.1
     ports:
       - "8080:8080"
     volumes:
