@@ -6,17 +6,17 @@ api:
 
 plugins:
   ssh:
-    source: ghcr.io/compliance-framework/plugin-local-ssh:v0.1.1
+    source: ghcr.io/compliance-framework/plugin-local-ssh:v0.1.2
     policies:
-      - ghcr.io/compliance-framework/plugin-local-ssh-policies:v0.1.1
+      - ghcr.io/compliance-framework/plugin-local-ssh-policies:v0.1.2
     labels:
       group: public
       owner: sales-api
 
   apt-versions:
-    source: ghcr.io/compliance-framework/plugin-apt-versions:v0.3.0
+    source: ghcr.io/compliance-framework/plugin-apt-versions:v0.3.1
     policies:
-      - ghcr.io/compliance-framework/plugin-apt-versions-policies:0.2.5
+      - ghcr.io/compliance-framework/plugin-apt-versions-policies:v0.3.1
     labels:
       group: public
       owner: sales-api

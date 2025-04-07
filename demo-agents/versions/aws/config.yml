@@ -6,9 +6,9 @@ api:
 
 plugins:
   aws_ec2:
-    source: ghcr.io/compliance-framework/plugin-aws-ec2:v0.1.1
+    source: ghcr.io/compliance-framework/plugin-aws-ec2:v0.1.2
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-ec2-policies:v0.0.3
+      - ghcr.io/compliance-framework/plugin-aws-ec2-policies:v0.1.2
     labels:
       type: aws
       service: ec2
