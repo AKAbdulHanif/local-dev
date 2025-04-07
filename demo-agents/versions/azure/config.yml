@@ -15,7 +15,7 @@ plugins:
   azure_psql_db:
     source: ghcr.io/compliance-framework/plugin-azure-db-psql:v0.1.4
     policies:
-      - ghcr.io/compliance-framework/plugin-azure-db-psql-policies:latest
+      - ghcr.io/compliance-framework/plugin-azure-db-psql-policies:v0.1.0
     labels:
       type: azure
       service: db
@@ -23,7 +23,7 @@ plugins:
   azure_networking:
     source: ghcr.io/compliance-framework/plugin-azure-networking-security:v0.1.1
     policies:
-      - ghcr.io/compliance-framework/plugin-azure-networking-security-policies:latest
+      - ghcr.io/compliance-framework/plugin-azure-networking-security-policies:v0.1.1
     labels:
       type: azure
       service: security-group
