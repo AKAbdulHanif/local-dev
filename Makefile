@@ -88,17 +88,12 @@ docker-check:                                # Check docker command works
 init-env: aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
-	@for var in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
+	@for var in AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
 aws-check-creds: aws-init-env         # Check AWS credentials exist
 	@echo "================================================================================"
 	@echo "Checking AWS creds..."
-	@if aws sts get-caller-identity >/dev/null 2>&1; then \
-		true; \
-	else \
-		echo "'aws sts get-caller-identity' was not run successfully, run 'make aws-get-sts' and follow instructions"; \
-		exit 1; \
-	fi
+	@./scripts/aws-check-creds.sh
 	@echo "...done."
 
 aws-get-sts: aws-init-env                         # Update .env file with aws details
@@ -106,6 +101,7 @@ aws-get-sts: aws-init-env                         # Update .env file with aws de
 	@echo "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
 	@echo "...done."
+	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done

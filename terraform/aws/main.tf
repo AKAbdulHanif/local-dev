@@ -292,8 +292,10 @@ resource "aws_instance" "app" {
 # 🔹 Generate a Secure Random Password that is allowed by RDS
 resource "random_password" "db_master_password" {
   length           = 16
-  special          = true
-  override_special = ""
+  special          = false
+  upper            = true
+  lower            = true
+  numeric          = true
 }
 
 # 🔹 Create a KMS Key for Encryption
