@@ -13,17 +13,17 @@ plugins:
       type: aws
       service: ec2
   aws_aurora_psql:
-    source: ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql:v0.1.1
+    source: ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql:v0.1.2
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql-policies:v0.0.1
+      - ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql-policies:v0.1.1
     labels:
       type: aws
       service: RDS
       engine: aurora-psql
   aws_networking:
-    source: ghcr.io/compliance-framework/plugin-aws-networking-security:v0.1.0
+    source: ghcr.io/compliance-framework/plugin-aws-networking-security:v0.1.1
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-networking-security-policies:v0.0.1
+      - ghcr.io/compliance-framework/plugin-aws-networking-security-policies:v0.1.0
     labels:
       type: aws
       service: security-group
