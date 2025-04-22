@@ -1,0 +1,28 @@
+daemon: false
+verbosity: 2
+
+api:
+  url: http://configuration-service:8080
+
+plugins:
+  dependabot:
+    schedule: "*/2 * * * *"
+    config:
+      token: "" # This token is injected using the CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN variable in .env
+      organization: compliance-framework
+    source: ghcr.io/compliance-framework/plugin-dependabot:v0.1.1
+    policies:
+      - ghcr.io/compliance-framework/plugin-dependabot-policies:v0.1.0
+    labels:
+      type: dependabot
+
+  github:
+    schedule: "*/2 * * * *"
+    config:
+      token: "" # This token is injected using the CCF_PLUGINS_GITHUB_CONFIG_TOKEN variable in .env
+      organization: compliance-framework
+    source: ghcr.io/compliance-framework/plugin-github-settings:v0.1.0
+    policies:
+      - ghcr.io/compliance-framework/plugin-github-settings-policies:v0.1.0
+    labels:
+      type: organization
