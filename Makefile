@@ -28,8 +28,8 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check: check-tools docker-check aws-check-creds azure-check-creds      # Check and set up creds before setting up demo
-demo-restart:  demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
+demo-go-check: check-tools docker-check aws-check-creds azure-check-creds    # Check and set up creds before setting up demo
+demo-recreate: demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
 demo-destroy:  demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
 demo-up:       demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
 
