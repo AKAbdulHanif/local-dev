@@ -28,36 +28,73 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check: check-tools docker-check aws-check-creds azure-check-creds    # Check and set up creds before setting up demo
-demo-recreate: demo-go-check demo-destroy demo-up                            ## Tear down whole demo, then bring up
-demo-destroy:  demo-go-check compose-destroy aws-tf-destroy azure-tf-destroy ## Tear down whole demo
-demo-up:       demo-go-check aws-tf azure-tf compose-up load-catalogs        ## Start up demo
+demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds   # Check and set up creds before setting up demo
+demo-go-check-aws:    check-tools docker-check aws-check-creds                                        # Check and set up creds before setting up AWS demo
+demo-go-check-azure:  check-tools docker-check azure-check-creds                                      # Check and set up creds before setting up Azure demo
+demo-go-check-github: check-tools docker-check github-check-creds                                     # Check and set up creds before setting up github demo
+demo-go-check-ubuntu: check-tools docker-check                                                        # Check and set up creds before setting up ubuntu demo
+demo-recreate-all:    demo-go-check-all demo-destroy-all demo-up                                      ## Tear down whole demo, then bring up
+demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy               ## Tear down whole demo
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs                  ## Start up demo
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                         ## Start up demo, just AWS
+demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                   ## Start up demo, just Azure
+demo-up-github:       demo-go-check-github compose-up-github                                          ## Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                          ## Start up demo, just Ubuntu
 
 ## DEV
-compose-restart: compose-down compose-up     ## Tear down environment and setup new one. (Preserves Volumes)
+compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
 
-compose-destroy: docker-check                ## Tear down environment and destroy data
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do destroy
+compose-destroy: compose-down-all                ## Tear down environment
 
-compose-down: docker-check                   ## Bring down environment
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop
+compose-down-all: docker-check                   ## Bring down environment
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_all
 
-compose-up: build                            ## Bring up environment
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_all
+compose-down-common: build                            # Bring down common
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_common
 
-compose-pull: docker-check                   ## Update all local images
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do pull
+compose-down-api: build                            # Bring down api
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_api
 
-common-only-restart: compose-down            ## Bring up common services only
+compose-down-aws: build                            # Bring down AWS
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_aws
+
+compose-down-azure: build                            # Bring down Azure
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_azure
+
+compose-down-github: build                            # Bring down github
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_github
+
+compose-down-ubuntu: build                            # Bring down ubuntu
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_ubuntu
+
+compose-up-all: build                            ## Bring everything up
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_all
+
+compose-up-common: build                            # Bring up common
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_common
 
-api-only-restart: compose-down               ## Bring up common services and api only
+compose-up-api: build                            # Bring up api
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_api
 
-agents-only-restart: compose-down            ## Bring up common services and agents only
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_agents
+compose-up-aws: build                            # Bring up AWS
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_aws
 
-build: docker-check                          ## Bring up common services and agents only
+compose-up-azure: build                            # Bring up Azure
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_azure
+
+compose-up-github: build                            # Bring up GitHub
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_github
+
+compose-up-ubuntu: build                            # Bring up ubuntu
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_ubuntu
+
+compose-pull: docker-check                   # Update all local images
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do pull
+
+common-only-restart: compose-down-common compose-up-common    # Restart common services only
+api-only-restart:    compose-down-api compose-up-api          # Restart common services and api only
+
+build: docker-check                          ## Build images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do build
 
 load-catalogs:                               ## Load in the catalogs for the demo
@@ -79,13 +116,13 @@ docker-check:                                # Check docker command works
 		true; \
 	else \
 		echo '================================================================================'; \
-		echo 'Docker should be running and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"\n'; \
+		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"\n'; \
 		echo '================================================================================'; \
 		exit 1; \
 	fi
 	@echo "...done."
 
-init-env: aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
+init-env: github-init-env aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
 	@for var in AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
@@ -149,6 +186,17 @@ minikube-check-tools:                        ## Check tools are available for ru
 	else \
 		echo "✅ All required tools (minikube and kubectl) are installed."; \
 	fi
+
+github-init-env:                                # Ensure the .env file is set up for use with dummy values for GitHub
+	@for var in CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN CCF_PLUGINS_GITHUB_CONFIG_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
+
+github-check-creds:
+	@echo "================================================================================"
+	@echo "Checking github access"
+	@./scripts/check-github.sh
+	@echo "Checking github access done"
+	@echo "================================================================================"
+
 
 ## AWS TF
 aws-tf: aws-check-creds                      ## Set up Terraform for aws
