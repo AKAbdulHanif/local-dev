@@ -63,6 +63,10 @@ pull() {
     ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-aws.yml -f ${CWD}/compose/demo-agents-azure.yml -f ${CWD}/compose/demo-agents-github.yml -f ${CWD}/compose/demo-agents-ubuntu.yml pull
 }
 
+destroy_all() {
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-aws.yml -f ${CWD}/compose/demo-agents-azure.yml -f ${CWD}/compose/demo-agents-github.yml -f ${CWD}/compose/demo-agents-ubuntu.yml down -v
+}
+
 build() {
     ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-aws.yml -f ${CWD}/compose/demo-agents-azure.yml -f ${CWD}/compose/demo-agents-github.yml -f ${CWD}/compose/demo-agents-ubuntu.yml build
 }

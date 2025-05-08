@@ -33,7 +33,7 @@ demo-go-check-aws:    check-tools docker-check aws-check-creds                  
 demo-go-check-azure:  check-tools docker-check azure-check-creds                                      # Check and set up creds before setting up Azure demo
 demo-go-check-github: check-tools docker-check github-check-creds                                     # Check and set up creds before setting up github demo
 demo-go-check-ubuntu: check-tools docker-check                                                        # Check and set up creds before setting up ubuntu demo
-demo-recreate-all:    demo-go-check-all demo-destroy-all demo-up                                      ## Tear down whole demo, then bring up
+demo-recreate-all:    demo-destroy-all demo-up                                                        ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy               ## Tear down whole demo
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs                  ## Start up demo
 demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                         ## Start up demo, just AWS
@@ -44,7 +44,8 @@ demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                    
 ## DEV
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
 
-compose-destroy: compose-down-all                ## Tear down environment
+compose-destroy: docker-check                    ## Tear down environment and destroy volumes
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do destroy_all
 
 compose-down-all: docker-check                   ## Bring down environment
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_all
