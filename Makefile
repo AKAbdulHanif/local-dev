@@ -33,13 +33,14 @@ demo-go-check-aws:    check-tools docker-check aws-check-creds                  
 demo-go-check-azure:  check-tools docker-check azure-check-creds                                      # Check and set up creds before setting up Azure demo
 demo-go-check-github: check-tools docker-check github-check-creds                                     # Check and set up creds before setting up github demo
 demo-go-check-ubuntu: check-tools docker-check                                                        # Check and set up creds before setting up ubuntu demo
-demo-recreate-all:    demo-destroy-all demo-up                                                        ## Tear down whole demo, then bring up
+demo-recreate-all:    demo-destroy-all demo-up-all                                                    ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy               ## Tear down whole demo
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs                  ## Start up demo
 demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                         ## Start up demo, just AWS
 demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                   ## Start up demo, just Azure
 demo-up-github:       demo-go-check-github compose-up-github                                          ## Start up demo, just Github
 demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                          ## Start up demo, just Ubuntu
+demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github                        ## Start up demo, just stuff that doesn't cost money
 
 ## DEV
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
@@ -69,7 +70,7 @@ compose-down-ubuntu: build                            # Bring down ubuntu
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_ubuntu
 
 compose-up-all: build                            ## Bring everything up
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_all
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_all
 
 compose-up-common: build                            # Bring up common
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_common
