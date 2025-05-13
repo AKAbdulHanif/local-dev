@@ -112,17 +112,17 @@ check-tools:                               # Checks that needed programs are ava
 	@if ! command -v az &>/dev/null; then echo "❌ ERROR: az must be installed."; exit 1; fi
 
 docker-check:                                # Check docker command works
-	@echo "================================================================================"
-	@echo "Checking compose command: $$COMPOSE_COMMAND"
+	@/bin/echo -n "Checking compose command: $$COMPOSE_COMMAND..."
 	@if eval $$COMPOSE_COMMAND ls >/dev/null 2>&1 || podman-info >/dev/null 2>&1; then \
 		true; \
 	else \
+		echo ""; \
 		echo '================================================================================'; \
 		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"\n'; \
 		echo '================================================================================'; \
 		exit 1; \
 	fi
-	@echo "...done."
+	@echo "✅"
 
 init-env: github-init-env aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
@@ -130,32 +130,30 @@ aws-init-env:                                # Ensure the .env file is set up fo
 	@for var in AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
 aws-check-creds: aws-init-env         # Check AWS credentials exist
-	@echo "================================================================================"
-	@echo "Checking AWS creds..."
+	@/bin/echo -n "Checking AWS credentials..."
 	@./scripts/aws-check-creds.sh
-	@echo "...done."
+	@echo "✅"
 
 aws-get-sts: aws-init-env                         # Update .env file with aws details
-	@echo "================================================================================"
-	@echo "Getting AWS creds by running 'aws sts get-session-token' ..."
+	@/bin/echo -n "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
-	@echo "...done."
+	@echo "✅"
 	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
 azure-check-tools:
+	@/bin/echo -n "Checking az..."
 	@if ! command -v az &>/dev/null; then \
 		echo "❌ ERROR: az needs installing."; \
 		exit 1; \
 	else \
-		echo "✅ az installed."; \
+		echo "✅"; \
 	fi
 
 azure-check-subscription-id: azure-check-tools
-	@echo "================================================================================"
-	@echo "Checking subscription id..."
+	@/bin/echo -n "Checking Azure subscription..."
 	@if [ -z "$$AZURE_SUBSCRIPTION_ID" ]; then \
 		echo "Azure subscription ID not set: Please set AZURE_SUBSCRIPTION_ID in the '.env' file."; \
 		exit 1; \
@@ -164,22 +162,20 @@ azure-check-subscription-id: azure-check-tools
 		echo "AZURE_SUBSCRIPTION_ID different from output of: az account show --query id --output tsv"; \
 		exit 1; \
 	fi
-	@echo "...done."
+	@echo "✅"
 
 azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-service-principal
-	@echo "================================================================================"
-	@echo "Checking Azure creds..."
+	@/bin/echo -n "Checking Azure credentials..."
 	@if [ -z "$$AZURE_CLIENT_ID" ] || [ -z "$$AZURE_CLIENT_SECRET" ] || [ -z "$$AZURE_TENANT_ID" ] || [ -z "$$AZURE_SUBSCRIPTION_ID" ]; then \
 		echo "Azure credentials not set. Run\n\n\tmake azure-create-service-principal\n\nbefore retrying."; \
 		exit 1; \
 	fi
-	@echo "...done."
+	@echo "✅"
 
 azure-create-service-principal: azure-init-env azure-check-subscription-id   ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
-	@echo "================================================================================"
-	@echo "Getting Azure creds and updating .env file..."
+	@/bin/echo -n "Getting Azure creds and updating .env file..."
 	@./scripts/azure-create-service-principal.sh
-	@echo "... done"
+	@echo "✅"
 
 minikube-check-tools:                        ## Check tools are available for running kube locally
 	@if ! command -v minikube &>/dev/null || ! command -v kubectl &>/dev/null; then \
@@ -193,11 +189,9 @@ github-init-env:                                # Ensure the .env file is set up
 	@for var in CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN CCF_PLUGINS_GITHUB_CONFIG_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
 github-check-creds:
-	@echo "================================================================================"
-	@echo "Checking github access"
+	@/bin/echo -n "Checking github access..."
 	@./scripts/check-github.sh
-	@echo "Checking github access done"
-	@echo "================================================================================"
+	@echo "✅"
 
 
 ## AWS TF
