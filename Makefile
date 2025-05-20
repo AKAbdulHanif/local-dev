@@ -36,11 +36,13 @@ demo-go-check-ubuntu: check-tools docker-check                                  
 demo-recreate-all:    demo-destroy-all demo-up-all                                                    ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy               ## Tear down whole demo
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs                  ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                         ## Start up demo, just AWS
-demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                   ## Start up demo, just Azure
-demo-up-github:       demo-go-check-github compose-up-github                                          ## Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                          ## Start up demo, just Ubuntu
-demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github                        ## Start up demo, just stuff that doesn't cost money
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws load-catalogs                           ## Start up demo, just AWS
+demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure load-catalogs                     ## Start up demo, just Azure
+demo-up-github:       demo-go-check-github compose-up-github load-catalogs                            ## Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu load-catalogs                            ## Start up demo, just Ubuntu
+demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github load-catalogs          ## Start up demo, just stuff that doesn't cost money
+demo-status:                                                                                          ## Report on status of demo
+	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
 ## DEV
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
@@ -107,9 +109,11 @@ load-catalogs:                               ## Load in the catalogs for the dem
 
 ## PRE-FLIGHT CHECKS
 check-tools:                               # Checks that needed programs are available
-	@if ! command -v jq &>/dev/null; then echo "❌ ERROR: jq must be installed."; exit 1; fi
-	@if ! command -v aws &>/dev/null; then echo "❌ ERROR: aws must be installed."; exit 1; fi
-	@if ! command -v az &>/dev/null; then echo "❌ ERROR: az must be installed."; exit 1; fi
+	@/bin/echo -n "Checking installed tools..."
+	@if ! command -v jq &>/dev/null;  then echo "❌ ERROR: jq must be installed.";  exit 1; else /bin/echo -n ' jq installed...';      fi
+	@if ! command -v aws &>/dev/null; then echo "❌ ERROR: aws must be installed."; exit 1; else /bin/echo -n ' aws installed...'; fi
+	@if ! command -v az &>/dev/null;  then echo "❌ ERROR: az must be installed.";  exit 1; else /bin/echo -n ' az installed...';  fi
+	@echo "✅"
 
 docker-check:                                # Check docker command works
 	@/bin/echo -n "Checking compose command: $$COMPOSE_COMMAND..."
@@ -136,7 +140,7 @@ aws-check-creds: aws-init-env         # Check AWS credentials exist
 
 aws-get-sts: aws-init-env                         # Update .env file with aws details
 	@/bin/echo -n "Getting AWS creds by running 'aws sts get-session-token' ..."
-	@aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
+	@(aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 || exit) | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
 	@echo "✅"
 	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
