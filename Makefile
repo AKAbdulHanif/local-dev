@@ -28,20 +28,20 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ## DEMO
-demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds   # Check and set up creds before setting up demo
-demo-go-check-aws:    check-tools docker-check aws-check-creds                                        # Check and set up creds before setting up AWS demo
-demo-go-check-azure:  check-tools docker-check azure-check-creds                                      # Check and set up creds before setting up Azure demo
-demo-go-check-github: check-tools docker-check github-check-creds                                     # Check and set up creds before setting up github demo
-demo-go-check-ubuntu: check-tools docker-check                                                        # Check and set up creds before setting up ubuntu demo
-demo-recreate-all:    demo-destroy-all demo-up-all                                                    ## Tear down whole demo, then bring up
-demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy               ## Tear down whole demo
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs                  ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws load-catalogs                           ## Start up demo, just AWS
-demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure load-catalogs                     ## Start up demo, just Azure
-demo-up-github:       demo-go-check-github compose-up-github load-catalogs                            ## Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu load-catalogs                            ## Start up demo, just Ubuntu
-demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github load-catalogs          ## Start up demo, just stuff that doesn't cost money
-demo-status:                                                                                          ## Report on status of demo
+demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds               # Check and set up creds before setting up demo
+demo-go-check-aws:    check-tools docker-check aws-check-creds                                                    # Check and set up creds before setting up AWS demo
+demo-go-check-azure:  check-tools docker-check azure-check-creds                                                  # Check and set up creds before setting up Azure demo
+demo-go-check-github: check-tools docker-check github-check-creds                                                 # Check and set up creds before setting up github demo
+demo-go-check-ubuntu: check-tools docker-check                                                                    # Check and set up creds before setting up ubuntu demo
+demo-recreate-all:    demo-destroy-all demo-up-all                                                                ## Tear down whole demo, then bring up
+demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs load-system-security-plans  	## Start up demo
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     ## Start up demo, just AWS
+demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               ## Start up demo, just Azure
+demo-up-github:       demo-go-check-github compose-up-github                                                      ## Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      ## Start up demo, just Ubuntu
+demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github                                    ## Start up demo, just stuff that doesn't cost money
+demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
 ## DEV
@@ -105,6 +105,12 @@ load-catalogs:                               ## Load in the catalogs for the dem
 	@echo "================================================================================"
 	@echo "Loading catalogs... (duplicate errors are OK)"
 	@./scripts/load-catalogs.sh
+	@echo "... done"
+
+load-system-security-plans:                               ## Load in the system security plans for the demo
+	@echo "================================================================================"
+	@echo "Loading system security plans... (duplicate errors are OK)"
+	@./scripts/load-system-security-plans.sh
 	@echo "... done"
 
 ## PRE-FLIGHT CHECKS

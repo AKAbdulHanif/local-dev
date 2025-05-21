@@ -1,5 +1,4 @@
 {
-    "catalog": {
         "uuid": "e2274d86-24c3-436f-b3ea-7f886c8e1e70",
         "metadata": {
             "title": "Electronic Version of NIST SP 800-218 Controls - The Secure Software Development Framework (SSDF)",
@@ -862,5 +861,4 @@
                 ]
             }
         ]
-    }
 }
