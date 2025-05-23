@@ -1,11 +1,15 @@
 services:
   configuration-service:
-    image: ghcr.io/compliance-framework/configuration-service:0.2.7
+    image: ghcr.io/compliance-framework/configuration-service:0.2.8
     ports:
       - "8080:8080"
     volumes:
       - ./api.env:/.env
+      - configuration-service-db:/data
     networks:
       - continuous-compliance
     environment:
       MONGO_URI: mongodb://mongo:27017
+
+volumes:
+  configuration-service-db:
