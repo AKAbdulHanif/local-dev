@@ -14,7 +14,7 @@ help: ## Display this concise help, ie only the porcelain target.
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
 help-all: ## Display all help items, ie including plumbing targets.
-	@awk 'BEGIN {FS = ":.*#"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?#/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*#"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?#/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^#@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
 
 ## Set up environment at start
@@ -27,7 +27,7 @@ K8S_NAMESPACE=ccf
 COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
-## DEMO
+##@ Demo
 demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds               # Check and set up creds before setting up demo
 demo-go-check-aws:    check-tools docker-check aws-check-creds                                                    # Check and set up creds before setting up AWS demo
 demo-go-check-azure:  check-tools docker-check azure-check-creds                                                  # Check and set up creds before setting up Azure demo
@@ -44,7 +44,7 @@ demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github  
 demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
-## DEV
+##@ Development
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes
@@ -107,13 +107,13 @@ load-catalogs:                               ## Load in the catalogs for the dem
 	@./scripts/load-catalogs.sh
 	@echo "... done"
 
-load-system-security-plans:                               ## Load in the system security plans for the demo
+load-system-security-plans:                            ## Load in the system security plans for the demo
 	@echo "================================================================================"
 	@echo "Loading system security plans... (duplicate errors are OK)"
 	@./scripts/load-system-security-plans.sh
 	@echo "... done"
 
-## PRE-FLIGHT CHECKS
+#@  Pre-flight checks
 check-tools:                               # Checks that needed programs are available
 	@/bin/echo -n "Checking installed tools..."
 	@if ! command -v jq &>/dev/null;  then echo "❌ ERROR: jq must be installed.";  exit 1; else /bin/echo -n ' jq installed...';      fi
@@ -136,6 +136,7 @@ docker-check:                                # Check docker command works
 
 init-env: github-init-env aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
+#@  AWS Setup
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
 	@for var in AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -150,6 +151,7 @@ aws-get-sts: aws-init-env                         # Update .env file with aws de
 	@echo "✅"
 	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
+#@  Azure Setup
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -182,12 +184,13 @@ azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-se
 	fi
 	@echo "✅"
 
-azure-create-service-principal: azure-init-env azure-check-subscription-id   ## Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
+azure-create-service-principal: azure-init-env azure-check-subscription-id   # Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
 	@/bin/echo -n "Getting Azure creds and updating .env file..."
 	@./scripts/azure-create-service-principal.sh
 	@echo "✅"
 
-minikube-check-tools:                        ## Check tools are available for running kube locally
+#@  Minikube Setup
+minikube-check-tools:                        # Check tools are available for running kube locally
 	@if ! command -v minikube &>/dev/null || ! command -v kubectl &>/dev/null; then \
 		echo "❌ ERROR: Both minikube and kubectl must be installed."; \
 		exit 1; \
@@ -195,6 +198,7 @@ minikube-check-tools:                        ## Check tools are available for ru
 		echo "✅ All required tools (minikube and kubectl) are installed."; \
 	fi
 
+#@  GitHub Setup
 github-init-env:                                # Ensure the .env file is set up for use with dummy values for GitHub
 	@for var in CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN CCF_PLUGINS_GITHUB_CONFIG_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -204,8 +208,8 @@ github-check-creds:
 	@echo "✅"
 
 
-## AWS TF
-aws-tf: aws-check-creds                      ## Set up Terraform for aws
+#@  AWS Terraform
+aws-tf: aws-check-creds                      # Set up Terraform for aws
 	@pushd ./terraform/aws && terraform init; \
 	if [ $$? -ne 0 ]; then \
 		echo "Terraform init failed. Exiting."; \
@@ -218,7 +222,7 @@ aws-tf: aws-check-creds                      ## Set up Terraform for aws
 	fi
 	@pushd ./terraform/aws && terraform apply -auto-approve tfplan
 
-aws-tf-destroy: aws-check-creds              ## Destroy Terraform for aws
+aws-tf-destroy: aws-check-creds              # Destroy Terraform for aws
 	@pushd ./terraform/aws && terraform init; \
 	if [ $$? -ne 0 ]; then \
 		echo "AWS Terraform init failed. Exiting."; \
@@ -230,15 +234,15 @@ aws-tf-destroy: aws-check-creds              ## Destroy Terraform for aws
 		exit 1; \
 	fi
 
-## Azure TF
-azure-tf:  ## Set up Terraform for Azure
+#@  Azure Terraform
+azure-tf:  # Set up Terraform for Azure
 	@pushd ./terraform/azure && \
 	terraform init -input=false && \
 	terraform plan -input=false -var "subscription_id=${AZURE_SUBSCRIPTION_ID}" -var "tenant_id=${AZURE_TENANT_ID}" -out tfplan && \
 	terraform apply -auto-approve tfplan; \
 	popd
 
-azure-tf-destroy:
+azure-tf-destroy:    # Destroy Terraform for Azure
 	@pushd ./terraform/azure && terraform init; \
 	if [ $$? -ne 0 ]; then \
 		echo "Azure Terraform init failed. Exiting."; \
@@ -250,7 +254,7 @@ azure-tf-destroy:
 		exit 1; \
 	fi
 
-## KUBERNETES
+##@ Kubernetes
 minikube-run: minikube-check-tools           ## Start up minikube
 	@minikube status -f='{{.Host}}' | grep Running >/dev/null 2>&1 || minikube start --driver=docker --network=bridged --extra-config=kubelet.enable-debugging-handlers=true
 
@@ -264,7 +268,7 @@ kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/cluster-role-binding.yaml
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/deployment.yaml
 
-## DEBUG
-print-env:                                   ## Prints environment (for debug)
+#@ DEBUG
+print-env:                                   # Prints environment (for debug)
 	env
 	exit 1
