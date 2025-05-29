@@ -4,7 +4,7 @@ COMPOSE_COMMAND="${COMPOSE_COMMAND:-podman-compose}"
 CWD=$(pwd)
 
 start_common() {
-    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/ui.yml up -d
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/ui.yml up --remove-orphans -d
 }
 
 stop_common() {
@@ -28,7 +28,7 @@ stop_all() {
 }
 
 start_aws() {
-    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-aws.yml up -d
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-aws.yml up --remove-orphans -d
 }
 
 stop_aws() {
@@ -36,7 +36,7 @@ stop_aws() {
 }
 
 start_azure() {
-    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-azure.yml up -d
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-azure.yml up --remove-orphans -d
 }
 
 stop_azure() {
@@ -44,7 +44,7 @@ stop_azure() {
 }
 
 start_ubuntu() {
-    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-ubuntu.yml up -d
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
 stop_ubuntu() {
@@ -52,7 +52,7 @@ stop_ubuntu() {
 }
 
 start_github() {
-    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-github.yml up -d
+    ${COMPOSE_COMMAND} -f ${CWD}/compose/common.yml -f ${CWD}/compose/api.yml -f ${CWD}/compose/ui.yml -f ${CWD}/compose/demo-agents-github.yml up --remove-orphans -d
 }
 
 stop_github() {

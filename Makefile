@@ -9,13 +9,12 @@
 # More info on the awk command:
 # http://linuxcommand.org/lc3_adv_awk.php
 
-## HELP
-help: ## Display this concise help, ie only the porcelain target.
-	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+##@ Help
+help: ## Display this concise help, ie only the porcelain target
+	@awk 'BEGIN {FS = ":.*##"; printf "\033[1mUsage\033[0m\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-30s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
-help-all: ## Display all help items, ie including plumbing targets.
+help-all: ## Display all help items, ie including plumbing targets
 	@awk 'BEGIN {FS = ":.*#"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?#/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^#@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
-
 
 ## Set up environment at start
 include .env
@@ -35,17 +34,18 @@ demo-go-check-github: check-tools docker-check github-check-creds               
 demo-go-check-ubuntu: check-tools docker-check                                                                    # Check and set up creds before setting up ubuntu demo
 demo-recreate-all:    demo-destroy-all demo-up-all                                                                ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-catalogs load-system-security-plans  	## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     ## Start up demo, just AWS
-demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               ## Start up demo, just Azure
-demo-up-github:       demo-go-check-github compose-up-github                                                      ## Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      ## Start up demo, just Ubuntu
-demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github                                    ## Start up demo, just stuff that doesn't cost money
+demo-destroy-free:    demo-go-check-all compose-destroy                                                           ## Tear down whole demo
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-data                                  ## Start up demo
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     # Start up demo, just AWS
+demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               # Start up demo, just Azure
+demo-up-github:       demo-go-check-github compose-up-github                                                      # Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      # Start up demo, just Ubuntu
+demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github load-data                          ## Start up demo, just stuff that doesn't cost money
 demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
 ##@ Development
-compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
+compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do destroy_all
@@ -101,6 +101,8 @@ api-only-restart:    compose-down-api compose-up-api          # Restart common s
 build: docker-check                          ## Build images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do build
 
+load-data: load-catalogs load-system-security-plans   ## Load all the data in for the demo
+
 load-catalogs:                               ## Load in the catalogs for the demo
 	@echo "================================================================================"
 	@echo "Loading catalogs... (duplicate errors are OK)"
@@ -119,7 +121,7 @@ check-tools:                               # Checks that needed programs are ava
 	@if ! command -v jq &>/dev/null;  then echo "❌ ERROR: jq must be installed.";  exit 1; else /bin/echo -n ' jq installed...';      fi
 	@if ! command -v aws &>/dev/null; then echo "❌ ERROR: aws must be installed."; exit 1; else /bin/echo -n ' aws installed...'; fi
 	@if ! command -v az &>/dev/null;  then echo "❌ ERROR: az must be installed.";  exit 1; else /bin/echo -n ' az installed...';  fi
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 docker-check:                                # Check docker command works
 	@/bin/echo -n "Checking compose command: $$COMPOSE_COMMAND..."
@@ -132,7 +134,7 @@ docker-check:                                # Check docker command works
 		echo '================================================================================'; \
 		exit 1; \
 	fi
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 init-env: github-init-env aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
@@ -143,12 +145,12 @@ aws-init-env:                                # Ensure the .env file is set up fo
 aws-check-creds: aws-init-env         # Check AWS credentials exist
 	@/bin/echo -n "Checking AWS credentials..."
 	@./scripts/aws-check-creds.sh
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 aws-get-sts: aws-init-env                         # Update .env file with aws details
 	@/bin/echo -n "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@(aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 || exit) | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
 #@  Azure Setup
@@ -161,7 +163,7 @@ azure-check-tools:
 		echo "❌ ERROR: az needs installing."; \
 		exit 1; \
 	else \
-		echo "✅"; \
+		echo "\r\033[79C""✅"; \
 	fi
 
 azure-check-subscription-id: azure-check-tools
@@ -174,7 +176,7 @@ azure-check-subscription-id: azure-check-tools
 		echo "AZURE_SUBSCRIPTION_ID different from output of: az account show --query id --output tsv"; \
 		exit 1; \
 	fi
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-service-principal
 	@/bin/echo -n "Checking Azure credentials..."
@@ -182,12 +184,12 @@ azure-check-creds: azure-check-subscription-id azure-check-tools azure-create-se
 		echo "Azure credentials not set. Run\n\n\tmake azure-create-service-principal\n\nbefore retrying."; \
 		exit 1; \
 	fi
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 azure-create-service-principal: azure-init-env azure-check-subscription-id   # Get Azure creds (requires AZURE_SUBSCRIPTION_ID in env)
 	@/bin/echo -n "Getting Azure creds and updating .env file..."
 	@./scripts/azure-create-service-principal.sh
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 #@  Minikube Setup
 minikube-check-tools:                        # Check tools are available for running kube locally
@@ -205,7 +207,7 @@ github-init-env:                                # Ensure the .env file is set up
 github-check-creds:
 	@/bin/echo -n "Checking github access..."
 	@./scripts/check-github.sh
-	@echo "✅"
+	@echo "\r\033[79C""✅"
 
 
 #@  AWS Terraform
@@ -268,7 +270,8 @@ kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/cluster-role-binding.yaml
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/deployment.yaml
 
-#@ DEBUG
+#@  Debug
 print-env:                                   # Prints environment (for debug)
 	env
 	exit 1
+
