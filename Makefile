@@ -9,13 +9,12 @@
 # More info on the awk command:
 # http://linuxcommand.org/lc3_adv_awk.php
 
-## HELP
-help: ## Display this concise help, ie only the porcelain target.
-	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+##@ Help
+help: ## Display this concise help, ie only the porcelain target
+	@awk 'BEGIN {FS = ":.*##"; printf "\033[1mUsage\033[0m\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?##/ { printf "  \033[36m%-30s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
-help-all: ## Display all help items, ie including plumbing targets.
+help-all: ## Display all help items, ie including plumbing targets
 	@awk 'BEGIN {FS = ":.*#"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_0-9-]+:.*?#/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } /^#@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
-
 
 ## Set up environment at start
 include .env
@@ -37,16 +36,16 @@ demo-recreate-all:    demo-destroy-all demo-up-all                              
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
 demo-destroy-free:    demo-go-check-all compose-destroy                                                           ## Tear down whole demo
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-data                                  ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     ## Start up demo, just AWS
-demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               ## Start up demo, just Azure
-demo-up-github:       demo-go-check-github compose-up-github                                                      ## Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      ## Start up demo, just Ubuntu
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     # Start up demo, just AWS
+demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               # Start up demo, just Azure
+demo-up-github:       demo-go-check-github compose-up-github                                                      # Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      # Start up demo, just Ubuntu
 demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github load-data                          ## Start up demo, just stuff that doesn't cost money
 demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
 ##@ Development
-compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one. (Preserves Volumes)
+compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do destroy_all
@@ -271,7 +270,8 @@ kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/cluster-role-binding.yaml
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/deployment.yaml
 
-#@ DEBUG
+#@  Debug
 print-env:                                   # Prints environment (for debug)
 	env
 	exit 1
+
