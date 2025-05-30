@@ -2,14 +2,17 @@ services:
   configuration-service:
     image: ghcr.io/compliance-framework/configuration-service:0.2.9
     ports:
-      - "8080:8080"
+      - 8080:8080
     volumes:
-      - ./api.env:/.env
       - configuration-service-db:/data
     networks:
       - continuous-compliance
     environment:
       MONGO_URI: mongodb://mongo:27017
+      CCF_DB_DEBUG: 0
+      APP_PORT: 8080
+      CCF_DB_DRIVER: postgres
+      CCF_DB_CONNECTION: "host=db user=postgres password=postgres dbname=ccf port=5432 sslmode=disable"
 
 volumes:
   configuration-service-db:

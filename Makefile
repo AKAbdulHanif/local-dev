@@ -33,6 +33,7 @@ demo-go-check-azure:  check-tools docker-check azure-check-creds                
 demo-go-check-github: check-tools docker-check github-check-creds                                                 # Check and set up creds before setting up github demo
 demo-go-check-ubuntu: check-tools docker-check                                                                    # Check and set up creds before setting up ubuntu demo
 demo-recreate-all:    demo-destroy-all demo-up-all                                                                ## Tear down whole demo, then bring up
+demo-recreate-free:   demo-destroy-free demo-up-free                                                              ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
 demo-destroy-free:    demo-go-check-all compose-destroy                                                           ## Tear down whole demo
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-data                                  ## Start up demo
