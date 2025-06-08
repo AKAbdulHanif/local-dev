@@ -131,7 +131,8 @@ docker-check:                                # Check docker command works
 	else \
 		echo ""; \
 		echo '================================================================================'; \
-		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"\n'; \
+		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"'; \
+		echo "\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n"; \
 		echo '================================================================================'; \
 		exit 1; \
 	fi
