@@ -20,3 +20,6 @@ DEMO.md
 
 # minikube / k8s
 ghcr-secret.yaml
+
+# build artefacts
+.ccf_user_password
