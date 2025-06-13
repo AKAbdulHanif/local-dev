@@ -121,11 +121,12 @@ create-user:                            ## Create a test user
 	@echo "Create a test user 'test@example.com'"
 	@CCF_PASSWORD=$$(./scripts/create-user.sh); \
 	if [ -z "$$CCF_PASSWORD" ]; then \
-	  echo "❌ ERROR: Failed to create user"; \
-	  exit 1; \
+	  echo "❌ ERROR: Failed to create user. Could be because there is a user that already exists? Continuing..."; \
+	else \
+	  echo "Password: $$CCF_PASSWORD"; \
+	  echo "$$CCF_PASSWORD" > .ccf_user_password; \
+	  echo "Password also saved to file $$(pwd)/.cf_user_password"; \
 	fi; \
-	echo "Password: $$CCF_PASSWORD"; \
-	echo "$$CCF_PASSWORD" > .ccf_user_password; \
 	echo "... done"
 
 #@  Pre-flight checks
