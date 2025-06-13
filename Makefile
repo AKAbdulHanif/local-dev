@@ -285,8 +285,10 @@ kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/cluster-role-binding.yaml
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/deployment.yaml
 
-#@  Debug
+##@ Debug
 print-env:                                   # Prints environment (for debug)
-	env
-	exit 1
+	@env
+	@exit 1
 
+access-db:   ## Access Postgres database
+	@docker exec -ti postgres-db psql -Upostgres ccf

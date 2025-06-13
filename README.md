@@ -33,7 +33,7 @@ Copy the .env.example file to a .env file and fill out the field you are interes
 Run this:
 
 ```shell
-make demo-up
+make demo-up-free
 ```
 
 and follow instructions.
@@ -63,7 +63,7 @@ You can include these when running locally to populate the API and Data stores.
 make agents-only-restart
 ```
 
-## Access the Mongodb
+## Access Mongodb
 
 1. Get a shell on the mongodb pod (eg by hitting 's' in k9s on the pod)
 
@@ -103,6 +103,13 @@ db.plan.aggregate([
   }
 ])
 ```
+
+## Access Postgres DB
+
+Assuming you are using the default settings for the demo, accessing the db can be done with:
+
+`make access_db`
+
 
 ## Quickstart Gotchas
 
