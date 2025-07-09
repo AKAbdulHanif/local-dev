@@ -12,8 +12,6 @@ These are the components that it sets-up:
 
 - Plugin Registry: Whence the provider binaries are retrieved
 
-- MongoDB: The persistent data store
-
 Once the quickstart has been followed, there will be:
 
 - A running instance of CF using `kind` and scanning on an Azure subscription (this must be setup externally)
@@ -42,7 +40,7 @@ and follow instructions.
 
 There are cases where some services need to be excluded as you will work on them locally.
 
-For example, when working on the Configuration API locally, you need mongo, but will run the API
+For example, when working on the Configuration API locally, you need postgres, but will run the API
 using `go run main.go`.
 
 In such cases you can selectively run the services you need, after starting up the common ones.
@@ -63,63 +61,8 @@ You can include these when running locally to populate the API and Data stores.
 make agents-only-restart
 ```
 
-## Access Mongodb
-
-1. Get a shell on the mongodb pod (eg by hitting 's' in k9s on the pod)
-
-2. Run `mongosh`
-
-3. Run `use cf` to select the Compliance Framework database
-
-4. Run queries, eg:
-
-`show tables`
-
-`db.plan.findOne()`
-
-`db.plan.find()`
-
-Observations in the last 10 minutes:
-
-```
-db.plan.aggregate([
-  {
-    $unwind: "$results"
-  },
-  {
-    $unwind: "$results.observations"
-  },
-  {
-    $match: {
-      "results.observations.collected": {
-        $gte: new Date(new Date() - 10 * 60 * 1000)
-      }
-    }
-  },
-  {
-    $project: {
-      "observation": "$results.observations"
-    }
-  }
-])
-```
-
 ## Access Postgres DB
 
 Assuming you are using the default settings for the demo, accessing the db can be done with:
 
 `make access_db`
-
-
-## Quickstart Gotchas
-
-- There are known issues running MongoDB on non-AVX-supporting processors. In this event you will see this message in the mongodb-0 logs:
-
-```
-$ kubectl logs mongodb-0
-
-WARNING: MongoDB 5.0+ requires a CPU with AVX support, and your current system does not appear to have that!
-  see https://jira.mongodb.org/browse/SERVER-54407
-  see also https://www.mongodb.com/community/forums/t/mongodb-5-0-cpu-intel-g4650-compatibility/116610/2
-  see also https://github.com/docker-library/mongo/issues/485#issuecomment-891991814
-```
