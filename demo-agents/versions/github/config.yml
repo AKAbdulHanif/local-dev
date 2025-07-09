@@ -10,19 +10,19 @@ plugins:
     config:
       token: "" # This token is injected using the CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN variable in .env
       organization: compliance-framework
-    source: ghcr.io/compliance-framework/plugin-dependabot:v0.1.1
+    source: ghcr.io/compliance-framework/plugin-dependabot:v0.2.0
     policies:
-      - ghcr.io/compliance-framework/plugin-dependabot-policies:v0.1.0
+      - ghcr.io/compliance-framework/plugin-dependabot-policies:v0.2.0
     labels:
-      type: dependabot
+      tier: vcs
 
   github:
     schedule: "*/2 * * * *"
     config:
       token: "" # This token is injected using the CCF_PLUGINS_GITHUB_CONFIG_TOKEN variable in .env
       organization: compliance-framework
-    source: ghcr.io/compliance-framework/plugin-github-settings:v0.1.0
+    source: ghcr.io/compliance-framework/plugin-github-settings:v0.2.0
     policies:
-      - ghcr.io/compliance-framework/plugin-github-settings-policies:v0.1.0
+      - ghcr.io/compliance-framework/plugin-github-settings-policies:v0.2.0
     labels:
-      type: organization
+      tier: vcs
