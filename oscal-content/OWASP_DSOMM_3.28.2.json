@@ -1,4 +1,5 @@
 {
+    "catalog": {
         "uuid": "005c7b5d-7feb-4675-9496-fe739976347b",
         "metadata": {
             "title": "Electronic Version of OWASP DSOMM Controls - OWASP DevSecOps Maturity Model (DSOMM)",
@@ -3433,4 +3434,5 @@
                 ]
             }
         ]
+    }
 }

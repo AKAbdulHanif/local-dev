@@ -1,4 +1,5 @@
 {
+  "catalog": {
     "uuid": "9b0c9c43-2722-4bbb-b132-13d34fb94d45",
     "metadata": {
       "title": "Electronic Version of NIST SP 800-53 Rev 5.1.1 Controls and SP 800-53A Rev 5.1.1 Assessment Procedures",
@@ -253383,4 +253384,5 @@
         }
       ]
     }
+  }
 }

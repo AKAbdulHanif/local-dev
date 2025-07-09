@@ -1,4 +1,5 @@
 {
+  "catalog": {
     "uuid": "3aa9cff9-e3eb-4caa-a8d9-0e3fe9631fae",
     "metadata": {
       "title": "Electronic Version of SAMA Cyber Security Framework Controls and Assessment Procedures",
@@ -893,4 +894,5 @@
         ]
       }
     ]
+  }
 }

@@ -36,7 +36,7 @@ demo-recreate-all:    demo-destroy-all demo-up-all                              
 demo-recreate-free:   demo-destroy-free demo-up-free                                                              ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
 demo-destroy-free:    compose-destroy                                                                             ## Tear down whole demo
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all load-data                                  ## Start up demo
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all create-user load-data                      ## Start up demo
 demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     # Start up demo, just AWS
 demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               # Start up demo, just Azure
 demo-up-github:       demo-go-check-github compose-up-github                                                      # Start up demo, just Github
@@ -102,32 +102,18 @@ api-only-restart:    compose-down-api compose-up-api          # Restart common s
 build: docker-check                          ## Build images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do build
 
-load-data: load-catalogs load-system-security-plans   ## Load all the data in for the demo
-
-load-catalogs:                               ## Load in the catalogs for the demo
+load-data:
 	@echo "================================================================================"
-	@echo "Loading catalogs... (duplicate errors are OK)"
-	@CCF_USER_PASSWORD=$$(cat .ccf_user_password) ./scripts/load-catalogs.sh
-	@echo "... done"
+	@echo "Loading oscal content... (duplicate errors are OK)"
+	@./hack/local-shared/load-data.sh
+	@echo "... done"   ## Load all the data in for the demo
 
-load-system-security-plans:                            ## Load in the system security plans for the demo
+create-user:
 	@echo "================================================================================"
-	@echo "Loading system security plans... (duplicate errors are OK)"
-	@CCF_USER_PASSWORD=$$(cat .ccf_user_password) ./scripts/load-system-security-plans.sh
-	@echo "... done"
-
-create-user:                            ## Create a test user
-	@echo "================================================================================"
-	@echo "Create a test user 'test@example.com'"
-	@CCF_PASSWORD=$$(./scripts/create-user.sh); \
-	if [ -z "$$CCF_PASSWORD" ]; then \
-	  echo "❌ ERROR: Failed to create user. Could be because there is a user that already exists? Continuing..."; \
-	else \
-	  echo "Password: $$CCF_PASSWORD"; \
-	  echo "$$CCF_PASSWORD" > .ccf_user_password; \
-	  echo "Password also saved to file $$(pwd)/.cf_user_password"; \
-	fi; \
-	echo "... done"
+	@echo "Creating CCF User... (duplicate errors are OK)"
+	@./hack/local-shared/create-user.sh
+	@echo "CCF User: username=admin@example.com password=password"
+	@echo "... done"   ## Load all the data in for the demo
 
 #@  Pre-flight checks
 check-tools:                               # Checks that needed programs are available

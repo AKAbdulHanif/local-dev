@@ -1,4 +1,5 @@
 {
+    "catalog": {
         "uuid": "e2274d86-24c3-436f-b3ea-7f886c8e1e70",
         "metadata": {
             "title": "Electronic Version of NIST SP 800-218 Controls - The Secure Software Development Framework (SSDF)",
@@ -193,7 +194,7 @@
                                         "prose": "Example 1: Use existing tooling (e.g., workflow tracking, issue tracking, value stream mapping) to create an audit trail of the secure development-related actions that are performed for continuous improvement purposes.\nExample 2: Determine how often the collected information should be audited, and implement the necessary processes.\nExample 3: Establish and enforce security and retention policies for artifact data.\nExample 4: Assign responsibility for creating any needed artifacts that tools cannot generate.\n\n\nReferences:\n\nBSAFSS: PD.1-5\nBSIMM: SM1.4, SM3.4, SR1.3\nCNCFSSCP: Securing Build Pipelines—Verification, Automation, Controlled Environments; Securing Artefacts—Verification\nEO14028: 4e(i)(F), 4e(ii), 4e(v), 4e(ix)\nIEC62443: SM-12, SI-2\nMSSDL: 8\nOWASPSAMM: PC3-B\nOWASPSCVS: 3.13, 3.14\nPCISSLC: 2.5\nSCAGILE: Tasks Requiring the Help of Security Experts 9\nSCSIC: Vendor Software Delivery Integrity Controls\nSP80053: SA-15\nSP800161: SA-15\nSP800181: K0013; T0024"
                                     }
                                 ]
-                            }        
+                            }
                         ]
                     },
                     {
@@ -861,4 +862,5 @@
                 ]
             }
         ]
+    }
 }
