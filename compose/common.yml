@@ -1,12 +1,4 @@
 services:
-  mongo:
-    image: mongo:latest
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo:/data/db
-    networks:
-      - continuous-compliance
   db:
     image: postgres:17
     container_name: postgres-db
@@ -23,7 +15,6 @@ services:
       - continuous-compliance
 
 volumes:
-  mongo:
   pgdata:
 
 networks:

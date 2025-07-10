@@ -6,24 +6,22 @@ api:
 
 plugins:
   aws_ec2:
-    source: ghcr.io/compliance-framework/plugin-aws-ec2:v0.1.2
+    source: ghcr.io/compliance-framework/plugin-aws-ec2:v0.2.0
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-ec2-policies:v0.1.2
+      - ghcr.io/compliance-framework/plugin-aws-ec2-policies:v0.2.0
     labels:
-      type: aws
-      service: ec2
+      tier: cloud
+
   aws_aurora_psql:
-    source: ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql:v0.1.2
+    source: ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql:v0.2.0
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql-policies:v0.1.1
+      - ghcr.io/compliance-framework/plugin-aws-rds-aurora-psql-policies:v0.2.0
     labels:
-      type: aws
-      service: RDS
-      engine: aurora-psql
+      tier: cloud
+
   aws_networking:
-    source: ghcr.io/compliance-framework/plugin-aws-networking-security:v0.1.1
+    source: ghcr.io/compliance-framework/plugin-aws-networking-security:v0.2.0
     policies:
-      - ghcr.io/compliance-framework/plugin-aws-networking-security-policies:v0.1.0
+      - ghcr.io/compliance-framework/plugin-aws-networking-security-policies:v0.2.0
     labels:
-      type: aws
-      service: security-group
+      tier: cloud

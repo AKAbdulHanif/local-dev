@@ -6,9 +6,9 @@ api:
 
 plugins:
   apt-versions:
-    source: ghcr.io/compliance-framework/plugin-apt-versions:v0.3.1
+    source: ghcr.io/compliance-framework/plugin-apt-versions:v0.4.0
     policies:
-      - ghcr.io/compliance-framework/plugin-apt-versions-policies:v0.3.1
+      - ghcr.io/compliance-framework/plugin-apt-versions-policies:v0.4.0
     labels:
       group: private
       owner: sales-api
