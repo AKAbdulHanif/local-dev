@@ -9,6 +9,6 @@ services:
     hostname: github-worker-1
     volumes:
       - ../demo-agents/versions/github/config.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance

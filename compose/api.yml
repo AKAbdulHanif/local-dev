@@ -1,6 +1,6 @@
 services:
-  configuration-service:
-    image: ghcr.io/compliance-framework/configuration-service:0.3.0
+  api:
+    image: ghcr.io/compliance-framework/configuration-service:0.3.1
     ports:
       - 8080:8080
     volumes:
@@ -11,7 +11,7 @@ services:
       CCF_DB_DEBUG: 0
       APP_PORT: 8080
       CCF_DB_DRIVER: postgres
-      CCF_DB_CONNECTION: "host=db user=postgres password=postgres dbname=ccf port=5432 sslmode=disable"
+      CCF_DB_CONNECTION: host=postgres user=postgres password=postgres dbname=ccf port=5432 sslmode=disable
 
 volumes:
-  configuration-service-db:
+  oscal-content:

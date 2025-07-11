@@ -8,7 +8,7 @@ services:
     hostname: kube-prod-worker-1
     volumes:
       - ../demo-agents/versions/composite/config-1.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance
   worker-2:
@@ -20,7 +20,7 @@ services:
     hostname: kube-prod-worker-2
     volumes:
       - ../demo-agents/versions/composite/config-2.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance
   worker-3:
@@ -32,7 +32,7 @@ services:
     hostname: kube-prod-worker-3
     volumes:
       - ../demo-agents/versions/composite/config-3.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance
   worker-4:
@@ -44,7 +44,7 @@ services:
     hostname: kube-prod-worker-4
     volumes:
       - ../demo-agents/versions/composite/config-4.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance
   server-1:
@@ -56,6 +56,6 @@ services:
     hostname: server-ubuntu-2018-1
     volumes:
       - ../demo-agents/versions/apt-versions/config-1.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance

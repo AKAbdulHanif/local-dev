@@ -104,16 +104,16 @@ build: docker-check                          ## Build images
 
 load-data:
 	@echo "================================================================================"
-	@echo "Loading oscal content... (duplicate errors are OK)"
+	@echo "Loading OSCAL content... (duplicate errors are OK)"
 	@./hack/local-shared/load-data.sh
-	@echo "... done"   ## Load all the data in for the demo
+	@echo "... loading OSCAL content done"   ## Load all the data in for the demo
 
 create-user:
 	@echo "================================================================================"
-	@echo "Creating CCF User... (duplicate errors are OK)"
+	@echo "Creating CCF user... (duplicate errors are OK)"
 	@./hack/local-shared/create-user.sh
-	@echo "CCF User: username=admin@example.com password=password"
-	@echo "... done"   ## Load all the data in for the demo
+	@echo "\033[1mCCF User: username=admin@example.com password=password\033[0m"
+	@echo "... creating CCF user done"   ## Load all the data in for the demo
 
 #@  Pre-flight checks
 check-tools:                               # Checks that needed programs are available

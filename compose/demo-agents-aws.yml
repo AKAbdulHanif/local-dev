@@ -9,6 +9,6 @@ services:
     hostname: aws-worker-1
     volumes:
       - ../demo-agents/versions/aws/config.yml:/config.yml
-    env_file: "../.env"
+    env_file: ../.env
     networks:
       - continuous-compliance

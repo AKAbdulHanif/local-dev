@@ -1,5 +1,5 @@
 services:
-  db:
+  postgres:
     image: postgres:17
     container_name: postgres-db
     restart: always
@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: ccf
     ports:
-      - "5432:5432"
+      - 5432:5432
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
