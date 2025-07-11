@@ -35,12 +35,13 @@ demo-go-check-ubuntu: check-tools docker-check                                  
 demo-recreate-all:    demo-destroy-all demo-up-all                                                                ## Tear down whole demo, then bring up
 demo-recreate-free:   demo-destroy-free demo-up-free                                                              ## Tear down whole demo, then bring up
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
-demo-destroy-free:    compose-destroy                                                                             ## Tear down whole demo
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all create-user load-data                      ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws                                                     # Start up demo, just AWS
-demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure                                               # Start up demo, just Azure
-demo-up-github:       demo-go-check-github compose-up-github                                                      # Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu                                                      # Start up demo, just Ubuntu
+demo-destroy-aws:     demo-go-check-all compose-destroy aws-tf-destroy                                            ## Tear down AWS demo
+demo-destroy-free:    compose-destroy                                                                             ## Tear down free demo
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-free                               ## Start up demo
+demo-up-aws:          demo-go-check-aws aws-tf demo-up-free compose-up-aws                                        # Start up demo, just AWS, and free
+demo-up-azure:        demo-go-check-azure azure-tf demo-up-free compose-up-azure                                  # Start up demo, just Azure, and free
+demo-up-github:       demo-go-check-github compose-up-github create-user load-data                                # Start up demo, just Github
+demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu create-user load-data                                # Start up demo, just Ubuntu
 demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github create-user load-data              ## Start up demo, just stuff that doesn't cost money
 demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
