@@ -54,57 +54,57 @@ demo-status:                                                                    
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do destroy_all
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do destroy_all
 
 compose-down-all: docker-check                   ## Bring down environment
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_all
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do stop_all
 
 compose-down-common: build                            # Bring down common
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_common
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do stop_common
 
 compose-down-api: build                            # Bring down api
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_api
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do stop_api
 
 compose-down-aws: build                            # Bring down AWS
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_aws
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do stop_aws
 
 compose-down-free: build                            # Bring down free providers
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_free
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do stop_free
 
 compose-up-all: build                            ## Bring everything up
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_all
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_all
 
 compose-up-common: build                            # Bring up common
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_common
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_common
 
 compose-up-api: build                            # Bring up api
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_api
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_api
 
 compose-up-aws: build                            # Bring up AWS
-	COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_aws_and_free
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_aws_and_free
 
 compose-up-free: build                            # Bring up free providers
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_free
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_free
 
 compose-pull: docker-check                   # Update all local images
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do pull
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do pull
 
 common-only-restart: compose-down-common compose-up-common    # Restart common services only
 api-only-restart:    compose-down-api compose-up-api          # Restart common services and api only
 
 build: docker-check                          ## Build images
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do build
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do build
 
 load-data:
 	@echo "================================================================================"
 	@echo "Loading OSCAL content... (duplicate errors are OK)"
-	@./hack/local-shared/load-data.sh
+	@./scripts/load-data.sh
 	@echo "... loading OSCAL content done"   ## Load all the data in for the demo
 
 create-user:
 	@echo "================================================================================"
 	@echo "Creating CCF user... (duplicate errors are OK)"
-	@./hack/local-shared/create-user.sh
+	@./scripts/create-user.sh
 	@echo "\033[1mCCF User: username=admin@example.com password=password\033[0m"
 	@echo "... creating CCF user done"   ## Load all the data in for the demo
 
