@@ -16,13 +16,26 @@ plugins:
     labels:
       tier: vcs
 
-  github:
+  github_compliance_framework:
     schedule: "*/2 * * * *"
     config:
-      token: "" # This token is injected using the CCF_PLUGINS_GITHUB_CONFIG_TOKEN variable in .env
+      token: "" # This token is injected using the CCF_PLUGINS_GITHUB_COMPLIANCE_FRAMEWORK_CONFIG_TOKEN variable in .env
       organization: compliance-framework
     source: ghcr.io/compliance-framework/plugin-github-settings:v0.2.0
     policies:
       - ghcr.io/compliance-framework/plugin-github-settings-policies:v0.2.0
     labels:
       tier: vcs
+      team: ccf
+
+  github_containersolutions:
+    schedule: "*/2 * * * *"
+    config:
+      token: "" # This token is injected using the CCF_PLUGINS_GITHUB_CONTAINERSOLUTIONS_CONFIG_TOKEN variable in .env
+      organization: containersolutions
+    source: ghcr.io/compliance-framework/plugin-github-settings:v0.2.0
+    policies:
+      - ghcr.io/compliance-framework/plugin-github-settings-policies:v0.2.0
+    labels:
+      tier: vcs
+      team: containersolutions

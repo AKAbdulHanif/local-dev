@@ -27,24 +27,28 @@ COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
 ##@ Demo
-demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds               # Check and set up creds before setting up demo
-demo-go-check-aws:    check-tools docker-check aws-check-creds                                                    # Check and set up creds before setting up AWS demo
-demo-go-check-azure:  check-tools docker-check azure-check-creds                                                  # Check and set up creds before setting up Azure demo
-demo-go-check-github: check-tools docker-check github-check-creds                                                 # Check and set up creds before setting up github demo
-demo-go-check-ubuntu: check-tools docker-check                                                                    # Check and set up creds before setting up ubuntu demo
-demo-recreate-all:    demo-destroy-all demo-up-all                                                                ## Tear down whole demo, then bring up
-demo-recreate-free:   demo-destroy-free demo-up-free                                                              ## Tear down whole demo, then bring up
-demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy                           ## Tear down whole demo
-demo-destroy-aws:     demo-go-check-all compose-destroy aws-tf-destroy                                            ## Tear down AWS demo
-demo-destroy-free:    compose-destroy                                                                             ## Tear down free demo
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-free                               ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf demo-up-free compose-up-aws                                        # Start up demo, just AWS, and free
-demo-up-azure:        demo-go-check-azure azure-tf demo-up-free compose-up-azure                                  # Start up demo, just Azure, and free
-demo-up-github:       demo-go-check-github compose-up-github create-user load-data                                # Start up demo, just Github
-demo-up-ubuntu:       demo-go-check-github compose-up-ubuntu create-user load-data                                # Start up demo, just Ubuntu
-demo-up-free:         demo-go-check-github compose-up-ubuntu compose-up-github create-user load-data              ## Start up demo, just stuff that doesn't cost money
+demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds  # Check and set up creds before setting up demo
+demo-go-check-aws:    check-tools docker-check aws-check-creds                                       # Check and set up creds before setting up AWS demo
+demo-go-check-azure:  check-tools docker-check azure-check-creds                                     # Check and set up creds before setting up Azure demo
+demo-go-check-github: check-tools docker-check github-check-creds                                    # Check and set up creds before setting up github demo
+demo-go-check-ubuntu: check-tools docker-check                                                       # Check and set up creds before setting up ubuntu demo
+
+demo-recreate-all:    demo-destroy-all demo-up-all                                                   ## Tear down whole demo, then bring up
+demo-recreate-aws:    demo-destroy-aws demo-up-aws                                                   ## Tear down AWS demo, then bring up
+demo-recreate-free:   demo-destroy-free demo-up-free                                                 ## Tear down free demo, then bring up
+
+demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy              ## Tear down whole demo
+demo-destroy-aws:     demo-go-check-all compose-destroy aws-tf-destroy                               ## Tear down AWS demo
+demo-destroy-free:    compose-destroy                                                                ## Tear down free demo
+
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-free                  ## Start up demo
+demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws create-user load-data                  ## Start up AWS demo, and free
+demo-up-free:         demo-go-check-github compose-up-free create-user load-data                     ## Start up demo, just stuff that doesn't cost money
+
 demo-status:                                                                                                      ## Report on status of demo
 	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
+
+#demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure create-user load-data                        # Start up demo, just Azure, deprecated (expensive, but included in 'all')
 
 ##@ Development
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
@@ -64,14 +68,8 @@ compose-down-api: build                            # Bring down api
 compose-down-aws: build                            # Bring down AWS
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_aws
 
-compose-down-azure: build                            # Bring down Azure
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_azure
-
-compose-down-github: build                            # Bring down github
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_github
-
-compose-down-ubuntu: build                            # Bring down ubuntu
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_ubuntu
+compose-down-free: build                            # Bring down free providers
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do stop_free
 
 compose-up-all: build                            ## Bring everything up
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_all
@@ -83,16 +81,10 @@ compose-up-api: build                            # Bring up api
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_api
 
 compose-up-aws: build                            # Bring up AWS
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_aws
+	COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_aws_and_free
 
-compose-up-azure: build                            # Bring up Azure
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_azure
-
-compose-up-github: build                            # Bring up GitHub
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_github
-
-compose-up-ubuntu: build                            # Bring up ubuntu
-	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_ubuntu
+compose-up-free: build                            # Bring up free providers
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do start_free
 
 compose-pull: docker-check                   # Update all local images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./hack/local-shared/do pull
