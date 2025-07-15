@@ -1,4 +1,5 @@
 # Don't put a hashbang here!
+
 TMPFILE="$(mktemp)"
 
 USER_TYPE=$(az account show --query user.type -o tsv)

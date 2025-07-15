@@ -1,3 +1,5 @@
+#!/bin/bash
+
 if ! aws sts get-caller-identity >/dev/null 2>&1; then
     echo "'aws sts get-caller-identity' was not run successfully, running 'make aws-get-sts'"
     make aws-get-sts

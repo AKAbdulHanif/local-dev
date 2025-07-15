@@ -8,7 +8,6 @@ then
 	exit 1
 fi
 
-set -x
 NUM_REPOS="$(curl -s -H "Authorization: token ${CCF_PLUGINS_GITHUB_CONTAINERSOLUTIONS_CONFIG_TOKEN}" https://api.github.com/orgs/compliance-framework/repos\?per_page\=100 | jq '[.[]] | length')"
 if [[ ${NUM_REPOS} -eq 0 ]]
 then

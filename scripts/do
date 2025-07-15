@@ -1,63 +1,63 @@
 #!/bin/bash
 
+cd "$(dirname "$0")/../compose" || exit 1
 COMPOSE_COMMAND="${COMPOSE_COMMAND:-podman-compose}"
-CWD=$(pwd)
 
 start_common() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/ui.yml" up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f ui.yml up --remove-orphans -d
 }
 
 stop_common() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/ui.yml" down
+    ${COMPOSE_COMMAND} -f common.yml -f ui.yml down
 }
 
 start_api() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" up -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml up -d
 }
 
 stop_api() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml down
 }
 
 start_all() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" up -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up -d
 }
 
 stop_all() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f ompose/demo-agents-github.yml -f demo-agents-ubuntu.yml down
 }
 
 start_aws_and_free() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
 stop_aws_and_free() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
 }
 
 start_free() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
 stop_free() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
 }
 
 pull() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" pull
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml pull
 }
 
 destroy_all() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" down -v
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down -v
 }
 
 build() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" build
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml build
 }
 
 # Run is the default function. No need to call its name.
 run() {
-    ${COMPOSE_COMMAND} -f "${CWD}/compose/common.yml" -f "${CWD}/compose/api.yml" -f "${CWD}/compose/ui.yml" -f "${CWD}/compose/demo-agents-aws.yml" -f "${CWD}/compose/demo-agents-azure.yml" -f "${CWD}/compose/demo-agents-github.yml" -f "${CWD}/compose/demo-agents-ubuntu.yml" "$@"
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml "$@"
 }
 
 # Check if the function exists
