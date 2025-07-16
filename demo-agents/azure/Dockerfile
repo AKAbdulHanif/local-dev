@@ -1,6 +1,6 @@
 FROM ubuntu
 
-ARG AGENT_VERSION="0.1.1"
+ARG AGENT_VERSION="0.2.1"
 
 RUN apt-get update && \
     apt-get install wget golang-go git vim curl -y
