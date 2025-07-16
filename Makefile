@@ -46,7 +46,7 @@ demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws create-user load-d
 demo-up-free:         demo-go-check-github compose-up-free create-user load-data                     ## Start up demo, just stuff that doesn't cost money
 
 demo-status:                                                                                                      ## Report on status of demo
-	@if docker ps | grep compose-configuration-service-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
+	@if docker ps | grep compose-api-1 | grep -q Up; then echo "Demo is up, go to https://localhost:8000"; else echo "Demo down"; fi
 
 #demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure create-user load-data                        # Start up demo, just Azure, deprecated (expensive, but included in 'all')
 

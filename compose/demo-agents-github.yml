@@ -4,8 +4,8 @@ services:
     build:
       context: ../demo-agents/ubuntu
       args:
-        AGENT_VERSION: 0.2.0
-    image: demo-agent:0.2.0
+        AGENT_VERSION: 0.2.1
+    image: demo-agent:0.2.1
     hostname: github-worker-1
     volumes:
       - ../demo-agents/versions/github/config.yml:/config.yml

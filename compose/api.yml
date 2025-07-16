@@ -1,6 +1,6 @@
 services:
   api:
-    image: ghcr.io/compliance-framework/configuration-service:0.3.2
+    image: ghcr.io/compliance-framework/api:0.4.0
     ports:
       - 8080:8080
     volumes:

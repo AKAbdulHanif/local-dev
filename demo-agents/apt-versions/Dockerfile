@@ -1,6 +1,6 @@
 FROM ubuntu:18.04
 
-ARG AGENT_VERSION="0.0.13"
+ARG AGENT_VERSION="0.2.1"
 
 RUN apt-get update -y && \
     apt-get upgrade -y && \
