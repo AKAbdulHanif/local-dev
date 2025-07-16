@@ -123,8 +123,7 @@ docker-check:                                # Check docker command works
 	else \
 		echo ""; \
 		echo '================================================================================'; \
-		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\n\texport COMPOSE_COMMAND="docker compose"'; \
-		echo "\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n"; \
+		echo 'Docker should be running (is it?) and the compose command set up, eg:\n\nexport COMPOSE_COMMAND="docker compose"; source <(grep '"'"'^[A-Z_]'"'"' .env | sed '"'"'s/^/export /'"'"')\n'; \
 		echo '================================================================================'; \
 		exit 1; \
 	fi
@@ -145,7 +144,7 @@ aws-get-sts: aws-init-env                         # Update .env file with aws de
 	@/bin/echo -n "Getting AWS creds by running 'aws sts get-session-token' ..."
 	@(aws sts get-session-token --profile ccf-demo-1 --duration-seconds 129600 || exit) | tee | grep -E '(Key|Token)' | sed 's/^[^"]*"\([a-zA-Z]*\)": "\([^"]*\)",/\1=\2/' | sed 's/AccessKeyId/AWS_ACCESS_KEY_ID/;s/SecretAccessKey/AWS_SECRET_ACCESS_KEY/;s/SessionToken/AWS_SESSION_TOKEN/' | while IFS='=' read -r key value; do sed -i.bak "s|^$$key=.*|$$key=$$value|" .env; done
 	@echo "\r\033[79C""✅"
-	@echo "Now run:\n\n\tsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
+	@echo "Now run:\n\nsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
 #@  Azure Setup
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
