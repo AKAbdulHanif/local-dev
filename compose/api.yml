@@ -1,6 +1,6 @@
 services:
   api:
-    image: ghcr.io/compliance-framework/api:0.4.0
+    image: ghcr.io/compliance-framework/api:0.4.1
     ports:
       - 8080:8080
     volumes:
@@ -12,6 +12,7 @@ services:
       APP_PORT: 8080
       CCF_DB_DRIVER: postgres
       CCF_DB_CONNECTION: host=postgres user=postgres password=postgres dbname=ccf port=5432 sslmode=disable
+      CCF_API_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:8000
 
 volumes:
   oscal-content:
