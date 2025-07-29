@@ -26,7 +26,7 @@ K8S_NAMESPACE=ccf
 COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
-##@ Demo
+#@  Demo
 demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds  # Check and set up creds before setting up demo
 demo-go-check-aws:    check-tools docker-check aws-check-creds                                       # Check and set up creds before setting up AWS demo
 demo-go-check-azure:  check-tools docker-check azure-check-creds                                     # Check and set up creds before setting up Azure demo
@@ -54,7 +54,7 @@ demo-run-specific:                                                              
 
 #demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure demo-up-load                    # Start up demo, just Azure, deprecated (expensive, but included in 'all')
 
-##@ Development
+#@  Development
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes
@@ -99,13 +99,15 @@ api-only-restart:    compose-down-api compose-up-api          # Restart common s
 build: docker-check                          ## Build images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do build
 
-load-data:
+
+#@  Load data
+load-data:     ## Load OSCAL content into the demo
 	@echo "================================================================================"
 	@echo "Loading OSCAL content... (duplicate errors are OK)"
 	@./scripts/load-data.sh
 	@echo "... loading OSCAL content done"   ## Load all the data in for the demo
 
-create-user:
+create-user:   ## Create a CCF user for the demo
 	@echo "================================================================================"
 	@echo "Creating CCF user... (duplicate errors are OK)"
 	@./scripts/create-user.sh
@@ -135,7 +137,7 @@ docker-check:                                # Check docker command works
 
 init-env: github-init-env aws-init-env azure-init-env        # Ensure the .env file is set up for use with dummy values
 
-#@  AWS Setup
+#@  AWS setup
 aws-init-env:                                # Ensure the .env file is set up for use with dummy values for AWS
 	@for var in AWS_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -150,7 +152,7 @@ aws-get-sts: aws-init-env                         # Update .env file with aws de
 	@echo "\r\033[79C""✅"
 	@echo "Now run:\n\nsource <(grep '^[A-Z_]' .env | sed 's/^/export /')\n\nand re-run your original makefile command"
 
-#@  Azure Setup
+#@  Azure setup
 azure-init-env:                                     # Ensure the .env file is set up for use with dummy values for Azure
 	@for var in AZURE_SUBSCRIPTION_ID AZURE_CLIENT_SECRET AZURE_CLIENT_ID AZURE_TENANT_ID; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -188,7 +190,7 @@ azure-create-service-principal: azure-init-env azure-check-subscription-id   # G
 	@./scripts/azure-create-service-principal.sh
 	@echo "\r\033[79C""✅"
 
-#@  Minikube Setup
+#@  Minikube setup
 minikube-check-tools:                        # Check tools are available for running kube locally
 	@if ! command -v minikube &>/dev/null || ! command -v kubectl &>/dev/null; then \
 		echo "❌ ERROR: Both minikube and kubectl must be installed."; \
@@ -197,7 +199,7 @@ minikube-check-tools:                        # Check tools are available for run
 		echo "✅ All required tools (minikube and kubectl) are installed."; \
 	fi
 
-#@  GitHub Setup
+#@  GitHub setup
 github-init-env:                                # Ensure the .env file is set up for use with dummy values for GitHub
 	@for var in CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN CCF_PLUGINS_GITHUB_CONFIG_TOKEN; do grep -q "^$$var=" .env || echo "$$var=" >> .env; done
 
@@ -207,7 +209,7 @@ github-check-creds:
 	@echo "\r\033[79C""✅"
 
 
-#@  AWS Terraform
+#@  AWS terraform
 aws-tf: aws-check-creds                      # Set up Terraform for aws
 	@pushd ./terraform/aws && terraform init; \
 	if [ $$? -ne 0 ]; then \
@@ -233,7 +235,7 @@ aws-tf-destroy: aws-check-creds              # Destroy Terraform for aws
 		exit 1; \
 	fi
 
-#@  Azure Terraform
+#@  Azure terraform
 azure-tf:  # Set up Terraform for Azure
 	@pushd ./terraform/azure && \
 	terraform init -input=false && \
@@ -260,7 +262,7 @@ minikube-run: minikube-check-tools           ## Start up minikube
 kubernetes-ns: minikube-run                  ## Create minikube namespace
 	@kubectl get ns | grep $(K8S_NAMESPACE) >/dev/null 2>&1 || kubectl create namespace $(K8S_NAMESPACE)
 
-# Deploy Kubernetes resources
+# Deploy kubernetes resources
 kubernetes-agent-deployment: kubernetes-ns   ## Deploy agent to Kubernetes
 	@echo "Applying perms and agent/plugins"
 	@kubectl apply -n $(K8S_NAMESPACE) -f ./demo-agents/versions/k8s-native/cluster-role.yaml
@@ -274,3 +276,7 @@ print-env:                                   # Prints environment (for debug)
 
 access-db:   ## Access Postgres database
 	@docker exec -ti postgres-db psql -Upostgres ccf
+
+access-db-container:   ## Access Postgres database
+	@echo "To access db: psql -Upostgres ccf"
+	@docker exec -ti postgres-db bash
