@@ -1,6 +1,6 @@
 services:
   ui:
-    image: ghcr.io/compliance-framework/ui:2.0.0
+    image: ghcr.io/compliance-framework/ui:2.0.1
     ports:
       - 8000:80
     volumes:
