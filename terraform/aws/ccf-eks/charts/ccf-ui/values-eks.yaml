@@ -8,6 +8,13 @@ ui:
   config:
     apiUrl: "https://api.sonny.cloud"
 
+# Disable Traefik-specific resources
+traefik:
+  enabled: false
+
+ingressRoute:
+  enabled: false
+
 ingress:
   enabled: true
   className: alb
