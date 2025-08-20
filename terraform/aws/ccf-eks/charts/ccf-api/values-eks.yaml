@@ -25,6 +25,11 @@ externalDatabase:
   existingSecret: "ccf-postgresql"
   existingSecretPasswordKey: "postgres-password"
 
+# Enable OSCAL test data import
+importOscal:
+  enabled: true
+  importAll: true  # Import all JSON files from testdata
+
 # Disable Traefik-specific resources
 traefik:
   enabled: false
