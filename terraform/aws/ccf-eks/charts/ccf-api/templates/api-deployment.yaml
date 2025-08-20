@@ -71,12 +71,17 @@ spec:
         - name: PGPASSWORD
           valueFrom:
             secretKeyRef:
-              {{- if .Values.postgresql.auth.existingSecret }}
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
               name: {{ .Values.postgresql.auth.existingSecret }}
               key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
-              {{- else }}
+                {{- else }}
               name: {{ include "ccf-api.fullname" . }}-secrets
               key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
               {{- end }}
         - name: DATABASE_USERNAME
           valueFrom:
@@ -86,12 +91,17 @@ spec:
         - name: DATABASE_PASSWORD
           valueFrom:
             secretKeyRef:
-              {{- if .Values.postgresql.auth.existingSecret }}
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
               name: {{ .Values.postgresql.auth.existingSecret }}
               key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
-              {{- else }}
+                {{- else }}
               name: {{ include "ccf-api.fullname" . }}-secrets
               key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
               {{- end }}
         - name: DATABASE_NAME
           valueFrom:
