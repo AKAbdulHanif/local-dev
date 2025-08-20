@@ -12,7 +12,11 @@ api:
     CCF_DB_USER: "ccf"
 
 postgresql:
-  enabled: false  # Using existing PostgreSQL deployed separately
+  enabled: true  # Enable PostgreSQL subchart but specify existing secret
+  auth:
+    existingSecret: "ccf-postgresql"  # Use the existing secret created by PostgreSQL StatefulSet
+    secretKeys:
+      adminPasswordKey: "postgres-password"  # Key in secret for admin password
 
 # Disable Traefik-specific resources
 traefik:
