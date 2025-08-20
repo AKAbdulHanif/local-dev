@@ -25,20 +25,19 @@ This directory contains Terraform and deployment scripts for deploying the CCF (
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## Current Status
+## Components
 
-✅ **Infrastructure Deployed Successfully**
-
-The following components have been deployed:
-- ✅ VPC and networking infrastructure (3 AZs with public/private/database subnets)
-- ✅ EKS cluster v1.30 with managed node groups (2 nodes)
-- ✅ IAM roles and OIDC provider for IRSA
-- ✅ EKS addons (VPC CNI, CoreDNS, kube-proxy, EBS CSI driver)
-- ✅ GP3 StorageClass for persistent volumes
-- ✅ ArgoCD for GitOps (accessible via NLB)
-- ✅ PostgreSQL database (in-cluster with 10Gi storage)
-- ✅ ACM certificates for HTTPS (sonny.cloud domain)
-- ⚠️ AWS Load Balancer Controller (requires additional IAM permissions)
+The following components are deployed:
+- VPC and networking infrastructure (3 AZs with public/private/database subnets)
+- EKS cluster v1.30 with managed node groups
+- IAM roles and OIDC provider for IRSA
+- EKS addons (VPC CNI, CoreDNS, kube-proxy, EBS CSI driver)
+- GP3 StorageClass for persistent volumes
+- ArgoCD for GitOps (accessible via NLB)
+- PostgreSQL database (in-cluster with persistent storage)
+- ACM certificates for HTTPS
+- AWS Load Balancer Controller for ingress management
+- External DNS for automatic Route53 DNS management
 
 ## Prerequisites
 
@@ -46,6 +45,7 @@ The following components have been deployed:
 - Terraform >= 1.0
 - kubectl
 - helm
+- GitHub Personal Access Token (for ArgoCD to access private repos)
 - AWS profile with necessary permissions (EKS, EC2, IAM, etc.)
 
 ## Directory Structure
@@ -245,12 +245,13 @@ For full deployment including AWS Load Balancer Controller, the AWS profile need
 - ACM access for certificate management
 - ELB/ALB access for load balancers
 
-### Current Limitations
+### DNS Management
 
-Due to IAM permission constraints:
-- AWS Load Balancer Controller is commented out in `eks/alb-controller.tf`
-- To enable ALB Controller, uncomment the code and ensure proper IAM permissions
-- Currently using NLB for ArgoCD instead of ALB ingress
+DNS records are managed automatically by External DNS:
+- Monitors Kubernetes Ingress resources
+- Creates/updates Route53 records based on ingress annotations
+- No manual DNS configuration required
+- TTL set to 300 seconds for quick updates
 
 ## Troubleshooting
 

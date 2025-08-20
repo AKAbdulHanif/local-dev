@@ -24,6 +24,9 @@ ingress:
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:448923944987:certificate/9efd8a79-ee56-4d43-a188-691354ec1f28
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
+    # External DNS annotations for automatic Route53 management
+    external-dns.alpha.kubernetes.io/hostname: sonny.cloud
+    external-dns.alpha.kubernetes.io/ttl: "300"
   hosts:
     - host: sonny.cloud
       paths:
