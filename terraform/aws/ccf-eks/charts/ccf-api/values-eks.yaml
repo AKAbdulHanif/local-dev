@@ -1,0 +1,30 @@
+# EKS-specific values for CCF API
+api:
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: Always
+  
+  env:
+    CCF_DB_HOST: "ccf-postgresql.ccf.svc.cluster.local"
+    CCF_DB_PORT: "5432"
+    CCF_DB_NAME: "ccf"
+    CCF_DB_USER: "ccf"
+
+postgresql:
+  enabled: false  # Using existing PostgreSQL deployed separately
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:448923944987:certificate/9efd8a79-ee56-4d43-a188-691354ec1f28
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+  hosts:
+    - host: api.sonny.cloud
+      paths:
+        - path: /
+          pathType: Prefix

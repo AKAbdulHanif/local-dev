@@ -9,47 +9,12 @@ spec:
   project: default
   source:
     repoURL: https://github.com/compliance-framework/local-dev.git
-    targetRevision: HEAD
+    targetRevision: eks-deployment
     path: terraform/aws/ccf-eks/charts/ccf-api
     helm:
       valueFiles:
         - values.yaml
-      parameters:
-        # Image configuration
-        - name: api.image.repository
-          value: ghcr.io/compliance-framework/api
-        - name: api.image.tag
-          value: latest
-        - name: api.image.pullPolicy
-          value: Always
-        # Database configuration for in-cluster PostgreSQL
-        - name: postgresql.enabled
-          value: "false"  # Using existing PostgreSQL
-        - name: api.env.CCF_DB_HOST
-          value: ccf-postgresql.ccf.svc.cluster.local
-        - name: api.env.CCF_DB_PORT
-          value: "5432"
-        - name: api.env.CCF_DB_NAME
-          value: ccf
-        - name: api.env.CCF_DB_USER
-          value: ccf
-        # Ingress configuration for ALB (when available)
-        - name: ingress.enabled
-          value: "true"
-        - name: ingress.className
-          value: alb
-        - name: ingress.hosts[0].host
-          value: api.sonny.cloud
-        - name: ingress.hosts[0].paths[0].path
-          value: /
-        - name: ingress.hosts[0].paths[0].pathType
-          value: Prefix
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/scheme
-          value: internet-facing
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/target-type
-          value: ip
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/certificate-arn
-          value: arn:aws:acm:eu-west-1:448923944987:certificate/9efd8a79-ee56-4d43-a188-691354ec1f28
+        - values-eks.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: ccf
@@ -71,39 +36,12 @@ spec:
   project: default
   source:
     repoURL: https://github.com/compliance-framework/local-dev.git
-    targetRevision: HEAD
+    targetRevision: eks-deployment
     path: terraform/aws/ccf-eks/charts/ccf-ui
     helm:
       valueFiles:
         - values.yaml
-      parameters:
-        # Image configuration
-        - name: ui.image.repository
-          value: ghcr.io/compliance-framework/ui
-        - name: ui.image.tag
-          value: latest
-        - name: ui.image.pullPolicy
-          value: Always
-        # API URL configuration
-        - name: ui.config.apiUrl
-          value: https://api.sonny.cloud
-        # Ingress configuration for ALB (when available)
-        - name: ingress.enabled
-          value: "true"
-        - name: ingress.className
-          value: alb
-        - name: ingress.hosts[0].host
-          value: sonny.cloud
-        - name: ingress.hosts[0].paths[0].path
-          value: /
-        - name: ingress.hosts[0].paths[0].pathType
-          value: Prefix
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/scheme
-          value: internet-facing
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/target-type
-          value: ip
-        - name: ingress.annotations.alb\\.ingress\\.kubernetes\\.io/certificate-arn
-          value: arn:aws:acm:eu-west-1:448923944987:certificate/9efd8a79-ee56-4d43-a188-691354ec1f28
+        - values-eks.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: ccf
