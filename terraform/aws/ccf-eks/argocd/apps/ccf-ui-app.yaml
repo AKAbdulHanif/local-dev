@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ccf-ui
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/ccf-deployments  # Update with your repo
+    targetRevision: HEAD
+    path: charts/ccf-ui
+    helm:
+      valueFiles:
+        - ../../helm-values/ccf-ui-values-eks.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ccf
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
