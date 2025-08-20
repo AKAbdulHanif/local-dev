@@ -9,7 +9,7 @@ spec:
   type: {{ .Values.api.service.type }}
   ports:
   - port: {{ .Values.api.service.port }}
-    targetPort: {{ .Values.api.service.port }}
+    targetPort: 8081
     {{- if and (eq .Values.api.service.type "NodePort") .Values.api.service.nodePort }}
     nodePort: {{ .Values.api.service.nodePort }}
     {{- end }}

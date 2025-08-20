@@ -30,7 +30,20 @@ spec:
       securityContext:
         {{- toYaml .Values.securityContext | nindent 8 }}
       {{- end }}
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: {{ include "ccf-api.fullname" . }}-nginx-config
       containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 8081
+          name: http-proxy
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
       - name: api
         image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
         imagePullPolicy: {{ .Values.api.image.pullPolicy }}
