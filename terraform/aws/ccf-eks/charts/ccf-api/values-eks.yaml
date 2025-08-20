@@ -10,6 +10,7 @@ api:
     CCF_DB_PORT: "5432"
     CCF_DB_NAME: "ccf"
     CCF_DB_USER: "ccf"
+    API_ALLOWED_ORIGINS: "https://sonny.cloud,http://localhost:3000"
 
 postgresql:
   enabled: false  # Using existing PostgreSQL deployed separately
