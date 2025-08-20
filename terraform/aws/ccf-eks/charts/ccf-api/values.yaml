@@ -1,0 +1,249 @@
+# Default values for ccf.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Global settings
+global:
+  # Environment name (dev, staging, prod)
+  environment: dev
+
+# CCF API Configuration
+api:
+  # Number of API replicas
+  replicaCount: 1
+  
+  # Configuration settings
+  config:
+    dbSslMode: "disable"  # Options: disable, require, verify-ca, verify-full
+  
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: Always  # Always pull to get latest
+  
+  service:
+    type: ClusterIP
+    port: 8080
+  
+  # Resource limits and requests
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  
+  # Environment variables (non-sensitive only)
+  env:
+    APP_PORT: "8080"
+    CCF_DB_DRIVER: "postgres"
+    # Additional env vars can be added here
+  
+  # Authentication configuration
+  auth:
+    # Reference to existing secret containing auth credentials
+    # If not set, secrets will be auto-generated
+    existingSecret: ""  # e.g., "ccf-api-secrets"
+    # Keys in the existing secret (if using existingSecret)
+    secretKeys:
+      jwtSecret: "jwt-secret"
+      apiKey: "api-key"
+    # Direct values (only used if existingSecret is not set)
+    jwtSecret: ""  # If empty, will be auto-generated
+    apiKey: ""  # Optional API key for additional security
+  
+  # Logging
+  logLevel: "info"  # debug, info, warn, error
+  
+  # Health probe configuration
+  healthProbes:
+    enabled: true  # Enable health checks for pod management
+  
+  livenessProbe:
+    initialDelaySeconds: 30
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  
+  readinessProbe:
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    successThreshold: 1
+  
+  # Database connection will be constructed from postgres values
+  # CCF_DB_CONNECTION is built dynamically in the template
+
+# PostgreSQL Configuration
+postgresql:
+  enabled: true
+  
+  image:
+    repository: postgres
+    tag: "17.5"
+    pullPolicy: IfNotPresent
+  
+  # PostgreSQL authentication
+  auth:
+    username: postgres
+    database: ccf
+    # REQUIRED: Reference to existing Kubernetes secret containing passwords
+    existingSecret: ""  # Must be set to deploy - contains 'postgres-password' key
+    secretKeys:
+      adminPasswordKey: "postgres-password"  # Key in secret for admin password
+      userPasswordKey: "password"  # Key in secret for user password
+  
+  # SSL/TLS configuration
+  ssl:
+    enabled: false  # Enable in production
+    mode: "require"  # disable, allow, prefer, require, verify-ca, verify-full
+  
+  # Service configuration
+  service:
+    port: 5432
+  
+  # Resource limits
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  
+  # Persistence configuration
+  persistence:
+    enabled: false  # Set to true for production
+    size: 10Gi
+    storageClass: ""  # Leave empty for default
+
+# Ingress configuration (optional)
+ingress:
+  enabled: true
+  className: "nginx"  # or "traefik" depending on your cluster
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: ccf-api.127.0.0.1.nip.io  # Will be overridden per environment
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: ccf-tls
+  #    hosts:
+  #      - ccf-api.127.0.0.1.nip.io
+
+# Traefik IngressRoute (alternative to standard Ingress, more powerful)
+traefik:
+  enabled: false  # Set to true to use Traefik instead of standard Ingress
+  host: ccf-api.local
+  annotations: {}
+  
+  # TLS configuration
+  tls:
+    enabled: true
+    secretName: ccf-api-tls
+  
+  # Rate limiting
+  rateLimit:
+    enabled: true
+    average: 100  # requests per period
+    burst: 200    # maximum burst
+    period: "1m"  # time period
+  
+  # Authentication (optional)
+  auth:
+    enabled: false
+    users: []  # htpasswd format users
+
+# Additional ConfigMap data
+configMap:
+  # Add any additional configuration here
+  data: {}
+
+# Pod Security Context
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+# Container Security Context
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  capabilities:
+    drop:
+      - ALL
+
+# Network Policy
+networkPolicy:
+  enabled: false  # Enable in production
+
+# Pod Disruption Budget
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+  # maxUnavailable: 1
+
+# Horizontal Pod Autoscaler
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# External Secrets Configuration
+externalSecrets:
+  enabled: false  # Set to true when using Sealed Secrets or other external secret managers
+  # When enabled, the chart expects these secrets to exist:
+  # - ccf-api-secrets (with keys: database-password, database-username, database-name, jwt-secret, api-key)
+  # - ccf-api-postgresql (with keys: postgres-password, password, username)
+
+# Database migrations
+migrations:
+  enabled: true  # Run migrations automatically
+  backoffLimit: 3
+
+# Database seeding
+seed:
+  enabled: true  # Enable to create initial data
+  adminEmail: "admin@example.com"
+  adminFirstName: "Admin"
+  adminLastName: "User"
+  adminPassword: "admin123"  # Change this in production!
+  customCommands: []
+  # - /api seed catalogs
+  # - /api seed profiles
+
+# OSCAL test data import
+importOscal:
+  enabled: false  # Set to true to import test OSCAL data
+  backoffLimit: 3
+  importAll: false  # Import all files in testdata directory
+  files:  # Specific files to import (if importAll is false)
+    - sp800_53_catalog.json
+    - profile_fedramp_low.json
+    - profile_fedramp_moderate.json
+    - profile_fedramp_high.json
+    - fedramp_ssp.json
+    - fedramp_ap.json
+    - fedramp_ar.json
+    - fedramp_poam.json
+    - sp800-53-component.json
+
+# External database configuration (when postgresql.enabled=false)
+externalDatabase:
+  host: ccf-api-postgresql
+  port: 5432
+  database: ccf
+  username: postgres
+  password: ""  # Will be set by deployment script or ArgoCD parameter
+  existingSecret: ccf-postgresql-secret
+  existingSecretPasswordKey: postgres-password

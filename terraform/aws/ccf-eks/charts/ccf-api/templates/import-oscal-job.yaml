@@ -1,0 +1,125 @@
+{{- if .Values.importOscal.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-import-oscal-{{ .Release.Revision }}
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: import-oscal
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "2"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    "argocd.argoproj.io/sync-wave": "3"
+spec:
+  backoffLimit: {{ .Values.importOscal.backoffLimit | default 3 }}
+  template:
+    metadata:
+      labels:
+        {{- include "ccf-api.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: import-oscal
+    spec:
+      restartPolicy: OnFailure
+      initContainers:
+      - name: fetch-testdata
+        image: alpine/git:latest
+        command: 
+        - sh
+        - -c
+        - |
+          echo "Fetching OSCAL testdata from API repository..."
+          git clone --depth 1 https://github.com/compliance-framework/api.git /tmp/api
+          if [ -d "/tmp/api/testdata" ]; then
+            echo "Copying testdata files..."
+            cp -r /tmp/api/testdata/* /testdata/
+            ls -la /testdata/
+            echo "Testdata files copied successfully"
+          else
+            echo "Warning: testdata directory not found in API repo"
+          fi
+        volumeMounts:
+        - name: testdata
+          mountPath: /testdata
+      containers:
+      - name: import-oscal
+        image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+        imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+        command: ["/bin/sh"]
+        args:
+        - -c
+        - |
+          echo "Starting OSCAL test data import..."
+          export CCF_DB_DRIVER="postgres"
+          export CCF_DB_CONNECTION="host=$DB_HOST user=postgres password=$DB_PASSWORD dbname=ccf port=5432 sslmode={{ .Values.api.config.dbSslMode | default "disable" }}"
+          
+          # Wait for API to be ready
+          for i in $(seq 1 30); do
+            if curl -s http://{{ include "ccf-api.fullname" . }}:{{ .Values.api.service.port }}/api/auth/login -X POST -H "Content-Type: application/json" -d '{}' >/dev/null 2>&1; then
+              echo "API is ready"
+              break
+            fi
+            echo "Waiting for API to be ready... attempt $i/30"
+            sleep 5
+          done
+          
+          # Import OSCAL documents
+          echo "Importing OSCAL test data..."
+          
+          {{- range .Values.importOscal.files }}
+          echo "Importing {{ . }}..."
+          if [ -f "/testdata/{{ . }}" ]; then
+            if /api oscal import -f /testdata/{{ . }}; then
+              echo "✓ Successfully imported {{ . }}"
+            else
+              echo "✗ Failed to import {{ . }}, continuing..."
+            fi
+          else
+            echo "⚠ File not found: /testdata/{{ . }}"
+          fi
+          {{- end }}
+          
+          # Import all files in testdata if importAll is true
+          {{- if .Values.importOscal.importAll }}
+          echo "Importing all OSCAL files from testdata..."
+          for file in /testdata/*.json; do
+            if [ -f "$file" ]; then
+              echo "Importing $(basename $file)..."
+              if /api oscal import -f "$file"; then
+                echo "✓ Successfully imported $(basename $file)"
+              else
+                echo "✗ Failed to import $(basename $file), continuing..."
+              fi
+            fi
+          done
+          {{- end }}
+          
+          echo "OSCAL import completed!"
+        env:
+        - name: DB_HOST
+          {{- if .Values.postgresql.enabled }}
+          value: "{{ include "ccf-api.fullname" . }}-postgresql"
+          {{- else }}
+          value: "{{ .Values.externalDatabase.host }}"
+          {{- end }}
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+        volumeMounts:
+        - name: testdata
+          mountPath: /testdata
+      volumes:
+      - name: testdata
+        emptyDir: {}
+{{- end }}

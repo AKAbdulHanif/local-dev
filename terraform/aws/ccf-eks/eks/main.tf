@@ -1,5 +1,7 @@
 locals {
   name = "${var.project_name}-${var.environment}"
+  
+  common_tags = var.tags
 }
 
 # EKS Cluster IAM Role

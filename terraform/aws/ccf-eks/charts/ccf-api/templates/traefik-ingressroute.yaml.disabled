@@ -1,0 +1,101 @@
+{{- if .Values.traefik.enabled }}
+# Traefik IngressRoute - More powerful than standard Ingress
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-route
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+  annotations:
+    {{- with .Values.traefik.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - match: Host(`{{ .Values.traefik.host }}`)
+      kind: Rule
+      services:
+        - name: {{ include "ccf-api.fullname" . }}
+          port: {{ .Values.api.service.port }}
+          # Load balancing configuration
+          sticky:
+            cookie:
+              name: ccf-api-sticky
+              secure: true
+              httpOnly: true
+      middlewares:
+        - name: {{ include "ccf-api.fullname" . }}-headers
+        {{- if .Values.traefik.rateLimit.enabled }}
+        - name: {{ include "ccf-api.fullname" . }}-ratelimit
+        {{- end }}
+        {{- if .Values.traefik.auth.enabled }}
+        - name: {{ include "ccf-api.fullname" . }}-auth
+        {{- end }}
+  {{- if .Values.traefik.tls.enabled }}
+  tls:
+    secretName: {{ .Values.traefik.tls.secretName }}
+    options:
+      name: {{ include "ccf-api.fullname" . }}-tls-options
+  {{- end }}
+---
+# Middleware for security headers
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-headers
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+spec:
+  headers:
+    customFrameOptionsValue: SAMEORIGIN
+    contentTypeNosniff: true
+    browserXssFilter: true
+    stsSeconds: 31536000
+    stsIncludeSubdomains: true
+    stsPreload: true
+    customResponseHeaders:
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: DENY
+      X-XSS-Protection: 1; mode=block
+      Referrer-Policy: strict-origin-when-cross-origin
+{{- if .Values.traefik.rateLimit.enabled }}
+---
+# Rate limiting middleware
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-ratelimit
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+spec:
+  rateLimit:
+    average: {{ .Values.traefik.rateLimit.average | default 100 }}
+    burst: {{ .Values.traefik.rateLimit.burst | default 200 }}
+    period: {{ .Values.traefik.rateLimit.period | default "1m" }}
+{{- end }}
+{{- if .Values.traefik.tls.enabled }}
+---
+# TLS Options for better security
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-tls-options
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+spec:
+  minVersion: VersionTLS12
+  cipherSuites:
+    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+    - TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+    - TLS_AES_256_GCM_SHA384
+    - TLS_CHACHA20_POLY1305_SHA256
+  curvePreferences:
+    - CurveP521
+    - CurveP384
+  sniStrict: true
+{{- end }}
+{{- end }}

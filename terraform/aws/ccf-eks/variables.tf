@@ -86,3 +86,23 @@ variable "disk_size" {
   type        = number
   default     = 50
 }
+
+variable "certificate_arn" {
+  description = "ACM certificate ARN for HTTPS"
+  type        = string
+  default     = ""
+}
+
+variable "postgres_password" {
+  description = "PostgreSQL password for CCF user"
+  type        = string
+  sensitive   = true
+  default     = "changeme123"
+}
+
+variable "postgres_admin_password" {
+  description = "PostgreSQL admin password"
+  type        = string
+  sensitive   = true
+  default     = "admin123changeme"
+}

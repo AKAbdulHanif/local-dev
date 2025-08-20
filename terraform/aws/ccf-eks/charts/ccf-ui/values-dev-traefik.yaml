@@ -1,0 +1,31 @@
+# Development environment with Traefik and nip.io for UI
+global:
+  environment: dev
+
+ui:
+  replicaCount: 1
+  image:
+    repository: ccf-ui
+    tag: latest
+    pullPolicy: Never  # For local development
+  service:
+    type: ClusterIP
+  config:
+    apiUrl: "http://ccf-api.192.168.49.2.nip.io"  # Point to API with nip.io
+
+# Ingress configuration with nip.io
+ingress:
+  enabled: true
+  className: "traefik"
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+  hosts:
+    - host: ccf-ui.192.168.49.2.nip.io
+      paths:
+        - path: /
+          pathType: Prefix
+
+# Traefik-specific configuration (if using IngressRoute instead)
+traefik:
+  enabled: false  # Set to true if you prefer IngressRoute over standard Ingress
+  host: ccf-ui.192.168.49.2.nip.io

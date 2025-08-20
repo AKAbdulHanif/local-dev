@@ -1,0 +1,35 @@
+{{- if .Values.ingress.enabled -}}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-cors
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+      - "OPTIONS"
+      - "PATCH"
+    accessControlAllowHeaders:
+      - "Content-Type"
+      - "Authorization"
+      - "Accept"
+      - "Origin"
+      - "X-Requested-With"
+      - "Cache-Control"
+      - "Pragma"
+      - "Expires"
+    accessControlAllowOriginList:
+      - "http://ccf-ui.192.168.49.2.nip.io"
+      - "http://ccf-ui.127.0.0.1.nip.io"
+      - "http://localhost:3000"
+      - "http://localhost:5173"
+    accessControlMaxAge: 100
+    addVaryHeader: true
+    accessControlAllowCredentials: true
+{{- end -}}

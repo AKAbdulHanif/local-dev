@@ -1,0 +1,81 @@
+# Development values for ccf-api
+# This overrides the default values.yaml for development/local environments
+# Usage: helm install ccf-api . -f values.yaml -f values-dev.yaml
+
+# Override for development environment
+global:
+  environment: dev
+
+api:
+  # Single replica for dev
+  replicaCount: 1
+  
+  image:
+    repository: ghcr.io/compliance-framework/api
+    # For dev, can use latest or feature branch tags
+    tag: "latest"
+    pullPolicy: Always  # Always pull in dev to get latest changes
+  
+  # Minimal resources for dev
+  resources:
+    limits:
+      cpu: 250m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  
+  # Verbose logging in dev
+  logLevel: "debug"
+  
+  # Use pre-created secrets in dev
+  auth:
+    existingSecret: "ccf-api-secrets"
+  
+  # Simplified health checks for dev
+  healthProbes:
+    enabled: true
+    livenessProbe:
+      initialDelaySeconds: 10
+    readinessProbe:
+      initialDelaySeconds: 5
+
+# PostgreSQL dev settings
+postgresql:
+  auth:
+    # Simple auth for dev (never use in production!)
+    postgresPassword: "postgres"
+    database: "ccf_dev"
+  
+  primary:
+    persistence:
+      enabled: false  # No persistence in dev for faster restarts
+  
+  resources:
+    limits:
+      cpu: 250m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  
+  ssl:
+    mode: disable  # Disable SSL for local dev
+
+# Simple ingress for dev
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: api.ccf.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+# No autoscaling in dev
+autoscaling:
+  enabled: false
+
+# No PDB in dev
+podDisruptionBudget:
+  enabled: false

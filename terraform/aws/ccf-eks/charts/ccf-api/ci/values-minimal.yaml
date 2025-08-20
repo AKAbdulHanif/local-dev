@@ -1,0 +1,31 @@
+# Minimal configuration for CI testing
+api:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  service:
+    type: ClusterIP
+    port: 8080
+
+postgresql:
+  enabled: true
+  auth:
+    password: testpassword
+  persistence:
+    enabled: false
+  resources:
+    limits:
+      cpu: 100m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi

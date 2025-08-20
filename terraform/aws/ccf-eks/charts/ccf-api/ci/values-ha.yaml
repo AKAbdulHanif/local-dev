@@ -1,0 +1,32 @@
+# High Availability configuration for CI testing
+api:
+  replicaCount: 3
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+postgresql:
+  enabled: true
+  auth:
+    password: hapassword
+  persistence:
+    enabled: true
+    size: 5Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2

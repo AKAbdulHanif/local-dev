@@ -1,0 +1,66 @@
+{{- if .Values.migrations.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migration
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "-1"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    "argocd.argoproj.io/sync-wave": "1"
+spec:
+  backoffLimit: {{ .Values.migrations.backoffLimit | default 3 }}
+  template:
+    metadata:
+      labels:
+        {{- include "ccf-api.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: migration
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: migrate
+        image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+        imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+        command: ["/bin/sh"]
+        args:
+        - -c
+        - |
+          echo "Waiting for database to be ready..."
+          export CCF_DB_DRIVER="postgres"
+          export CCF_DB_CONNECTION="host=$DB_HOST user=postgres password=$DB_PASSWORD dbname=ccf port=5432 sslmode={{ .Values.api.config.dbSslMode | default "disable" }}"
+          for i in $(seq 1 30); do
+            if /api migrate up; then
+              echo "Migrations completed successfully"
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 5 seconds..."
+            sleep 5
+          done
+          echo "Failed to run migrations after 30 attempts"
+          exit 1
+        env:
+        - name: DB_HOST
+          {{- if .Values.postgresql.enabled }}
+          value: "{{ include "ccf-api.fullname" . }}-postgresql"
+          {{- else }}
+          value: "{{ .Values.externalDatabase.host }}"
+          {{- end }}
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+{{- end }}

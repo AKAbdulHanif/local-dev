@@ -25,6 +25,21 @@ This directory contains Terraform and deployment scripts for deploying the CCF (
 └─────────────────────────────────────────────────────────────┘
 ```
 
+## Current Status
+
+✅ **Infrastructure Deployed Successfully**
+
+The following components have been deployed:
+- ✅ VPC and networking infrastructure (3 AZs with public/private/database subnets)
+- ✅ EKS cluster v1.30 with managed node groups (2 nodes)
+- ✅ IAM roles and OIDC provider for IRSA
+- ✅ EKS addons (VPC CNI, CoreDNS, kube-proxy, EBS CSI driver)
+- ✅ GP3 StorageClass for persistent volumes
+- ✅ ArgoCD for GitOps (accessible via NLB)
+- ✅ PostgreSQL database (in-cluster with 10Gi storage)
+- ✅ ACM certificates for HTTPS (sonny.cloud domain)
+- ⚠️ AWS Load Balancer Controller (requires additional IAM permissions)
+
 ## Prerequisites
 
 - AWS CLI configured with appropriate credentials
@@ -171,11 +186,24 @@ For production, use AWS Secrets Manager:
 ### ArgoCD
 
 ```bash
-# Get password
+# Get initial admin password
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 
-# Get URL
+# Get NLB URL
 kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+```
+
+### Setting up ArgoCD with Private GitHub Repository
+
+ArgoCD needs credentials to access private GitHub repositories. 
+
+```bash
+# Option 1: Export GitHub token using GitHub CLI
+export GITHUB_TOKEN=$(gh auth token)
+
+# Option 2: Run the setup script (will prompt for token)
+cd argocd
+./setup-repo-credentials.sh
 ```
 
 ### Application URLs
@@ -204,6 +232,25 @@ kubectl get svc -A
 # Destroy all resources
 terraform destroy
 ```
+
+## Important Notes
+
+### AWS Permissions Required
+
+For full deployment including AWS Load Balancer Controller, the AWS profile needs:
+- EKS full access
+- EC2 full access
+- IAM permissions to create policies and attach to roles
+- Route53 access for DNS management
+- ACM access for certificate management
+- ELB/ALB access for load balancers
+
+### Current Limitations
+
+Due to IAM permission constraints:
+- AWS Load Balancer Controller is commented out in `eks/alb-controller.tf`
+- To enable ALB Controller, uncomment the code and ensure proper IAM permissions
+- Currently using NLB for ArgoCD instead of ALB ingress
 
 ## Troubleshooting
 
@@ -248,3 +295,9 @@ kubectl logs -n kube-system -l app.kubernetes.io/name=aws-load-balancer-controll
 5. Implement GitOps with ArgoCD
 6. Configure auto-scaling policies
 7. Set up observability stack
+
+
+---
+
+N.B:
+Get ArgoCD password: kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d

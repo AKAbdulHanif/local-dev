@@ -58,3 +58,8 @@ variable "tags" {
   description = "Common tags for resources"
   type        = map(string)
 }
+
+variable "region" {
+  description = "AWS region"
+  type        = string
+}

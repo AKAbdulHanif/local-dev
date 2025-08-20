@@ -1,0 +1,92 @@
+# Default values for ccf-ui.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Global settings
+global:
+  # Environment name (dev, staging, prod)
+  environment: dev
+
+# CCF UI Configuration
+ui:
+  # Number of UI replicas
+  replicaCount: 1
+  
+  image:
+    repository: ghcr.io/compliance-framework/ui
+    tag: latest
+    pullPolicy: Always  # Always pull to get latest
+  
+  service:
+    type: ClusterIP
+    port: 3000
+  
+  # Resource limits and requests
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  
+  # Environment variables
+  env:
+    NODE_ENV: "production"
+  
+  # Configuration
+  config:
+    # Backend API URL - will be overridden per environment
+    apiUrl: ""  # Empty for same-origin requests
+
+# Ingress configuration (optional)
+ingress:
+  enabled: true
+  className: "nginx"  # or "traefik" depending on your cluster
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: ccf-ui.127.0.0.1.nip.io  # Will be overridden per environment
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: ccf-ui-tls
+  #    hosts:
+  #      - ccf-ui.127.0.0.1.nip.io
+
+# Additional ConfigMap data
+configMap:
+  # Add any additional configuration here
+  data: {}
+
+# Security context
+securityContext:
+  runAsNonRoot: false  # nginx needs to run as root initially
+  # runAsUser: 101  # nginx user
+  # fsGroup: 101
+
+# Probes
+livenessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: 80
+  initialDelaySeconds: 5
+  periodSeconds: 5
+
+# Traefik IngressRoute (alternative to standard Ingress)
+traefik:
+  enabled: false  # Set to true to use Traefik
+  host: ccf-ui.local
+  middleware: []
+  tls:
+    enabled: false
+    secretName: ccf-ui-tls

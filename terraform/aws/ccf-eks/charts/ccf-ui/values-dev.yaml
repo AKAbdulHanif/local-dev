@@ -1,0 +1,59 @@
+# Development values for ccf-ui
+# This overrides the default values.yaml for development/local environments
+# Usage: helm install ccf-ui . -f values.yaml -f values-dev.yaml
+
+# Override for development environment
+global:
+  environment: dev
+
+ui:
+  # Single replica for dev
+  replicaCount: 1
+  
+  image:
+    repository: ghcr.io/compliance-framework/ui
+    # For dev, can use latest or feature branch tags
+    tag: "latest"
+    pullPolicy: Always  # Always pull in dev to get latest changes
+  
+  # Minimal resources for dev
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 50m
+      memory: 128Mi
+  
+  # Local API endpoint for dev
+  apiUrl: "http://ccf-api-api:8080"
+  
+  # Simplified health checks for dev
+  healthProbes:
+    enabled: true
+    livenessProbe:
+      initialDelaySeconds: 10
+    readinessProbe:
+      initialDelaySeconds: 5
+
+# Simple ingress for dev
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: ccf.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+# No autoscaling in dev
+autoscaling:
+  enabled: false
+
+# No PDB in dev
+podDisruptionBudget:
+  enabled: false
+
+# No monitoring in dev
+monitoring:
+  enabled: false
