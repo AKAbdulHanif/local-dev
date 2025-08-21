@@ -12,23 +12,21 @@ spec:
     targetRevision: 13.2.24
     chart: postgresql
     helm:
-      parameters:
-      - name: auth.postgresPassword
-        value: postgres  # In production, use sealed-secrets or external-secrets
-      - name: auth.database
-        value: ccf
-      - name: auth.username
-        value: ccf
-      - name: auth.password
-        value: postgres  # In production, use sealed-secrets or external-secrets
-      - name: primary.persistence.enabled
-        value: "true"
-      - name: primary.persistence.size
-        value: 10Gi
-      - name: metrics.enabled
-        value: "true"
-      - name: metrics.serviceMonitor.enabled
-        value: "false"
+      valuesObject:
+        auth:
+          # Use existing secret created by External Secrets Operator
+          existingSecret: ccf-postgresql
+          username: ccf
+          database: ccf
+        primary:
+          persistence:
+            enabled: true
+            size: 10Gi
+            storageClass: gp3
+        metrics:
+          enabled: true
+          serviceMonitor:
+            enabled: false
   destination:
     server: https://kubernetes.default.svc
     namespace: ccf

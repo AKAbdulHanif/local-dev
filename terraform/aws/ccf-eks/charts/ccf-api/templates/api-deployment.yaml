@@ -132,6 +132,12 @@ spec:
         envFrom:
         - configMapRef:
             name: {{ include "ccf-api.fullname" . }}-config
+        {{- if .Values.api.existingSecrets }}
+        {{- range .Values.api.existingSecrets }}
+        - secretRef:
+            name: {{ .name }}
+        {{- end }}
+        {{- end }}
         resources:
           {{- toYaml .Values.api.resources | nindent 10 }}
         {{- if .Values.api.healthProbes.enabled }}

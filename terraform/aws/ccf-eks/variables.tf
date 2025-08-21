@@ -106,3 +106,10 @@ variable "postgres_admin_password" {
   sensitive   = true
   default     = "admin123changeme"
 }
+# GitHub token for ArgoCD to access private repos (optional for public repos)
+variable "github_token" {
+  description = "GitHub personal access token for ArgoCD to access private repos"
+  type        = string
+  sensitive   = true
+  default     = ""  # Empty default for public repos
+}

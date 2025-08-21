@@ -4,6 +4,8 @@ This directory contains Terraform and deployment scripts for deploying the CCF (
 
 ## Architecture
 
+> **Note**: ArgoCD is deployed via Terraform's Helm provider for maximum automation. ArgoCD Applications are then deployed separately to avoid circular dependencies.
+
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     EKS Cluster (ccf-dev)                    │
@@ -33,11 +35,13 @@ The following components are deployed:
 - IAM roles and OIDC provider for IRSA
 - EKS addons (VPC CNI, CoreDNS, kube-proxy, EBS CSI driver)
 - GP3 StorageClass for persistent volumes
-- ArgoCD for GitOps (accessible via NLB)
-- PostgreSQL database (in-cluster with persistent storage)
+- ArgoCD for GitOps (App-of-Apps pattern, deployed via Terraform Helm provider)
+- PostgreSQL database (deployed by ArgoCD)
 - ACM certificates for HTTPS
 - AWS Load Balancer Controller for ingress management
 - External DNS for automatic Route53 DNS management
+- External Secrets Operator for AWS Secrets Manager integration
+- Secrets management using AWS Secrets Manager
 
 ## Prerequisites
 
@@ -63,55 +67,51 @@ The following components are deployed:
 ├── deploy-ccf-to-eks.sh       # Main deployment script
 ├── alb/                        # ALB Controller installation
 │   └── install-alb-controller.sh
-├── argocd/                     # ArgoCD installation and apps
-│   ├── install-argocd.sh
+├── argocd/                     # ArgoCD applications
+│   ├── deploy-argocd-apps.sh  # Script to deploy ArgoCD applications
 │   └── apps/
-│       ├── ccf-api-app.yaml
-│       └── ccf-ui-app.yaml
+│       └── app-of-apps.yaml    # ArgoCD App-of-Apps pattern
+├── force-cleanup.sh            # Force cleanup script for stuck resources
 └── helm-values/                # Helm values for EKS
     ├── ccf-api-values-eks.yaml
     └── ccf-ui-values-eks.yaml
 ```
 
-## Quick Start
+## Quick Start (Fully Automated)
 
-### 1. Set AWS Profile (Optional)
+### Option 1: One-Command Deployment (Recommended)
 
 ```bash
-# If you have multiple AWS profiles, set the one to use
-export AWS_PROFILE=your-profile-name
-
-# Or use the default profile configured in ~/.aws/credentials
+# Deploy everything with the demo script
+chmod +x deploy-demo.sh
+./deploy-demo.sh
 ```
 
-### 2. Deploy Infrastructure
+This script will:
+- Check all prerequisites
+- Set up AWS credentials
+- Deploy infrastructure in phases (including ArgoCD via Terraform)
+- Configure kubectl
+- Deploy ArgoCD applications
+- Deploy all CCF applications via GitOps
+
+### Option 2: Step-by-Step Deployment
 
 ```bash
-# Initialize Terraform
-terraform init
+# 1. Set AWS credentials
+export AWS_ACCESS_KEY_ID=your-access-key
+export AWS_SECRET_ACCESS_KEY=your-secret-key
+export AWS_SESSION_TOKEN=your-session-token  # If using temporary credentials
 
-# Review the plan
-terraform plan
-
-# Apply infrastructure
-terraform apply
-```
-
-### 3. Configure kubectl
-
-```bash
-chmod +x configure-kubectl.sh
-./configure-kubectl.sh
-```
-
-### 4. Deploy Everything (Automated)
-
-```bash
+# 2. Run the deployment script
 chmod +x deploy-ccf-to-eks.sh
+cd /path/to/terraform/aws/ccf-eks
 ./deploy-ccf-to-eks.sh
 ```
 
 ## Manual Deployment Steps
+
+> **Important**: ArgoCD is now deployed via Terraform for maximum automation. The ArgoCD applications are deployed separately after ArgoCD is running to avoid dependency issues.
 
 ### 1. Set AWS Credentials (if needed)
 
@@ -145,23 +145,21 @@ chmod +x install-alb-controller.sh
 ./install-alb-controller.sh
 ```
 
-### 5. Install ArgoCD
+### 5. Deploy ArgoCD Applications
 
 ```bash
 cd argocd
-chmod +x install-argocd.sh
-./install-argocd.sh
+chmod +x deploy-argocd-apps.sh
+./deploy-argocd-apps.sh
 ```
 
 ### 6. Deploy Applications
 
 ```bash
-# Using Helm
-helm upgrade --install ccf-api <path-to-chart> -f helm-values/ccf-api-values-eks.yaml -n ccf
-helm upgrade --install ccf-ui <path-to-chart> -f helm-values/ccf-ui-values-eks.yaml -n ccf
-
-# Or using ArgoCD
-kubectl apply -f argocd/apps/
+# Applications are deployed automatically via ArgoCD App-of-Apps pattern
+# To manually sync:
+kubectl get applications -n argocd
+argocd app sync ccf-apps
 ```
 
 ## Configuration
@@ -175,11 +173,14 @@ kubectl apply -f argocd/apps/
 
 ### Secrets Management
 
-For production, use AWS Secrets Manager:
+The deployment automatically configures secure secrets management:
 
-1. Create secrets in AWS Secrets Manager
-2. Install External Secrets Operator
-3. Configure ExternalSecret resources
+1. **AWS Secrets Manager** stores all sensitive data (passwords, API keys, JWT secrets)
+2. **External Secrets Operator** syncs secrets from AWS to Kubernetes
+3. **IRSA** provides secure pod-level access to AWS Secrets Manager
+4. **No hardcoded secrets** - all sensitive data is managed externally
+
+For more details, see [docs/SECRETS-MANAGEMENT.md](docs/SECRETS-MANAGEMENT.md)
 
 ## Accessing Services
 
@@ -201,9 +202,8 @@ ArgoCD needs credentials to access private GitHub repositories.
 # Option 1: Export GitHub token using GitHub CLI
 export GITHUB_TOKEN=$(gh auth token)
 
-# Option 2: Run the setup script (will prompt for token)
-cd argocd
-./setup-repo-credentials.sh
+# Option 2: Set in terraform.tfvars
+github_token = "your-github-token"
 ```
 
 ### Application URLs
@@ -228,9 +228,44 @@ kubectl get svc -A
 
 ## Cleanup
 
+### Standard Cleanup
 ```bash
 # Destroy all resources
-terraform destroy
+terraform destroy -auto-approve
+```
+
+### Force Cleanup (if terraform destroy times out)
+If `terraform destroy` fails with timeout errors (common with Load Balancers), use the force cleanup script:
+
+```bash
+chmod +x force-cleanup.sh
+./force-cleanup.sh
+```
+
+This script will:
+- Delete all Load Balancers and Target Groups
+- Remove Load Balancer Security Groups
+- Force delete AWS Secrets Manager secrets
+- Remove stuck resources from Terraform state
+- Retry terraform destroy with reduced parallelism
+
+### Manual Cleanup Commands
+If you need to manually clean specific resources:
+
+```bash
+# Delete specific Load Balancers
+aws elbv2 describe-load-balancers --region eu-west-1 \
+  --query 'LoadBalancers[?contains(DNSName, `k8s-argocd`)].[LoadBalancerArn]' \
+  --output text | xargs -I {} aws elbv2 delete-load-balancer --load-balancer-arn {} --region eu-west-1
+
+# Force delete secrets
+aws secretsmanager list-secrets --region eu-west-1 \
+  --query "SecretList[?contains(Name, 'ccf-dev')].[Name]" \
+  --output text | xargs -I {} aws secretsmanager delete-secret \
+  --secret-id {} --force-delete-without-recovery --region eu-west-1
+
+# Delete the EKS cluster directly
+aws eks delete-cluster --name ccf-dev --region eu-west-1
 ```
 
 ## Important Notes
@@ -302,3 +337,8 @@ kubectl logs -n kube-system -l app.kubernetes.io/name=aws-load-balancer-controll
 
 N.B:
 Get ArgoCD password: kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
+
+Get secret list: aws secretsmanager list-secrets \
+    --region eu-west-1 \
+    --query "SecretList[?contains(Name, 'ccf-dev')].[Name, DeletedDate]" \
+    --output table

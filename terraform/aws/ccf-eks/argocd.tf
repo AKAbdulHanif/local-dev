@@ -83,15 +83,17 @@ EOF
 }
 
 # ArgoCD IngressClass
-resource "kubernetes_ingress_class_v1" "alb" {
-  metadata {
-    name = "alb"
-  }
-  spec {
-    controller = "ingress.k8s.io/alb"
-  }
-
-  depends_on = [
-    module.eks
-  ]
-}
+# NOTE: The ALB ingress class is auto-created by the AWS Load Balancer Controller
+# We don't need to create it in Terraform
+# resource "kubernetes_ingress_class_v1" "alb" {
+#   metadata {
+#     name = "alb"
+#   }
+#   spec {
+#     controller = "ingress.k8s.aws/alb"  # Correct controller for AWS ALB
+#   }
+#
+#   depends_on = [
+#     module.eks
+#   ]
+# }

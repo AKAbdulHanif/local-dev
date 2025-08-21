@@ -1,0 +1,4 @@
+[0m[1mvar.github_token[0m
+  GitHub personal access token for ArgoCD to access private repos
+
+  [1mEnter a value:[0m [0m
