@@ -32,15 +32,18 @@ fi
 
 echo "✓ ArgoCD is ready"
 
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
 # Apply the App-of-Apps pattern
 echo ""
 echo "Deploying ArgoCD App-of-Apps..."
-kubectl apply -f apps/app-of-apps.yaml
+kubectl apply -f "$SCRIPT_DIR/apps/app-of-apps.yaml"
 
 # Apply any other ArgoCD applications
-if [ -d "apps" ]; then
+if [ -d "$SCRIPT_DIR/apps" ]; then
     echo "Applying all ArgoCD applications..."
-    kubectl apply -f apps/
+    kubectl apply -f "$SCRIPT_DIR/apps/"
 fi
 
 # Get ArgoCD password and URL
@@ -48,21 +51,30 @@ echo ""
 echo "Getting ArgoCD access information..."
 ARGOCD_PASSWORD=$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" 2>/dev/null | base64 -d)
 
-# Get LoadBalancer URL - fetch the actual current URL from the service
-echo "Getting LoadBalancer URL..."
+# Get ArgoCD URL - Check Ingress first (internet-facing ALB), then fallback to service
+echo "Getting ArgoCD URL..."
 ARGOCD_URL=""
-for i in {1..10}; do
-    ARGOCD_URL=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null)
-    if [ -n "$ARGOCD_URL" ]; then
-        echo "LoadBalancer URL found: $ARGOCD_URL"
-        break
-    fi
-    echo "Waiting for LoadBalancer... (attempt $i/10)"
-    sleep 5
-done
+
+# First try to get the Ingress ALB (internet-facing)
+INGRESS_URL=$(kubectl get ingress argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null)
+if [ -n "$INGRESS_URL" ]; then
+    ARGOCD_URL="$INGRESS_URL"
+    echo "ArgoCD URL (via Ingress): https://$ARGOCD_URL"
+else
+    # Fallback to LoadBalancer service
+    for i in {1..10}; do
+        ARGOCD_URL=$(kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingress[0].hostname}' 2>/dev/null)
+        if [ -n "$ARGOCD_URL" ]; then
+            echo "ArgoCD URL (via Service): http://$ARGOCD_URL"
+            break
+        fi
+        echo "Waiting for LoadBalancer... (attempt $i/10)"
+        sleep 5
+    done
+fi
 
 if [ -z "$ARGOCD_URL" ]; then
-    echo "⚠️  LoadBalancer URL not available yet. Use port-forward instead:"
+    echo "⚠️  ArgoCD URL not available yet. Use port-forward instead:"
     echo "    kubectl port-forward svc/argocd-server -n argocd 8080:443"
     echo "    Then access: http://localhost:8080"
     ARGOCD_URL="<pending>"
@@ -71,7 +83,11 @@ fi
 echo ""
 echo "✅ ArgoCD Applications Deployed!"
 echo "================================"
-echo "ArgoCD URL: http://$ARGOCD_URL"
+if [ -n "$INGRESS_URL" ]; then
+    echo "ArgoCD URL: https://$ARGOCD_URL"
+else
+    echo "ArgoCD URL: http://$ARGOCD_URL"
+fi
 echo "Username: admin"
 echo "Password: $ARGOCD_PASSWORD"
 echo ""

@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/your-org/ccf-deployments  # Update with your repo
-    targetRevision: HEAD
-    path: charts/ccf-api
+    repoURL: https://github.com/compliance-framework/local-dev
+    targetRevision: eks-deployment
+    path: terraform/aws/ccf-eks/charts/ccf-api
     helm:
       valueFiles:
         - ../../helm-values/ccf-api-values-eks.yaml
