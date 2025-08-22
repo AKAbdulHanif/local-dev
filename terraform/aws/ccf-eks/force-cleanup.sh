@@ -217,6 +217,43 @@ if [ -n "$VPC_ID" ] && [ "$VPC_ID" != "None" ]; then
         done <<< "$EIP_IDS"
     fi
     
+    # Delete ALL Security Groups in the VPC (except default)
+    echo "  ➤ Cleaning up ALL Security Groups in VPC..."
+    ALL_SG_IDS=$(aws ec2 describe-security-groups \
+        --region $REGION \
+        --filters "Name=vpc-id,Values=$VPC_ID" \
+        --query "SecurityGroups[?GroupName!='default'].GroupId" \
+        --output text 2>/dev/null || true)
+    
+    if [ -n "$ALL_SG_IDS" ]; then
+        # First, remove all rules from security groups
+        echo "    Removing all security group rules..."
+        while IFS= read -r sg_id; do
+            if [ -n "$sg_id" ]; then
+                # Get and revoke all ingress rules
+                INGRESS_RULES=$(aws ec2 describe-security-groups --group-ids "$sg_id" --region $REGION --query 'SecurityGroups[0].IpPermissions' 2>/dev/null || echo "[]")
+                if [ "$INGRESS_RULES" != "[]" ] && [ "$INGRESS_RULES" != "null" ]; then
+                    aws ec2 revoke-security-group-ingress --group-id "$sg_id" --region $REGION --ip-permissions "$INGRESS_RULES" 2>/dev/null || true
+                fi
+                
+                # Get and revoke all egress rules
+                EGRESS_RULES=$(aws ec2 describe-security-groups --group-ids "$sg_id" --region $REGION --query 'SecurityGroups[0].IpPermissionsEgress' 2>/dev/null || echo "[]")
+                if [ "$EGRESS_RULES" != "[]" ] && [ "$EGRESS_RULES" != "null" ]; then
+                    aws ec2 revoke-security-group-egress --group-id "$sg_id" --region $REGION --ip-permissions "$EGRESS_RULES" 2>/dev/null || true
+                fi
+            fi
+        done <<< "$ALL_SG_IDS"
+        
+        # Now delete all security groups
+        echo "    Deleting security groups..."
+        while IFS= read -r sg_id; do
+            if [ -n "$sg_id" ]; then
+                echo "      Deleting Security Group: $sg_id"
+                aws ec2 delete-security-group --group-id "$sg_id" --region $REGION 2>/dev/null || true
+            fi
+        done <<< "$ALL_SG_IDS"
+    fi
+    
     # Delete Internet Gateway
     echo "  ➤ Detaching and deleting Internet Gateway..."
     IGW_ID=$(aws ec2 describe-internet-gateways \

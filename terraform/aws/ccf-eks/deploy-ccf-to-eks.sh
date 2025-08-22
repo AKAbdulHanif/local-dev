@@ -185,6 +185,11 @@ echo "---------------"
 kubectl get ingress -A
 
 echo ""
+echo "ArgoCD Access Information:"
+echo "--------------------------"
+echo "To get ArgoCD URL:"
+echo "kubectl get svc -n argocd argocd-server -o jsonpath='https://{.status.loadBalancer.ingress[0].hostname}'"
+echo ""
 echo "To get ArgoCD password:"
 echo "kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath=\"{.data.password}\" | base64 -d"
 

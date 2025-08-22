@@ -20,19 +20,45 @@ echo ""
 if [ -n "$GITHUB_TOKEN" ]; then
     echo "✅ Using existing GITHUB_TOKEN from environment"
 else
-    read -p "Enter your GitHub Personal Access Token: " -s GITHUB_TOKEN
-    echo ""
+    # Try to get token from gh CLI first
+    if command -v gh &> /dev/null && gh auth status &>/dev/null; then
+        echo "🔑 Getting token from GitHub CLI..."
+        GITHUB_TOKEN=$(gh auth token)
+        if [ -n "$GITHUB_TOKEN" ]; then
+            echo "✅ Token obtained from GitHub CLI"
+        fi
+    fi
     
+    # If still no token, ask for it
     if [ -z "$GITHUB_TOKEN" ]; then
-        echo "❌ Error: GitHub token cannot be empty"
-        exit 1
+        read -p "Enter your GitHub Personal Access Token: " -s GITHUB_TOKEN
+        echo ""
+        
+        if [ -z "$GITHUB_TOKEN" ]; then
+            echo "❌ Error: GitHub token cannot be empty"
+            exit 1
+        fi
     fi
 fi
 
-echo "📝 Creating repository secret..."
+echo "📝 Creating repository secrets..."
 
-# Create the secret directly using kubectl
-kubectl create secret generic local-dev-repo \
+# Create the secret for URL without .git (used by ArgoCD applications)
+echo "Creating secret for https://github.com/compliance-framework/local-dev ..."
+kubectl create secret generic repo-local-dev \
+  --namespace=argocd \
+  --from-literal=type=git \
+  --from-literal=url=https://github.com/compliance-framework/local-dev \
+  --from-literal=username=not-used \
+  --from-literal=password="$GITHUB_TOKEN" \
+  --dry-run=client -o yaml | \
+  kubectl label -f - --local -o yaml \
+  argocd.argoproj.io/secret-type=repository | \
+  kubectl apply -f -
+
+# Also create for URL with .git (for compatibility)
+echo "Creating secret for https://github.com/compliance-framework/local-dev.git ..."
+kubectl create secret generic repo-local-dev-git \
   --namespace=argocd \
   --from-literal=type=git \
   --from-literal=url=https://github.com/compliance-framework/local-dev.git \
@@ -48,9 +74,11 @@ if [ $? -eq 0 ]; then
     echo ""
     echo "🔄 Refreshing ArgoCD applications..."
     
-    # Refresh the applications to use the new credentials
-    kubectl patch application ccf-api -n argocd --type merge -p '{"metadata":{"annotations":{"argocd.argoproj.io/refresh":"hard"}}}'
-    kubectl patch application ccf-ui -n argocd --type merge -p '{"metadata":{"annotations":{"argocd.argoproj.io/refresh":"hard"}}}'
+    # Refresh ALL applications to use the new credentials
+    for app in ccf-api ccf-ui ccf-apps; do
+        echo "Refreshing $app..."
+        kubectl patch application $app -n argocd --type merge -p '{"metadata":{"annotations":{"argocd.argoproj.io/refresh":"hard"}}}' 2>/dev/null || true
+    done
     
     echo ""
     echo "✅ ArgoCD applications refreshed!"
