@@ -21,7 +21,8 @@ ingress:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-west-1:448923944987:certificate/9efd8a79-ee56-4d43-a188-691354ec1f28
+    # Certificate ARN will be dynamically set by deploy-demo.sh or use ACM auto-discovery
+    # alb.ingress.kubernetes.io/certificate-arn: CERT_ARN_PLACEHOLDER
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
     # External DNS annotations for automatic Route53 management

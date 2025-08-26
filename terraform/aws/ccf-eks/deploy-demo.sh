@@ -171,18 +171,24 @@ if [ -d "../../../ccf-deployments/charts/ccf-api" ]; then
         --from-literal=api-key="$(openssl rand -base64 32)" \
         --dry-run=client -o yaml | kubectl apply -f -
     
-    # Deploy CCF API with Ingress for DNS (api.ccfdemo.com)
-    helm upgrade --install ccf-api ../../../ccf-deployments/charts/ccf-api \
-        --set service.type=ClusterIP \
+    # Deploy CCF API with Ingress for DNS
+    HELM_ARGS="--set service.type=ClusterIP \
         --set ingress.enabled=true \
         --set ingress.className=alb \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/scheme"=internet-facing \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/target-type"=ip \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/certificate-arn"="$CERT_ARN" \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/listen-ports"='[{"HTTP": 80}, {"HTTPS": 443}]' \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/ssl-redirect"='443' \
-        --set ingress.annotations."external-dns\.alpha\.kubernetes\.io/hostname"=api.$DOMAIN_NAME \
-        --set ingress.hosts[0].host=api.$DOMAIN_NAME \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/scheme\"=internet-facing \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/target-type\"=ip \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/listen-ports\"='[{\"HTTP\": 80}, {\"HTTPS\": 443}]' \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/ssl-redirect\"='443' \
+        --set ingress.annotations.\"external-dns\.alpha\.kubernetes\.io/hostname\"=api.$DOMAIN_NAME \
+        --set ingress.hosts[0].host=api.$DOMAIN_NAME"
+    
+    # Add certificate ARN if found
+    if [ -n "$CERT_ARN" ]; then
+        HELM_ARGS="$HELM_ARGS --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/certificate-arn\"=\"$CERT_ARN\""
+    fi
+    
+    helm upgrade --install ccf-api ../../../ccf-deployments/charts/ccf-api \
+        $HELM_ARGS \
         --set ingress.hosts[0].paths[0].path=/ \
         --set ingress.hosts[0].paths[0].pathType=Prefix \
         --set postgresql.enabled=true \
@@ -195,18 +201,24 @@ fi
 if [ -d "../../../ccf-deployments/charts/ccf-ui" ]; then
     echo "Deploying CCF UI using local Helm chart..."
     
-    # Deploy CCF UI with Ingress for DNS (ccfdemo.com)
-    helm upgrade --install ccf-ui ../../../ccf-deployments/charts/ccf-ui \
-        --set service.type=ClusterIP \
+    # Deploy CCF UI with Ingress for DNS
+    HELM_ARGS_UI="--set service.type=ClusterIP \
         --set ingress.enabled=true \
         --set ingress.className=alb \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/scheme"=internet-facing \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/target-type"=ip \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/certificate-arn"="$CERT_ARN" \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/listen-ports"='[{"HTTP": 80}, {"HTTPS": 443}]' \
-        --set ingress.annotations."alb\.ingress\.kubernetes\.io/ssl-redirect"='443' \
-        --set ingress.annotations."external-dns\.alpha\.kubernetes\.io/hostname"=$DOMAIN_NAME \
-        --set ingress.hosts[0].host=$DOMAIN_NAME \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/scheme\"=internet-facing \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/target-type\"=ip \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/listen-ports\"='[{\"HTTP\": 80}, {\"HTTPS\": 443}]' \
+        --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/ssl-redirect\"='443' \
+        --set ingress.annotations.\"external-dns\.alpha\.kubernetes\.io/hostname\"=$DOMAIN_NAME \
+        --set ingress.hosts[0].host=$DOMAIN_NAME"
+    
+    # Add certificate ARN if found
+    if [ -n "$CERT_ARN" ]; then
+        HELM_ARGS_UI="$HELM_ARGS_UI --set ingress.annotations.\"alb\.ingress\.kubernetes\.io/certificate-arn\"=\"$CERT_ARN\""
+    fi
+    
+    helm upgrade --install ccf-ui ../../../ccf-deployments/charts/ccf-ui \
+        $HELM_ARGS_UI \
         --set ingress.hosts[0].paths[0].path=/ \
         --set ingress.hosts[0].paths[0].pathType=Prefix \
         --set config.apiUrl="https://api.$DOMAIN_NAME" \
