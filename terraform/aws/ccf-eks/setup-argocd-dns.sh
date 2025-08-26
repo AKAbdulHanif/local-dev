@@ -16,13 +16,13 @@ echo "ALB Hostname: $ALB_HOSTNAME"
 
 # Create Route53 A record using AWS CLI
 echo ""
-echo "Creating Route53 A record for argocd.sonny.cloud..."
+echo "Creating Route53 A record for argocd.ccfdemo.com..."
 
 # Get the hosted zone ID
-ZONE_ID=$(aws route53 list-hosted-zones-by-name --query "HostedZones[?Name=='sonny.cloud.'].Id" --output text | cut -d'/' -f3)
+ZONE_ID=$(aws route53 list-hosted-zones-by-name --query "HostedZones[?Name=='ccfdemo.com.'].Id" --output text | cut -d'/' -f3)
 
 if [ -z "$ZONE_ID" ]; then
-    echo "Error: Could not find hosted zone for sonny.cloud"
+    echo "Error: Could not find hosted zone for ccfdemo.com"
     exit 1
 fi
 
@@ -35,7 +35,7 @@ cat > /tmp/route53-change.json <<EOF
     {
       "Action": "UPSERT",
       "ResourceRecordSet": {
-        "Name": "argocd.sonny.cloud",
+        "Name": "argocd.ccfdemo.com",
         "Type": "A",
         "AliasTarget": {
           "HostedZoneId": "Z32O12XQLNTSW2",
@@ -62,7 +62,7 @@ echo ""
 echo "✅ DNS configuration complete!"
 echo ""
 echo "ArgoCD should now be accessible at:"
-echo "https://argocd.sonny.cloud"
+echo "https://argocd.ccfdemo.com"
 echo ""
 echo "To get the admin password, run:"
 echo "kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath=\"{.data.password}\" | base64 -d"

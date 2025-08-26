@@ -6,7 +6,7 @@ ui:
     pullPolicy: Always
   
   config:
-    apiUrl: "https://api.sonny.cloud"
+    apiUrl: "https://api.ccfdemo.com"
 
 # Disable Traefik-specific resources
 traefik:
@@ -25,10 +25,10 @@ ingress:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
     # External DNS annotations for automatic Route53 management
-    external-dns.alpha.kubernetes.io/hostname: sonny.cloud
+    external-dns.alpha.kubernetes.io/hostname: ccfdemo.com
     external-dns.alpha.kubernetes.io/ttl: "300"
   hosts:
-    - host: sonny.cloud
+    - host: ccfdemo.com
       paths:
         - path: /
           pathType: Prefix

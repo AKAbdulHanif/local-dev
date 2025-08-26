@@ -57,7 +57,7 @@ resource "helm_release" "external_dns" {
 
   set {
     name  = "domainFilters[0]"
-    value = "sonny.cloud"
+    value = "ccfdemo.com"
   }
 
   set {

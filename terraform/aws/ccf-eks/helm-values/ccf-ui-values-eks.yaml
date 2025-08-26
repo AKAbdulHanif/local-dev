@@ -21,13 +21,13 @@ ingress:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
   hosts:
-    - host: sonny.cloud
+    - host: ccfdemo.com
       paths:
         - path: /
           pathType: Prefix
   tls:
     - hosts:
-        - sonny.cloud
+        - ccfdemo.com
 
 resources:
   limits:
@@ -45,6 +45,6 @@ autoscaling:
 
 env:
   - name: REACT_APP_API_URL
-    value: "https://api.sonny.cloud"
+    value: "https://api.ccfdemo.com"
   - name: NODE_ENV
     value: "production"

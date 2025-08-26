@@ -77,8 +77,8 @@ kubectl get svc argocd-server -n argocd -o jsonpath='{.status.loadBalancer.ingre
 ```
 
 Application URLs:
-- **CCF UI**: https://sonny.cloud
-- **CCF API**: https://api.sonny.cloud
+- **CCF UI**: https://ccfdemo.com
+- **CCF API**: https://api.ccfdemo.com
 - **ArgoCD**: https://<argocd-nlb-url>
 
 Default CCF credentials:

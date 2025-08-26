@@ -21,13 +21,13 @@ ingress:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
   hosts:
-    - host: api.sonny.cloud
+    - host: api.ccfdemo.com
       paths:
         - path: /
           pathType: Prefix
   tls:
     - hosts:
-        - api.sonny.cloud
+        - api.ccfdemo.com
 
 resources:
   limits:

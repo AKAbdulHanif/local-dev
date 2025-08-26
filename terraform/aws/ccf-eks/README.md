@@ -166,7 +166,7 @@ argocd app sync ccf-apps
 
 ### Domain Setup
 
-1. Update `sonny.cloud` in the Helm values files to your domain
+1. Update `ccfdemo.com` in the Helm values files to your domain
 2. Create ACM certificate for your domain
 3. Update the certificate ARN in the ingress annotations
 4. Configure Route53 to point to the ALB
@@ -208,9 +208,9 @@ github_token = "your-github-token"
 
 ### Application URLs
 
-- CCF UI: https://sonny.cloud
-- CCF API: https://api.sonny.cloud
-- ArgoCD: https://argocd.sonny.cloud
+- CCF UI: https://ccfdemo.com
+- CCF API: https://api.ccfdemo.com
+- ArgoCD: https://argocd.ccfdemo.com
 
 ## Monitoring
 
