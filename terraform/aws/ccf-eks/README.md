@@ -49,7 +49,8 @@ The following components are deployed:
 - Terraform >= 1.0
 - kubectl
 - helm
-- GitHub Personal Access Token (for ArgoCD to access private repos)
+- GitHub CLI (`gh`) - for automatic GitHub authentication
+- GitHub Personal Access Token (optional - can be retrieved automatically with `gh`)
 - AWS profile with necessary permissions (EKS, EC2, IAM, etc.)
 
 ## Directory Structure
@@ -63,8 +64,10 @@ The following components are deployed:
 ├── terraform.tfvars            # Terraform variable values
 ├── networking/                  # VPC and networking module
 ├── eks/                        # EKS cluster module
+├── deploy-demo.sh              # Simplified deployment script (recommended)
+├── post-deploy-demo.sh         # Post-deployment configuration with GitHub auth
+├── deploy-ccf-to-eks.sh       # Main infrastructure deployment script
 ├── configure-kubectl.sh        # Script to configure kubectl
-├── deploy-ccf-to-eks.sh       # Main deployment script
 ├── alb/                        # ALB Controller installation
 │   └── install-alb-controller.sh
 ├── argocd/                     # ArgoCD applications
@@ -72,41 +75,61 @@ The following components are deployed:
 │   └── apps/
 │       └── app-of-apps.yaml    # ArgoCD App-of-Apps pattern
 ├── force-cleanup.sh            # Force cleanup script for stuck resources
-└── helm-values/                # Helm values for EKS
+├── charts/                     # Local Helm charts for CCF
+│   ├── ccf-api/
+│   │   └── values-eks.yaml    # EKS-specific values
+│   └── ccf-ui/
+│       └── values-eks.yaml    # EKS-specific values
+└── helm-values/                # Legacy Helm values (deprecated)
     ├── ccf-api-values-eks.yaml
     └── ccf-ui-values-eks.yaml
 ```
 
 ## Quick Start (Fully Automated)
 
-### Option 1: One-Command Deployment (Recommended)
+### Complete Deployment (Recommended)
 
 ```bash
-# Deploy everything with the demo script
+# 1. Deploy infrastructure and applications
 chmod +x deploy-demo.sh
 ./deploy-demo.sh
+
+# 2. Configure GitHub authentication and ArgoCD
+chmod +x post-deploy-demo.sh
+./post-deploy-demo.sh
 ```
 
-This script will:
-- Check all prerequisites
-- Set up AWS credentials
-- Deploy infrastructure in phases (including ArgoCD via Terraform)
-- Configure kubectl
-- Deploy ArgoCD applications
-- Deploy all CCF applications via GitOps
+The `deploy-demo.sh` script will:
+- Check all prerequisites (AWS CLI, Terraform, kubectl, helm)
+- Verify AWS credentials
+- Deploy EKS infrastructure with Terraform
+- Install AWS Load Balancer Controller
+- Deploy External DNS for automatic DNS management
+- Deploy CCF applications using local Helm charts
+- Configure ingresses with proper domain and certificates
 
-### Option 2: Step-by-Step Deployment
+The `post-deploy-demo.sh` script will:
+- Use GitHub CLI (`gh`) for automatic authentication
+- Configure ArgoCD with GitHub repository credentials
+- Set up ArgoCD applications
+- Sync all applications
+- Display access URLs and credentials
+
+### AWS Credentials Options
 
 ```bash
-# 1. Set AWS credentials
+# Option 1: Pass credentials to the script
+./deploy-demo.sh <ACCESS_KEY_ID> <SECRET_ACCESS_KEY> [SESSION_TOKEN]
+
+# Option 2: Set environment variables
 export AWS_ACCESS_KEY_ID=your-access-key
 export AWS_SECRET_ACCESS_KEY=your-secret-key
 export AWS_SESSION_TOKEN=your-session-token  # If using temporary credentials
+./deploy-demo.sh
 
-# 2. Run the deployment script
-chmod +x deploy-ccf-to-eks.sh
-cd /path/to/terraform/aws/ccf-eks
-./deploy-ccf-to-eks.sh
+# Option 3: Use AWS CLI profile
+export AWS_PROFILE=your-profile
+./deploy-demo.sh
 ```
 
 ## Manual Deployment Steps
@@ -166,10 +189,10 @@ argocd app sync ccf-apps
 
 ### Domain Setup
 
-1. Update `ccfdemo.com` in the Helm values files to your domain
-2. Create ACM certificate for your domain
-3. Update the certificate ARN in the ingress annotations
-4. Configure Route53 to point to the ALB
+1. Update `domain_name` in `terraform.tfvars` to your domain (default: `ccfdemo.com`)
+2. Ensure an ACM certificate exists for your domain (deployment script will find it automatically)
+3. External DNS will automatically create Route53 records
+4. DNS propagation typically takes 2-5 minutes
 
 ### Secrets Management
 
@@ -208,9 +231,15 @@ github_token = "your-github-token"
 
 ### Application URLs
 
-- CCF UI: https://ccfdemo.com
-- CCF API: https://api.ccfdemo.com
-- ArgoCD: https://argocd.ccfdemo.com
+After deployment, your applications will be available at:
+
+- CCF UI: https://[your-domain] (e.g., https://ccfdemo.com)
+- CCF API: https://api.[your-domain] (e.g., https://api.ccfdemo.com)
+- ArgoCD: Available via ALB URL displayed after deployment
+
+Default CCF login credentials:
+- Email: admin@example.com
+- Password: admin123
 
 ## Monitoring
 
@@ -290,21 +319,52 @@ DNS records are managed automatically by External DNS:
 
 ## Troubleshooting
 
-### EKS Node Issues
+### Common Issues
+
+#### Certificate Not Found
+If you see "Certificate not found" errors in ingress events:
+1. Ensure an ACM certificate exists for your domain
+2. The deployment script will automatically find and use the certificate
+3. Certificate ARNs are no longer hardcoded in values files
+
+#### DNS Not Resolving
+If your domain doesn't resolve after deployment:
+1. Check ingress status: `kubectl get ingress -n ccf`
+2. Verify ALB is created: Look for the ALB hostname in ingress status
+3. Check External DNS logs: `kubectl logs -n kube-system -l app.kubernetes.io/name=external-dns`
+4. DNS propagation can take 2-5 minutes
+
+#### ArgoCD Repository Authentication
+If ArgoCD can't access GitHub repositories:
+1. Run `post-deploy-demo.sh` to configure authentication
+2. Ensure GitHub CLI is installed and authenticated: `gh auth status`
+3. The script will automatically use your GitHub token
+
+### Debug Commands
+
+#### EKS Node Issues
 ```bash
 kubectl describe nodes
 kubectl get events -A
 ```
 
-### Application Issues
+#### Application Issues
 ```bash
 kubectl logs -n ccf <pod-name>
 kubectl describe pod -n ccf <pod-name>
 ```
 
-### ALB Issues
+#### ALB Issues
 ```bash
 kubectl logs -n kube-system -l app.kubernetes.io/name=aws-load-balancer-controller
+kubectl describe ingress -n ccf
+```
+
+#### ArgoCD Issues
+```bash
+kubectl logs -n argocd deployment/argocd-server
+argocd app list
+argocd app get <app-name>
 ```
 
 ## Cost Optimization
