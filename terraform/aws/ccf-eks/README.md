@@ -67,7 +67,6 @@ The following components are deployed:
 ├── deploy-demo.sh              # Simplified deployment script (recommended)
 ├── post-deploy-demo.sh         # Post-deployment configuration with GitHub auth
 ├── deploy-ccf-to-eks.sh       # Main infrastructure deployment script
-├── configure-kubectl.sh        # Script to configure kubectl
 ├── alb/                        # ALB Controller installation
 │   └── install-alb-controller.sh
 ├── argocd/                     # ArgoCD applications
