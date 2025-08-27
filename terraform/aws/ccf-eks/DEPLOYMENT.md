@@ -54,14 +54,14 @@ chmod +x post-deploy-demo.sh
    - Checks prerequisites
    - Runs terraform apply (creates EKS, VPC, IAM, ArgoCD)
    - Installs AWS Load Balancer Controller
-   - Creates ArgoCD applications (currently not syncing)
-   - Deploys CCF applications directly via local Helm charts
+   - Creates ArgoCD applications
+   - Deploys CCF applications via local Helm charts (initial bootstrap)
    - Configures ingresses with dynamic certificate discovery
 
 2. **post-deploy-demo.sh**:
    - Uses GitHub CLI for authentication
    - Configures ArgoCD repository credentials
-   - Attempts to sync ArgoCD applications
+   - Enables ArgoCD to sync from Git repository
    - Displays access URLs and credentials
 
 ### 3. Access Applications
@@ -102,10 +102,10 @@ Default CCF credentials:
    - Automatic SSL certificates (via ACM)
    - Automatic DNS records (via External DNS)
 
-3. **Known Issues**:
-   - ArgoCD applications are created but not syncing properly
-   - PostgreSQL should deploy but may not be running
-   - Database subnets are created but not utilized
+3. **Notes**:
+   - Both Helm and ArgoCD deploy the same applications (potential redundancy)
+   - Database subnets are created but not utilized (PostgreSQL runs in-cluster)
+   - After post-deploy-demo.sh, ArgoCD will manage applications via GitOps
 
 ## Destroy Everything
 
@@ -133,13 +133,13 @@ kubectl patch application <app-name> -n argocd --type merge \
   -p '{"metadata":{"annotations":{"argocd.argoproj.io/refresh":"hard"}}}'
 ```
 
-## Current Deployment Method
+## GitOps Workflow
 
-**Important:** GitOps via ArgoCD is configured but not currently functional. Applications are deployed directly via Helm charts.
+After running both deployment scripts, ArgoCD manages the applications:
 
 To update applications:
-1. Modify local Helm charts in `charts/ccf-api` or `charts/ccf-ui`
-2. Re-run `deploy-demo.sh` to apply changes
-3. Or use `helm upgrade` commands directly
+1. Make changes to charts in Git (`terraform/aws/ccf-eks/charts/`)
+2. Push to `eks-deployment` branch
+3. ArgoCD will automatically sync within 3 minutes
 
-**Future Work:** Fix ArgoCD GitOps integration to enable automatic syncing from Git.
+**Note:** The initial Helm deployment in deploy-demo.sh provides immediate application availability. ArgoCD then takes over management after GitHub authentication is configured.

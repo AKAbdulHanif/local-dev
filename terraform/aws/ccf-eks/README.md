@@ -104,14 +104,13 @@ The `deploy-demo.sh` script will:
 - Deploy EKS infrastructure with Terraform
 - Install AWS Load Balancer Controller
 - Deploy External DNS for automatic DNS management
-- Deploy CCF applications using local Helm charts
+- Deploy CCF applications using local Helm charts (initial deployment)
 - Configure ingresses with proper domain and certificates
 
 The `post-deploy-demo.sh` script will:
 - Use GitHub CLI (`gh`) for automatic authentication
 - Configure ArgoCD with GitHub repository credentials
-- Set up ArgoCD applications
-- Sync all applications
+- Ensure ArgoCD applications can sync from Git
 - Display access URLs and credentials
 
 ### AWS Credentials Options
@@ -149,11 +148,11 @@ chmod +x deploy-ccf-to-eks.sh
 This will:
 - Run terraform apply
 - Install AWS Load Balancer Controller
-- Deploy ArgoCD applications (note: they don't sync properly)
+- Deploy ArgoCD applications
 
-### 2. Deploy CCF Applications
+### 2. Deploy CCF Applications (if ArgoCD sync fails)
 
-Since ArgoCD GitOps is not working properly, deploy applications directly:
+If ArgoCD doesn't sync automatically, deploy applications directly:
 
 ```bash
 # Deploy CCF API with PostgreSQL
