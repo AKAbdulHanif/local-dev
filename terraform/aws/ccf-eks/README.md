@@ -131,57 +131,50 @@ export AWS_PROFILE=your-profile
 ./deploy-demo.sh
 ```
 
-## Manual Deployment Steps
+## Manual Deployment Steps (Not Recommended)
 
-> **Important**: ArgoCD is now deployed via Terraform for maximum automation. The ArgoCD applications are deployed separately after ArgoCD is running to avoid dependency issues.
+> **Important**: The manual steps below are for reference only. Use the automated deployment scripts (`deploy-demo.sh` and `post-deploy-demo.sh`) for a reliable deployment.
 
-### 1. Set AWS Credentials (if needed)
+If you need to deploy manually, the actual sequence is:
+
+### 1. Run deploy-ccf-to-eks.sh
+
+This script orchestrates the entire infrastructure deployment:
 
 ```bash
-# Option 1: Use a specific AWS profile
-export AWS_PROFILE=your-profile-name
-
-# Option 2: Use environment variables
-export AWS_ACCESS_KEY_ID=your-access-key
-export AWS_SECRET_ACCESS_KEY=your-secret-key
-export AWS_SESSION_TOKEN=your-session-token  # If using temporary credentials
+chmod +x deploy-ccf-to-eks.sh
+./deploy-ccf-to-eks.sh
 ```
 
-### 2. Deploy EKS Infrastructure
+This will:
+- Run terraform apply
+- Install AWS Load Balancer Controller
+- Deploy ArgoCD applications (note: they don't sync properly)
+
+### 2. Deploy CCF Applications
+
+Since ArgoCD GitOps is not working properly, deploy applications directly:
 
 ```bash
-terraform apply
+# Deploy CCF API with PostgreSQL
+helm upgrade --install ccf-api charts/ccf-api \
+  -f charts/ccf-api/values-eks.yaml \
+  --set postgresql.enabled=true \
+  -n ccf --create-namespace
+
+# Deploy CCF UI
+helm upgrade --install ccf-ui charts/ccf-ui \
+  -f charts/ccf-ui/values-eks.yaml \
+  -n ccf
 ```
 
-### 3. Configure kubectl
+### 3. Configure Post-Deployment
+
+Run the post-deployment script for GitHub authentication:
 
 ```bash
-aws eks update-kubeconfig --region eu-west-1 --name ccf-dev
-```
-
-### 4. Install AWS Load Balancer Controller
-
-```bash
-cd alb
-chmod +x install-alb-controller.sh
-./install-alb-controller.sh
-```
-
-### 5. Deploy ArgoCD Applications
-
-```bash
-cd argocd
-chmod +x deploy-argocd-apps.sh
-./deploy-argocd-apps.sh
-```
-
-### 6. Deploy Applications
-
-```bash
-# Applications are deployed automatically via ArgoCD App-of-Apps pattern
-# To manually sync:
-kubectl get applications -n argocd
-argocd app sync ccf-apps
+chmod +x post-deploy-demo.sh
+./post-deploy-demo.sh
 ```
 
 ## Configuration

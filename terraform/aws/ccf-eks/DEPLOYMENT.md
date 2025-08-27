@@ -2,67 +2,67 @@
 
 ## Architecture Overview
 
-This deployment uses a **GitOps** approach with Terraform and ArgoCD:
+This deployment uses a **hybrid approach** with Terraform, ArgoCD, and direct Helm deployments:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Terraform                             │
-│  Creates: EKS, VPC, IAM, ArgoCD, App-of-Apps            │
+│  Creates: EKS, VPC, IAM, ArgoCD via Helm                │
 └────────────────────────┬─────────────────────────────────┘
                          │
                          ▼
 ┌─────────────────────────────────────────────────────────┐
-│                 ArgoCD (App-of-Apps)                     │
-│  Watches Git repo and deploys all applications          │
+│              Deployment Scripts                          │
+│  deploy-demo.sh: Deploys infrastructure & apps          │
+│  post-deploy-demo.sh: Configures GitHub auth            │
 └────────────────────────┬─────────────────────────────────┘
                          │
          ┌───────────────┼───────────────┐
          ▼               ▼               ▼
     PostgreSQL      CCF API         CCF UI
-    (from Helm)   (from Git)      (from Git)
+    (inline)      (local Helm)    (local Helm)
 ```
+
+**Note:** ArgoCD is installed but applications are currently deployed directly via Helm charts rather than GitOps.
 
 ## Prerequisites
 
 1. AWS CLI configured with credentials
 2. Terraform >= 1.0
 3. kubectl
-4. GitHub Personal Access Token (for private repos)
+4. helm
+5. GitHub CLI (`gh`) - for automatic GitHub authentication
+6. GitHub Personal Access Token (optional - can be retrieved via `gh`)
 
 ## Deployment Steps
 
-### 1. Set GitHub Token
+### Quick Deployment (Recommended)
 
 ```bash
-# Option 1: Using GitHub CLI (recommended)
-export TF_VAR_github_token=$(gh auth token)
+# 1. Deploy infrastructure and applications
+chmod +x deploy-demo.sh
+./deploy-demo.sh
 
-# Option 2: Set manually
-export TF_VAR_github_token="ghp_your_token_here"
+# 2. Configure GitHub authentication and ArgoCD
+chmod +x post-deploy-demo.sh
+./post-deploy-demo.sh
 ```
 
-### 2. Deploy Everything with Terraform
+### What Actually Happens
 
-```bash
-# Initialize Terraform
-terraform init
+1. **deploy-demo.sh**:
+   - Checks prerequisites
+   - Runs terraform apply (creates EKS, VPC, IAM, ArgoCD)
+   - Installs AWS Load Balancer Controller
+   - Creates ArgoCD applications (currently not syncing)
+   - Deploys CCF applications directly via local Helm charts
+   - Configures ingresses with dynamic certificate discovery
 
-# Review the plan
-terraform plan
-
-# Deploy everything
-terraform apply
-```
-
-That's it! Terraform will:
-1. Create EKS cluster and networking
-2. Install ArgoCD
-3. Configure ArgoCD with GitHub credentials
-4. Create the App-of-Apps application
-5. ArgoCD will automatically deploy:
-   - PostgreSQL
-   - CCF API
-   - CCF UI
+2. **post-deploy-demo.sh**:
+   - Uses GitHub CLI for authentication
+   - Configures ArgoCD repository credentials
+   - Attempts to sync ArgoCD applications
+   - Displays access URLs and credentials
 
 ### 3. Access Applications
 
@@ -85,22 +85,27 @@ Default CCF credentials:
 - Email: `admin@example.com`
 - Password: `admin123`
 
-## What Happens Automatically
+## What Gets Deployed
 
-1. **Terraform creates**:
-   - VPC with public/private subnets
+1. **Infrastructure (via Terraform)**:
+   - VPC with public/private/database subnets (database subnets not currently used)
    - EKS cluster with managed node groups
    - IAM roles and IRSA
-   - AWS Load Balancer Controller
+   - ArgoCD (via Helm provider)
    - External DNS controller
-   - ArgoCD with App-of-Apps
+   - AWS Secrets Manager secrets
 
-2. **ArgoCD deploys**:
-   - PostgreSQL database
-   - CCF API with nginx CORS proxy
-   - CCF UI
-   - Automatic SSL certificates
-   - Automatic DNS records
+2. **Applications (via deploy-demo.sh)**:
+   - AWS Load Balancer Controller
+   - CCF API (local Helm chart with PostgreSQL enabled)
+   - CCF UI (local Helm chart)
+   - Automatic SSL certificates (via ACM)
+   - Automatic DNS records (via External DNS)
+
+3. **Known Issues**:
+   - ArgoCD applications are created but not syncing properly
+   - PostgreSQL should deploy but may not be running
+   - Database subnets are created but not utilized
 
 ## Destroy Everything
 
@@ -128,12 +133,13 @@ kubectl patch application <app-name> -n argocd --type merge \
   -p '{"metadata":{"annotations":{"argocd.argoproj.io/refresh":"hard"}}}'
 ```
 
-## GitOps Workflow
+## Current Deployment Method
 
-After initial deployment, all changes should be made via Git:
+**Important:** GitOps via ArgoCD is configured but not currently functional. Applications are deployed directly via Helm charts.
 
-1. Make changes to Helm charts or values in Git
-2. Push to `eks-deployment` branch
-3. ArgoCD automatically syncs within 3 minutes
+To update applications:
+1. Modify local Helm charts in `charts/ccf-api` or `charts/ccf-ui`
+2. Re-run `deploy-demo.sh` to apply changes
+3. Or use `helm upgrade` commands directly
 
-No manual kubectl commands needed!
+**Future Work:** Fix ArgoCD GitOps integration to enable automatic syncing from Git.
