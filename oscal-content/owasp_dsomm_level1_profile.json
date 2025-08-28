@@ -1,0 +1,63 @@
+{
+  "uuid": "3072f973-831c-4dc0-b4b9-bff0111a32ed",
+  "metadata": {
+    "last-modified": "2025-08-26T16:24:09.489111+01:00",
+    "oscal-version": "1.1.3",
+    "title": "OWASP DSOMM - Maturity Level 1 - Basic understanding of security practises",
+    "version": "0.1.0"
+  },
+  "imports": [
+    {
+      "exclude-controls": [],
+      "href": "#ac13d890-6cd0-4d9d-bb12-498b4ea06bf5",
+      "include-controls": [
+        {
+          "with-ids": [
+            "BD-1.2",
+            "BD-2.3",
+            "BD-2.8",
+            "BD-3.1",
+            "BD-3.2",
+            "CO-1.3",
+            "CO-2.1",
+            "CO-2.15",
+            "CO-3.3",
+            "IM-1.2",
+            "IM-1.7",
+            "IM-1.8",
+            "IM-2.7",
+            "IM-3.11",
+            "IM-3.15",
+            "IM-3.18",
+            "IG-1.2",
+            "IG-2.12",
+            "IG-2.13",
+            "IG-2.14",
+            "TV-2.6",
+            "TV-2.10",
+            "TV-6.8",
+            "TV-7.3"
+          ]
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "as-is": true
+  },
+  "modify": {},
+  "back-matter": {
+    "resources": [
+      {
+        "rlinks": [
+          {
+            "href": "#005c7b5d-7feb-4675-9496-fe739976347b",
+            "media-type": "application/ccf+oscal+json"
+          }
+        ],
+        "title": "Electronic Version of OWASP DSOMM Controls - OWASP DevSecOps Maturity Model (DSOMM)",
+        "uuid": "ac13d890-6cd0-4d9d-bb12-498b4ea06bf5"
+      }
+    ]
+  }
+}
