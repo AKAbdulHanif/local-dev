@@ -4,8 +4,8 @@ services:
     build:
       context: ../demo-agents/azure
       args:
-        AGENT_VERSION: 0.2.1
-    image: demo-agent:0.2.1
+        AGENT_VERSION: ${CCF_AGENT_VERSION:-0.2.1}
+    image: demo-agent:${CCF_AGENT_VERSION:-0.2.1}
     hostname: azure-worker-1
     volumes:
       - ../demo-agents/versions/azure/config.yml:/config.yml
