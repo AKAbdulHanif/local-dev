@@ -1,6 +1,6 @@
 services:
   ui:
-    image: ${CCF_UI_IMAGE:-ghcr.io/compliance-framework/ui:2.0.3-patch1}
+    image: ${CCF_UI_IMAGE:-ghcr.io/compliance-framework/ui:2.0.4}
     ports:
       - 8000:80
     volumes:
