@@ -38,12 +38,13 @@ demo-recreate-aws:    demo-destroy-aws demo-up-aws                              
 demo-recreate-free:   demo-destroy-free demo-up-free                                                 ## Tear down free demo, then bring up
 
 demo-destroy-all:     demo-go-check-all compose-destroy aws-tf-destroy azure-tf-destroy              ## Tear down whole demo
-demo-destroy-aws:     demo-go-check-all compose-destroy aws-tf-destroy                               ## Tear down AWS demo
+demo-destroy-aws:     demo-go-check-aws demo-go-check-github compose-destroy aws-tf-destroy          ## Tear down AWS demo
 demo-destroy-free:    compose-destroy                                                                ## Tear down free demo
 
-demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-free                  ## Start up demo
-demo-up-aws:          demo-go-check-aws aws-tf compose-up-aws create-user load-data                  ## Start up AWS demo, and free
-demo-up-free:         demo-go-check-github compose-up-free create-user load-data                     ## Start up demo, just stuff that doesn't cost money
+demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-load                  ## Start up demo
+demo-up-aws:          demo-go-check-aws demo-go-check-github aws-tf compose-up-aws demo-up-load      ## Start up AWS demo, and free
+demo-up-free:         demo-go-check-github compose-up-free demo-up-load                              ## Start up demo, just stuff that doesn't cost money
+demo-up-load:         create-user load-data
 
 demo-status:                                                                                         ## Report on status of demo
 	@if docker ps | grep compose-api-1 | grep -q Up; then echo "up"; else echo "down"; fi
@@ -51,7 +52,7 @@ demo-status:                                                                    
 demo-run-specific:                                                                                   ## Run a specific version of the demo
 	@./scripts/run-specific.sh
 
-#demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure create-user load-data                        # Start up demo, just Azure, deprecated (expensive, but included in 'all')
+#demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure demo-up-load                    # Start up demo, just Azure, deprecated (expensive, but included in 'all')
 
 ##@ Development
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)

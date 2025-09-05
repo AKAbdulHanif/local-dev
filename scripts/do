@@ -12,7 +12,7 @@ stop_common() {
 }
 
 start_api() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml up -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml up --remove-orphans -d
 }
 
 stop_api() {
@@ -20,7 +20,7 @@ stop_api() {
 }
 
 start_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
 stop_all() {
