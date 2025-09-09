@@ -1,0 +1,25 @@
+auth:
+  # Use existing secret created by External Secrets Operator
+  existingSecret: "ccf-postgresql"
+  secretKeys:
+    adminPasswordKey: "postgres-password"
+    userPasswordKey: "postgres-password"
+  username: "ccf"
+  database: "ccf"
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: "gp3"
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: false  # Enable if using Prometheus
+
+resources:
+  limits:
+    memory: 256Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi

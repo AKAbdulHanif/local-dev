@@ -1,0 +1,41 @@
+# Development environment with Traefik and nip.io
+global:
+  environment: dev
+
+api:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: Always
+  service:
+    type: ClusterIP  # Using ClusterIP with Ingress
+
+postgresql:
+  enabled: true
+  auth:
+    existingSecret: ccf-postgresql-secret-dev  # Reference the existing secret
+    secretKeys:
+      adminPasswordKey: "postgres-password"
+      userPasswordKey: "password"
+  persistence:
+    enabled: false  # No persistence in dev
+  ssl:
+    mode: disable  # Disable SSL for local dev
+
+# Ingress configuration with nip.io - will be overridden by script
+ingress:
+  enabled: true
+  className: "traefik"
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+  hosts:
+    - host: ccf-api.192.168.49.2.nip.io  # Will be dynamically updated
+      paths:
+        - path: /
+          pathType: Prefix
+
+# Traefik-specific configuration (if using IngressRoute instead)
+traefik:
+  enabled: false  # Set to true if you prefer IngressRoute over standard Ingress
+  host: ccf-api.192.168.49.2.nip.io

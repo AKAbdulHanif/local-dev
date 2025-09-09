@@ -1,0 +1,77 @@
+{{- if .Values.seed.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "ccf-api.fullname" . }}-seed-{{ .Release.Revision }}
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: seed
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "1"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    "argocd.argoproj.io/sync-wave": "2"
+spec:
+  backoffLimit: {{ .Values.seed.backoffLimit | default 1 }}
+  template:
+    metadata:
+      labels:
+        {{- include "ccf-api.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: seed
+    spec:
+      restartPolicy: OnFailure
+      containers:
+      - name: seed
+        image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+        imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+        command: ["/bin/sh"]
+        args:
+        - -c
+        - |
+          echo "Seeding database with initial data..."
+          export CCF_DB_DRIVER="postgres"
+          export CCF_DB_CONNECTION="host=$DB_HOST user=postgres password=$DB_PASSWORD dbname=ccf port=5432 sslmode={{ .Values.api.config.dbSslMode | default "disable" }}"
+          
+          # Check if admin user exists
+          if /api users list | grep -q "{{ .Values.seed.adminEmail }}"; then
+            echo "Admin user already exists, skipping..."
+          else
+            echo "Creating admin user..."
+            /api users add \
+              -e "{{ .Values.seed.adminEmail }}" \
+              -f "{{ .Values.seed.adminFirstName }}" \
+              -l "{{ .Values.seed.adminLastName }}" \
+              -p "{{ .Values.seed.adminPassword }}"
+          fi
+          
+          # Add any other seed data commands here
+          {{- if .Values.seed.customCommands }}
+          {{- range .Values.seed.customCommands }}
+          {{ . }}
+          {{- end }}
+          {{- end }}
+          
+          echo "Seeding completed successfully"
+        env:
+        - name: DB_HOST
+          {{- if .Values.postgresql.enabled }}
+          value: "{{ include "ccf-api.fullname" . }}-postgresql"
+          {{- else }}
+          value: "{{ .Values.externalDatabase.host }}"
+          {{- end }}
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+{{- end }}

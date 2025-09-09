@@ -1,0 +1,35 @@
+# EKS-specific values for CCF UI
+ui:
+  image:
+    repository: ghcr.io/compliance-framework/ui
+    tag: latest
+    pullPolicy: Always
+  
+  config:
+    apiUrl: "https://api.ccfdemo.com"
+
+# Disable Traefik-specific resources
+traefik:
+  enabled: false
+
+ingressRoute:
+  enabled: false
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    # Certificate ARN will be dynamically set by deploy-demo.sh or use ACM auto-discovery
+    # alb.ingress.kubernetes.io/certificate-arn: CERT_ARN_PLACEHOLDER
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    # External DNS annotations for automatic Route53 management
+    external-dns.alpha.kubernetes.io/hostname: ccfdemo.com
+    external-dns.alpha.kubernetes.io/ttl: "300"
+  hosts:
+    - host: ccfdemo.com
+      paths:
+        - path: /
+          pathType: Prefix

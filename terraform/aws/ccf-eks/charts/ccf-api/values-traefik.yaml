@@ -1,0 +1,37 @@
+# Traefik-optimized values for CCF API
+# Uses Ingress instead of NodePort for better networking
+
+api:
+  service:
+    type: ClusterIP  # No NodePort needed with Traefik!
+    port: 8080
+    # nodePort removed - no more conflicts!
+
+ingress:
+  enabled: true
+  className: traefik  # Use Traefik as ingress controller
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.middlewares: default-headers@kubernetescrd
+    # Auto redirect HTTP to HTTPS
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/redirect-scheme: https
+  hosts:
+    - host: ccf-api.local  # Local development domain
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ccf-api-tls
+      hosts:
+        - ccf-api.local
+
+# PostgreSQL with required secret
+postgresql:
+  auth:
+    existingSecret: ccf-postgresql-secret  # Required
+    secretKeys:
+      adminPasswordKey: "postgres-password"
+      userPasswordKey: "password"
+  service:
+    type: ClusterIP  # Internal only - no external access needed

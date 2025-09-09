@@ -1,0 +1,27 @@
+# TLS configuration for UI with cert-manager
+
+ui:
+  service:
+    type: ClusterIP
+  config:
+    apiUrl: "https://ccf-api.local"  # HTTPS! For production: https://api.ccf-platform.com
+
+# Ingress configuration with TLS
+ingress:
+  enabled: true
+  className: "traefik"
+  annotations:
+    # Cert-manager annotations
+    cert-manager.io/cluster-issuer: "selfsigned-issuer"  # Use "letsencrypt-prod" for production
+    # Traefik specific
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+  hosts:
+    - host: ccf-ui.local  # For production: ccf-platform.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ccf-ui-tls
+      hosts:
+        - ccf-ui.local  # Match the host above

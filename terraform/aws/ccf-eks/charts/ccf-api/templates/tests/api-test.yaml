@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "ccf-api.fullname" . }}-test"
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: test
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  containers:
+    - name: api-health-check
+      image: busybox:1.36
+      command: ['sh', '-c']
+      args:
+        - |
+          echo "Testing API health endpoint..."
+          wget -O- http://{{ include "ccf-api.fullname" . }}:{{ .Values.api.service.port }}/health || exit 1
+          echo ""
+          echo "Testing API readiness endpoint..."
+          wget -O- http://{{ include "ccf-api.fullname" . }}:{{ .Values.api.service.port }}/health/ready || exit 1
+          echo ""
+          echo "All tests passed!"
+    {{- if .Values.postgresql.enabled }}
+    - name: database-connection-check
+      image: postgres:{{ .Values.postgresql.image.tag }}
+      command: ['sh', '-c']
+      args:
+        - |
+          echo "Testing database connectivity..."
+          PGPASSWORD={{ .Values.postgresql.auth.password }} psql \
+            -h {{ include "ccf-api.fullname" . }}-postgresql \
+            -U {{ .Values.postgresql.auth.username }} \
+            -d {{ .Values.postgresql.auth.database }} \
+            -c "SELECT 1" || exit 1
+          echo "Database connection successful!"
+    {{- end }}

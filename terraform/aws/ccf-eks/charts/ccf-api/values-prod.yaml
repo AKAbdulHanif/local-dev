@@ -1,0 +1,114 @@
+# Production values for ccf-api
+# This overrides the default values.yaml for production deployments
+# Usage: helm install ccf-api . -f values.yaml -f values-prod.yaml
+
+# Override for production environment
+global:
+  environment: prod
+
+api:
+  # Production should have more replicas for HA
+  replicaCount: 3
+  
+  image:
+    repository: ghcr.io/compliance-framework/api
+    # Production uses specific version tag
+    # Never use 'latest' in production - use semantic versioning
+    tag: "v1.0.0"  # Current stable version
+    pullPolicy: IfNotPresent  # Use cached version if available
+  
+  # Production resource allocation
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+  
+  # Production logging
+  logLevel: "warn"  # Less verbose in production
+  
+  # Use pre-created secrets in production (required)
+  auth:
+    existingSecret: "ccf-api-secrets"
+    secretKeys:
+      jwtSecret: "jwt-secret"
+      apiKey: "api-key"
+  
+  # Health probes for production
+  healthProbes:
+    enabled: true
+    livenessProbe:
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+    readinessProbe:
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 3
+
+# PostgreSQL production settings
+postgresql:
+  auth:
+    # Use external secret in production
+    existingSecret: "ccf-postgresql-secret"
+  
+  primary:
+    persistence:
+      enabled: true
+      size: 100Gi  # Larger storage for production
+      storageClass: "fast-ssd"  # Use appropriate storage class
+  
+  resources:
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+    requests:
+      cpu: 1000m
+      memory: 1Gi
+  
+  # Production backup settings
+  backup:
+    enabled: true
+    schedule: "0 2 * * *"  # Daily at 2 AM
+    retentionDays: 30
+
+# Ingress for production
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+  hosts:
+    - host: api.ccf.yourdomain.com  # TODO: Update with actual domain
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ccf-api-tls
+      hosts:
+        - api.ccf.yourdomain.com  # TODO: Update with actual domain
+
+# Service mesh settings (if using Istio/Linkerd)
+serviceMesh:
+  enabled: false  # Set to true if using service mesh
+  mtls:
+    mode: STRICT
+
+# Pod disruption budget for production
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+# Autoscaling for production
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80

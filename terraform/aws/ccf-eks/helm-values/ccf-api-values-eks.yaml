@@ -1,0 +1,72 @@
+# CCF API Helm values for EKS deployment
+replicaCount: 2
+
+image:
+  repository: ghcr.io/your-org/ccf-api  # Update with your registry
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/certificate-arn: ""  # Add ACM certificate ARN
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+  hosts:
+    - host: api.ccfdemo.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - hosts:
+        - api.ccfdemo.com
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+# PostgreSQL configuration - using in-cluster PostgreSQL
+postgresql:
+  enabled: true
+  auth:
+    username: ccf
+    password: changeme  # Use AWS Secrets Manager in production
+    database: ccf
+  primary:
+    persistence:
+      enabled: true
+      size: 10Gi
+      storageClass: gp3
+  resources:
+    limits:
+      memory: 256Mi
+      cpu: 250m
+    requests:
+      memory: 256Mi
+      cpu: 250m
+
+env:
+  - name: DATABASE_URL
+    value: "postgresql://ccf:changeme@ccf-api-postgresql:5432/ccf"
+  - name: JWT_SECRET
+    value: "changeme"  # Use AWS Secrets Manager in production
+  - name: ENVIRONMENT
+    value: "production"

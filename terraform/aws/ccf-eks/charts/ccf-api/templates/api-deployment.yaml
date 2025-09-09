@@ -1,0 +1,159 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ccf-api.fullname" . }}
+  labels:
+    {{- include "ccf-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+  annotations:
+    "argocd.argoproj.io/sync-wave": "2"
+spec:
+  replicas: {{ .Values.api.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "ccf-api.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
+      labels:
+        {{- include "ccf-api.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      {{- if .Values.api.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml .Values.api.imagePullSecrets | nindent 8 }}
+      {{- end }}
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: {{ include "ccf-api.fullname" . }}-nginx-config
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 8081
+          name: http-proxy
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+      - name: api
+        image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+        imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+        command: ["/bin/sh"]
+        args:
+        - -c
+        - |
+          export CCF_DB_CONNECTION="host=$DB_HOST user=postgres password=$DB_PASSWORD dbname=ccf port=5432 sslmode={{ .Values.api.config.dbSslMode | default "disable" }}"
+          exec /api run
+        ports:
+        - containerPort: {{ .Values.api.service.port }}
+          name: http
+          protocol: TCP
+        env:
+        - name: CCF_DB_DRIVER
+          value: "postgres"
+        - name: DB_HOST
+          {{- if .Values.postgresql.enabled }}
+          value: "{{ include "ccf-api.fullname" . }}-postgresql"
+          {{- else }}
+          value: "{{ .Values.externalDatabase.host }}"
+          {{- end }}
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+        - name: DATABASE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-username
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              {{- if .Values.postgresql.enabled }}
+                {{- if .Values.postgresql.auth.existingSecret }}
+              name: {{ .Values.postgresql.auth.existingSecret }}
+              key: {{ .Values.postgresql.auth.secretKeys.adminPasswordKey | default "postgres-password" }}
+                {{- else }}
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-password
+                {{- end }}
+              {{- else }}
+              name: {{ .Values.externalDatabase.existingSecret }}
+              key: {{ .Values.externalDatabase.existingSecretPasswordKey | default "postgres-password" }}
+              {{- end }}
+        - name: DATABASE_NAME
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: database-name
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: jwt-secret
+        {{- if .Values.api.auth.apiKey }}
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: {{ include "ccf-api.fullname" . }}-secrets
+              key: api-key
+        {{- end }}
+        envFrom:
+        - configMapRef:
+            name: {{ include "ccf-api.fullname" . }}-config
+        {{- if .Values.api.existingSecrets }}
+        {{- range .Values.api.existingSecrets }}
+        - secretRef:
+            name: {{ .name }}
+        {{- end }}
+        {{- end }}
+        resources:
+          {{- toYaml .Values.api.resources | nindent 10 }}
+        {{- if .Values.api.healthProbes.enabled }}
+        livenessProbe:
+          tcpSocket:
+            port: http
+          initialDelaySeconds: {{ .Values.api.livenessProbe.initialDelaySeconds | default 30 }}
+          periodSeconds: {{ .Values.api.livenessProbe.periodSeconds | default 10 }}
+          timeoutSeconds: {{ .Values.api.livenessProbe.timeoutSeconds | default 5 }}
+          failureThreshold: {{ .Values.api.livenessProbe.failureThreshold | default 3 }}
+        readinessProbe:
+          tcpSocket:
+            port: http
+          initialDelaySeconds: {{ .Values.api.readinessProbe.initialDelaySeconds | default 5 }}
+          periodSeconds: {{ .Values.api.readinessProbe.periodSeconds | default 5 }}
+          timeoutSeconds: {{ .Values.api.readinessProbe.timeoutSeconds | default 3 }}
+          successThreshold: {{ .Values.api.readinessProbe.successThreshold | default 1 }}
+          failureThreshold: {{ .Values.api.readinessProbe.failureThreshold | default 3 }}
+        {{- end }}

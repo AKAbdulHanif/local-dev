@@ -1,0 +1,100 @@
+# Production values for ccf-ui
+# This overrides the default values.yaml for production deployments
+# Usage: helm install ccf-ui . -f values.yaml -f values-prod.yaml
+
+# Override for production environment
+global:
+  environment: prod
+
+ui:
+  # Production should have more replicas for HA
+  replicaCount: 3
+  
+  image:
+    repository: ghcr.io/compliance-framework/ui
+    # Production uses specific version tag
+    # Never use 'latest' in production - use semantic versioning
+    tag: "v1.0.0"  # Current stable version
+    pullPolicy: IfNotPresent  # Use cached version if available
+  
+  # Production resource allocation
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 200m
+      memory: 256Mi
+  
+  # API endpoint for production
+  apiUrl: "https://api.ccf.yourdomain.com"  # TODO: Update with actual API URL
+  
+  # Health probes for production
+  healthProbes:
+    enabled: true
+    livenessProbe:
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+    readinessProbe:
+      initialDelaySeconds: 10
+      periodSeconds: 5
+      timeoutSeconds: 3
+      failureThreshold: 3
+
+# Ingress for production
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Security headers
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      more_set_headers "X-Frame-Options: DENY";
+      more_set_headers "X-Content-Type-Options: nosniff";
+      more_set_headers "X-XSS-Protection: 1; mode=block";
+      more_set_headers "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';";
+  hosts:
+    - host: ccf.yourdomain.com  # TODO: Update with actual domain
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ccf-ui-tls
+      hosts:
+        - ccf.yourdomain.com  # TODO: Update with actual domain
+
+# CDN/Static asset optimization
+cdn:
+  enabled: false  # Set to true if using CDN
+  url: ""  # CDN URL if enabled
+
+# Pod disruption budget for production
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+# Autoscaling for production
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+# Service mesh settings (if using Istio/Linkerd)
+serviceMesh:
+  enabled: false  # Set to true if using service mesh
+  mtls:
+    mode: STRICT
+
+# Monitoring and observability
+monitoring:
+  enabled: true
+  prometheus:
+    enabled: true
+    path: /metrics
+    port: 9090

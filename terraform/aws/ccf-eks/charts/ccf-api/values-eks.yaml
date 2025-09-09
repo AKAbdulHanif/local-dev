@@ -1,0 +1,68 @@
+# EKS-specific values for CCF API
+api:
+  image:
+    repository: ghcr.io/compliance-framework/api
+    tag: latest
+    pullPolicy: Always
+  
+  env:
+    CCF_DB_HOST: "ccf-postgresql.ccf.svc.cluster.local"
+    CCF_DB_PORT: "5432"
+    CCF_DB_NAME: "ccf"
+    CCF_DB_USER: "ccf"
+    API_ALLOWED_ORIGINS: "https://ccfdemo.com,http://localhost:3000"
+    CORS_ORIGINS: "https://ccfdemo.com,http://localhost:3000"
+    CORS_ALLOWED_ORIGINS: "https://ccfdemo.com,http://localhost:3000"
+  
+  # Secrets from External Secrets Operator
+  existingSecrets:
+    - name: ccf-jwt-secret
+      keys:
+        - JWT_SECRET
+    - name: ccf-api-config
+      keys:
+        - ENCRYPTION_KEY
+        - API_KEY
+        - WEBHOOK_SECRET
+
+postgresql:
+  enabled: false  # Using existing PostgreSQL deployed separately
+
+# External database configuration for existing PostgreSQL
+externalDatabase:
+  host: "ccf-postgresql.ccf.svc.cluster.local"
+  port: 5432
+  database: ccf
+  existingSecret: "ccf-postgresql"
+  existingSecretPasswordKey: "postgres-password"
+
+# Enable OSCAL test data import
+importOscal:
+  enabled: true
+  importAll: true  # Import all JSON files from testdata
+
+# Disable Traefik-specific resources
+traefik:
+  enabled: false
+  
+ingressRoute:
+  enabled: false
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    # Certificate ARN will be dynamically set by deploy-demo.sh or use ACM auto-discovery
+    # alb.ingress.kubernetes.io/certificate-arn: CERT_ARN_PLACEHOLDER
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    # External DNS annotations for automatic Route53 management
+    external-dns.alpha.kubernetes.io/hostname: api.ccfdemo.com
+    external-dns.alpha.kubernetes.io/ttl: "300"
+  hosts:
+    - host: api.ccfdemo.com
+      paths:
+        - path: /
+          pathType: Prefix
