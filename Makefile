@@ -44,7 +44,7 @@ demo-destroy-free:    compose-destroy                                           
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-load                  ## Start up demo
 demo-up-aws:          demo-go-check-aws demo-go-check-github aws-tf compose-up-aws demo-up-load      ## Start up AWS demo, and free
 demo-up-free:         demo-go-check-github compose-up-free demo-up-load                              ## Start up demo, just stuff that doesn't cost money
-demo-up-load:         create-user load-data
+demo-up-load:         check-db-up create-user load-data
 
 demo-status:                                                                                         ## Report on status of demo
 	@if docker ps | grep compose-api-1 | grep -q Up; then echo "up"; else echo "down"; fi
@@ -280,3 +280,6 @@ access-db:   ## Access Postgres database
 access-db-container:   ## Access Postgres database
 	@echo "To access db: psql -Upostgres ccf"
 	@docker exec -ti postgres-db bash
+
+check-db-up:    ## Check that db is up and running
+	@scripts/check-db-up.sh
