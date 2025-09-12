@@ -26,7 +26,7 @@ K8S_NAMESPACE=ccf
 COMPOSE_COMMAND ?= podman-compose
 export COMPOSE_COMMAND
 
-#@  Demo
+##@ Demo
 demo-go-check-all:    check-tools docker-check aws-check-creds azure-check-creds github-check-creds  # Check and set up creds before setting up demo
 demo-go-check-aws:    check-tools docker-check aws-check-creds                                       # Check and set up creds before setting up AWS demo
 demo-go-check-azure:  check-tools docker-check azure-check-creds                                     # Check and set up creds before setting up Azure demo
@@ -54,7 +54,7 @@ demo-run-specific:                                                              
 
 #demo-up-azure:        demo-go-check-azure azure-tf compose-up-azure demo-up-load                    # Start up demo, just Azure, deprecated (expensive, but included in 'all')
 
-#@  Development
+##@ Development
 compose-restart: compose-down-all compose-up-all ## Tear down environment and setup new one (preserves volumes)
 
 compose-destroy: docker-check                    ## Tear down environment and destroy volumes

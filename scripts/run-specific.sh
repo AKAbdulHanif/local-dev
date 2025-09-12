@@ -8,6 +8,7 @@ then
 fi
 
 pushd ../ui || exit 1
+git pull --rebase
 git log --decorate --all --oneline --simplify-by-decoration | head -30
 popd || exit 1
 echo
