@@ -107,6 +107,7 @@ load-data:     ## Load OSCAL content into the demo
 	@./scripts/load-data.sh
 	@echo "... loading OSCAL content done"   ## Load all the data in for the demo
 
+#@ Export dashboards
 export-dashboards:   ## Export dashboards from the demo
 	@echo "================================================================================"
 	@echo "Exporting dashboards... "
@@ -120,6 +121,7 @@ load-dashboards:   ## Load dashboards into the demo
 	@./scripts/load-dashboards.sh
 	@echo "... loading dashboards done"   ## Load all the data in for the demo
 
+#@ Create user
 create-user:   ## Create a CCF user for the demo
 	@echo "================================================================================"
 	@echo "Creating CCF user... (duplicate errors are OK)"
