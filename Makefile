@@ -44,7 +44,7 @@ demo-destroy-free:    compose-destroy                                           
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-load                  ## Start up demo
 demo-up-aws:          demo-go-check-aws demo-go-check-github aws-tf compose-up-aws demo-up-load      ## Start up AWS demo, and free
 demo-up-free:         demo-go-check-github compose-up-free demo-up-load                              ## Start up demo, just stuff that doesn't cost money
-demo-up-load:         check-db-up create-user load-data
+demo-up-load:         check-db-up create-user load-data load-dashboards
 
 demo-status:                                                                                         ## Report on status of demo
 	@if docker ps | grep compose-api-1 | grep -q Up; then echo "up"; else echo "down"; fi
@@ -100,12 +100,25 @@ build: docker-check                          ## Build images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do build
 
 
-#@  Load data
+#@ Load data
 load-data:     ## Load OSCAL content into the demo
 	@echo "================================================================================"
 	@echo "Loading OSCAL content... (duplicate errors are OK)"
 	@./scripts/load-data.sh
 	@echo "... loading OSCAL content done"   ## Load all the data in for the demo
+
+export-dashboards:   ## Export dashboards from the demo
+	@echo "================================================================================"
+	@echo "Exporting dashboards... "
+	@./scripts/export-dashboards.sh
+	@echo "... exporting dashboards done"   ## Load all the data in for the demo
+
+#@ Load dashboards
+load-dashboards:   ## Load dashboards into the demo
+	@echo "================================================================================"
+	@echo "Loading dashboards... (duplicate errors are OK)"
+	@./scripts/load-dashboards.sh
+	@echo "... loading dashboards done"   ## Load all the data in for the demo
 
 create-user:   ## Create a CCF user for the demo
 	@echo "================================================================================"

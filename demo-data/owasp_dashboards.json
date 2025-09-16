@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Health - Service - Github",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "provider",
+          "operator": "=",
+          "value": "github"
+        }
+      }
+    }
+  },
+  {
+    "name": "Health - Team - CCF",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "team",
+          "operator": "=",
+          "value": "ccf"
+        }
+      }
+    }
+  },
+  {
+    "name": "Github - MFA Enabled",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.mfa_enabled"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "IM-3.11"
+      }
+    ]
+  },
+  {
+    "name": "Github - Deployment Process",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.workflows_configured"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-1.2"
+      }
+    ]
+  },
+  {
+    "name": "Github - Defined deployment process",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.workflows_deploy_configured"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-2.3"
+      }
+    ]
+  },
+  {
+    "name": "Github - SBOM - Valid and less than 90 days old",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.sbom_metadata"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-2.8"
+      }
+    ]
+  },
+  {
+    "name": "Github - SBOM - Exists",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.sbom_exists"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-2.8"
+      }
+    ]
+  },
+  {
+    "name": "Github - Automated PRs for patches",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.dependabot_security_updates_enabled"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-3.2"
+      }
+    ]
+  },
+  {
+    "name": "Github - Critical Vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.critical_vulnerabilities"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.10"
+      }
+    ]
+  },
+  {
+    "name": "Github - Secret Scanning",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.secret_scanning_enabled"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-6.8"
+      }
+    ]
+  }
+]
