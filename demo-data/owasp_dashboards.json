@@ -1,6 +1,6 @@
 [
   {
-    "name": "Health - Service - Github",
+    "name": "Health - Service - GitHub",
     "filter": {
       "scope": {
         "condition": {
@@ -24,7 +24,7 @@
     }
   },
   {
-    "name": "Github - MFA Enabled",
+    "name": "GitHub - MFA Enabled",
     "filter": {
       "scope": {
         "condition": {
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "name": "Github - Deployment Process",
+    "name": "GitHub - Deployment Process",
     "filter": {
       "scope": {
         "condition": {
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "name": "Github - Defined deployment process",
+    "name": "GitHub - Defined deployment process",
     "filter": {
       "scope": {
         "condition": {
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "name": "Github - SBOM - Valid and less than 90 days old",
+    "name": "GitHub - SBOM - Valid and less than 90 days old",
     "filter": {
       "scope": {
         "condition": {
@@ -96,7 +96,7 @@
     ]
   },
   {
-    "name": "Github - SBOM - Exists",
+    "name": "GitHub - SBOM - Exists",
     "filter": {
       "scope": {
         "condition": {
@@ -114,7 +114,25 @@
     ]
   },
   {
-    "name": "Github - Automated PRs for patches",
+    "name": "GitHub - Dependabot - Enabled for new repositories",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.dependabot_alerts"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-3.2"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Automated PRs for patches",
     "filter": {
       "scope": {
         "condition": {
@@ -132,7 +150,7 @@
     ]
   },
   {
-    "name": "Github - Critical Vulnerabilities",
+    "name": "GitHub - Dependabot - Number of open 'critical' severity vulnerabilities",
     "filter": {
       "scope": {
         "condition": {
@@ -150,7 +168,7 @@
     ]
   },
   {
-    "name": "Github - Secret Scanning",
+    "name": "GitHub - Secret Scanning",
     "filter": {
       "scope": {
         "condition": {
@@ -164,6 +182,240 @@
       {
         "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
         "id": "TV-6.8"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of open 'critical' severity vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.critical_vulnerabilities_dismissal"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of open 'high' severity vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.high_vulnerabilities_dismissal"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of open 'medium' severity vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.medium_vulnerabilities_dismissal"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of open 'low' severity vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.low_vulnerabilities_dismissal"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Number of dismissed vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.vulnerability_dismissal_count"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of dismissed vulnerabilities",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.vulnerability_dismissal_date"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Dismissed vulnerabilities with patch available",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.vulnerability_patch_available"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "TV-2.6"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Vulnerabilities are dismissed by the security team",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.vulnerabilities_dismissed_by_security_team"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-3.2"
+      }
+    ]
+  },
+  {
+    "name": "GitHub - Dependabot - Age of automatic PRs",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.check_dependabot_pr_age"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "BD-3.2"
+      }
+    ]
+  },
+  {
+    "name": "AWS - Budget - Budget exists in account",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.check_budget_exists"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "IG-2.13"
+      }
+    ]
+  },
+  {
+    "name": "AWS - Budget - Alerts exist for budget",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.check_alerts_exist"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "IG-2.13"
+      }
+    ]
+  },
+  {
+    "name": "AWS - Budget - Healthy billing view status",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.check_budget_billing_view_health_status"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "IG-2.13"
+      }
+    ]
+  },
+  {
+    "name": "AWS - Budget - Sensible budget alerts",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "_policy",
+          "operator": "=",
+          "value": "compliance_framework.check_alert_thresholds"
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "005c7b5d-7feb-4675-9496-fe739976347b",
+        "id": "IG-2.13"
       }
     ]
   }
