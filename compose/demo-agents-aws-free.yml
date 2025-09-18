@@ -1,0 +1,14 @@
+services:
+  # This worker requires AWS env vars
+  worker-aws:
+    build:
+      context: ../demo-agents/ubuntu
+      args:
+        AGENT_VERSION: ${CCF_AGENT_VERSION:-0.2.1}
+    image: demo-agent:${CCF_AGENT_VERSION:-0.2.1}
+    hostname: aws-worker-1
+    volumes:
+      - ../demo-agents/versions/aws-free/config.yml:/config.yml
+    env_file: ../.env
+    networks:
+      - continuous-compliance
