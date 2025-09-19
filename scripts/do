@@ -20,19 +20,19 @@ stop_api() {
 }
 
 start_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml up --remove-orphans -d
 }
 
 stop_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml down
 }
 
 start_aws_and_free() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml up --remove-orphans -d
 }
 
 stop_aws_and_free() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml down
 }
 
 start_free() {
@@ -40,15 +40,15 @@ start_free() {
 }
 
 stop_free() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml down
 }
 
 pull() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml pull
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml pull
 }
 
 destroy_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down -v
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml down -v
 }
 
 build() {

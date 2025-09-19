@@ -25,12 +25,3 @@ plugins:
       - ghcr.io/compliance-framework/plugin-aws-networking-security-policies:v0.2.0
     labels:
       tier: cloud
-
-  aws_budgets:
-      source: ghcr.io/compliance-framework/plugin-aws-budget:v0.1.0
-      policies:
-        - ghcr.io/compliance-framework/plugin-aws-budget-policies:v0.1.1
-      config:
-        account_id: 448923944987
-      labels:
-        tier: cloud
