@@ -1,0 +1,1898 @@
+{
+  "catalog": {
+    "uuid": "C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+    "metadata": {
+      "title": "Electronic Version of Common Cloud Controls (CCC)",
+      "last-modified": "2025-04-02T07:26:00.000000-00:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Document creator"
+        },
+        {
+          "id": "contact",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "dbe8b210-df46-49a4-b760-c1c306df7955",
+          "type": "organization",
+          "name": "Container Solutions"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "dbe8b210-df46-49a4-b760-c1c306df7955"
+          ]
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "CCC.ObjStor",
+        "class": "family",
+        "title": "Object Storage",
+        "parts": [
+          {
+            "id": "CCC.ObjStor_smt",
+            "name": "statement",
+            "prose": "Object storage is a data storage architecture that manages data as objects,\nrather than as files or blocks. Each object contains the data itself,\nmetadata, and a unique identifier, making it ideal for storing large amounts\nof unstructured data such as multimedia files, backups, and archives. It is\nhighly scalable and often used in cloud environments due to its flexibility\nand accessibility.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.ObjStor.C01",
+                "title": "Prevent Requests to Buckets or Objects with Untrusted KMS Keys",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C01_smt",
+                    "name": "statement",
+                    "prose": "Prevent any requests to object storage buckets or objects using\nuntrusted KMS keys to protect against unauthorized data encryption\nthat can impact data availability and integrity.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.ObjStor.C03",
+                "title": "Prevent Bucket Deletion Through Irrevocable Bucket Retention Policy",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that object storage bucket is not deleted after creation,\nand that the preventative measure cannot be unset.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.ObjStor.C04",
+                "title": "Objects have an Effective Retention Policy by Default",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C04_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all objects stored in the object storage system have a\nretention policy applied by default, preventing premature deletion\nor modification of objects and ensuring compliance with data retention\nregulations.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.ObjStor.C05",
+                "title": "Versioning is Enabled for All Objects in the Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure that versioning is enabled for all objects stored in the object\nstorage bucket to enable recovery of previous versions of objects in\ncase of loss or corruption.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.ObjStor.C06",
+                "title": "Access Logs are Stored in a Separate Data Store",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C06_smt",
+                    "name": "statement",
+                    "prose": "Ensure that access logs for object storage buckets are stored in a\nseparate data store to protect against unauthorized access, tampering,\nor deletion of logs (Logbuckets are exempt from this requirement,\nbut must be tlp-red).\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.ObjStor.C02",
+                "title": "Enforce Uniform Bucket-level Access to Prevent Inconsistent Permissions",
+                "parts": [
+                  {
+                    "id": "CCC.ObjStor.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that uniform bucket-level access is enforced across all\nobject storage buckets. This prevents the use of ad-hoc or\ninconsistent object-level permissions, ensuring centralized,\nconsistent, and secure access management in accordance with the\nprinciple of least privilege.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.CntrReg",
+        "class": "family",
+        "title": "CCC Container Registry",
+        "parts": [
+          {
+            "id": "CCC.CntrReg_smt",
+            "name": "statement",
+            "prose": "This documents the minimal set of capabilities that should be present\nfor a container registry service to be considered for use in financial\nservices ecosystems.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "RM",
+            "class": "enhancement",
+            "title": "Risk Management",
+            "parts": [
+              {
+                "id": "RM_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.CntrReg.C01",
+                "title": "Implement Vulnerability Scanning for Artifacts",
+                "parts": [
+                  {
+                    "id": "CCC.CntrReg.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that container images and artifacts stored in the container registry are scanned for\nvulnerabilities to identify and remediate security issues before deployment.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DM",
+            "class": "enhancement",
+            "title": "Data Management",
+            "parts": [
+              {
+                "id": "DM_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.CntrReg.C02",
+                "title": "Implement Cleanup Policies for Artifacts",
+                "parts": [
+                  {
+                    "id": "CCC.CntrReg.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that unused or outdated artifacts are cleaned up according to defined policies to\nmanage storage effectively and reduce security risks associated with outdated versions.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.IAM",
+        "class": "family",
+        "title": "Identity and Access Management",
+        "parts": [
+          {
+            "id": "CCC.IAM_smt",
+            "name": "statement",
+            "prose": "This documents the minimal set of capabilities that should be present\nfor a identity and access management service to be considered\nfor use in financial services ecosystems.\nversion: \"\"\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "Controls that restrict who can access and modify IAM resources.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.IAM.C01",
+                "title": "Restrict IAM User Credentials Creation",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C01_smt",
+                    "name": "statement",
+                    "prose": "Prevent non-administrative principals from creating new long-lived\ncredentials like access keys or generating temporary session tokens.\nThis blocks a common privilege escalation and persistence vector.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C02",
+                "title": "Restrict IAM Policies Modification",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that only designated administrative accounts have the ability to create,\nmodify, or attach policies that define permissions for other identities.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C03",
+                "title": "Restrict Role Assumption / Delegation",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C03_smt",
+                    "name": "statement",
+                    "prose": "Limit which principals can assume a role or impersonate a service\nidentity to only those required. This prevents unintended cross-account\nor public access by securing the \"who can act as this identity\" boundary.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C04",
+                "title": "Restrict Wildcard Usage in IAM Policies",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C04_smt",
+                    "name": "statement",
+                    "prose": "Limit the use of wildcard permissions in IAM policies to prevent\noverly broad access from being granted by default.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C05",
+                "title": "Strong Password Policies for IAM Users",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure that the password policies for IAM users have strong configurations.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IP",
+            "class": "enhancement",
+            "title": "Identity Provisioning and Lifecycle",
+            "parts": [
+              {
+                "id": "IP_smt",
+                "name": "statement",
+                "prose": "Controls related to the provisioning and lifecycle of IAM identities.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.IAM.C06",
+                "title": "Maximum Age for Long-Term Static Credentials",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C06_smt",
+                    "name": "statement",
+                    "prose": "Ensure that long-lived static credentials like access keys are\nprogrammatically rotated within a defined time period to limit the\nwindow of opportunity if compromised.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C07",
+                "title": "Automate Identity De-provisioning",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C07_smt",
+                    "name": "statement",
+                    "prose": "Ensure that when an identity is terminated in the central Identity Provider\n(IdP), ts corresponding access to cloud resources is revoked automatically.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C08",
+                "title": "Maximum Age for Unused Credentials",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C08_smt",
+                    "name": "statement",
+                    "prose": "Ensure that unused IAM credentals are removed to reduce exposure\nin the event of potential compromise.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C09",
+                "title": "Enforce Federated Single Sign-On (SSO) for Human Users",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C09_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all human users must authenticate through a central, federated\nIdentity Provider (IdP) to access the cloud environment. This eliminates\ncloud-native user accounts with long-lived passwords, centralizes authentication\ncontrols, and simplifies lifecycle management.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "LA",
+            "class": "enhancement",
+            "title": "Logging and Monitoring",
+            "parts": [
+              {
+                "id": "LA_smt",
+                "name": "statement",
+                "prose": "Controls that collect, alert, and retain IAM-related events."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.IAM.C10",
+                "title": "Alert On Anomalous Behaviour",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C10_smt",
+                    "name": "statement",
+                    "prose": "Ensure that logs and associated alerts are generated when anomalous\nAPI requests are made by a single identity, such as API requests\ncommonly associated with privilege escalation tactics, originating\nfrom an external or malicious IP address or performed by a previously\ndormant identity, which may indicate that credentals may be compromised,\nas well as for password brute-force attempts and account lockouts.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.IAM.C11",
+                "title": "Enable Continuous IAM Access and Usage Analysis",
+                "parts": [
+                  {
+                    "id": "CCC.IAM.C11_smt",
+                    "name": "statement",
+                    "prose": "Enable and configure the cloud provider's native access and\nusage analysis services to continuously monitor for external\naccess paths and internal unused access.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.MLDE",
+        "class": "family",
+        "title": "Machine Learning Development Environment",
+        "parts": [
+          {
+            "id": "CCC.MLDE_smt",
+            "name": "statement",
+            "prose": "Machine Learning Development Environment refers to the suite of tools,\ninfrastructure, and processes that facilitate the development, testing,\ndeployment, and maintenance of machine learning models.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.MLDE.C01",
+                "title": "Define Access Mode for ML Development Environments",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that access to Machine Learning Development Environment (MLDE)\nresources is strictly defined and controlled.\nOnly authorized users with appropriate permissions can access these environments,\nmitigating the risk of unauthorized access, data leakage, or service disruption.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.MLDE.C03",
+                "title": "Disable Root Access on MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C03_smt",
+                    "name": "statement",
+                    "prose": "Prevent users from obtaining root access on MLDE instances to reduce the\nrisk of unauthorized system modifications and potential security breaches.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.MLDE.C04",
+                "title": "Disable Terminal Access on MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C04_smt",
+                    "name": "statement",
+                    "prose": "Prevent users from accessing the terminal on MLDE instances to limit the risk of\nunauthorized commands and potential system compromise.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DP",
+            "class": "enhancement",
+            "title": "Data Protection",
+            "parts": [
+              {
+                "id": "DP_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.MLDE.C02",
+                "title": "Disable File Downloads on MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C02_smt",
+                    "name": "statement",
+                    "prose": "Prevent unauthorized file downloads from MLDE instances to protect sensitive data from being exfiltrated.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "CM",
+            "class": "enhancement",
+            "title": "Configuration Management",
+            "parts": [
+              {
+                "id": "CM_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.MLDE.C05",
+                "title": "Restrict Environment Options on MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C05_smt",
+                    "name": "statement",
+                    "prose": "Limit the virtual machine and container image options available when creating\nnew MLDE instances to approved and secure configurations.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "VM",
+            "class": "enhancement",
+            "title": "Vulnerability Management",
+            "parts": [
+              {
+                "id": "VM_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.MLDE.C06",
+                "title": "Require Automatic Scheduled Upgrades on User-Managed MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C06_smt",
+                    "name": "statement",
+                    "prose": "Ensure that MLDE instances are kept up-to-date with the\nlatest security patches by enforcing automatic scheduled upgrades.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "NS",
+            "class": "enhancement",
+            "title": "Network Security",
+            "parts": [
+              {
+                "id": "NS_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.MLDE.C07",
+                "title": "Restrict Public IP Access on MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C07_smt",
+                    "name": "statement",
+                    "prose": "Prevent public IP access to MLDE instances to reduce exposure to the internet and enhance security.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.MLDE.C08",
+                "title": "Restrict Virtual Networks for MLDE Instances",
+                "parts": [
+                  {
+                    "id": "CCC.MLDE.C08_smt",
+                    "name": "statement",
+                    "prose": "Limit the virtual networks that can be used when creating new MLDE instances to\nensure they are deployed within approved and secure network environments.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.Message",
+        "class": "family",
+        "title": "CCC Messaging Services",
+        "parts": [
+          {
+            "id": "CCC.Message_smt",
+            "name": "statement",
+            "prose": "Messaging services facilitate communication between distributed applications\nand services by enabling the exchange of messages in a reliable and scalable\nmanner.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "EE",
+            "class": "enhancement",
+            "title": "Encryption",
+            "parts": [
+              {
+                "id": "EE_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Message.C01",
+                "title": "Use Customer-Managed Encryption Keys (CMEK) for Messages",
+                "parts": [
+                  {
+                    "id": "CCC.Message.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that messages are encrypted using customer-managed encryption keys (CMEK)\nto provide enhanced control over encryption processes and keys, meeting compliance and security requirements.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.KeyMgmt",
+        "class": "family",
+        "title": "Key Management",
+        "parts": [
+          {
+            "id": "CCC.KeyMgmt_smt",
+            "name": "statement",
+            "prose": "Key Management Service is a tool provided by cloud service providers\nto securely create, store, and manage cryptographic keys used to\nencrypt and decrypt sensitive data.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "LA",
+            "class": "enhancement",
+            "title": "Logging and Monitoring",
+            "parts": [
+              {
+                "id": "LA_smt",
+                "name": "statement",
+                "prose": "Controls that collect, alert, and retain key-management events."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.KeyMgmt.C01",
+                "title": "Alert on Key-version Changes",
+                "parts": [
+                  {
+                    "id": "CCC.KeyMgmt.C01_smt",
+                    "name": "statement",
+                    "prose": "Generate near-real-time alerts when a KMS key version is disabled or scheduled for deletion, enabling rapid investigation and recovery.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "Controls that enforce least-privilege use of KMS operations."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.KeyMgmt.C02",
+                "title": "Limit Decrypt Permissions",
+                "parts": [
+                  {
+                    "id": "CCC.KeyMgmt.C02_smt",
+                    "name": "statement",
+                    "prose": "Restrict the Decrypt operation to authorised principals only, applying the principle of least privilege to protect sensitive data.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "KL",
+            "class": "enhancement",
+            "title": "Key Lifecycle Management",
+            "parts": [
+              {
+                "id": "KL_smt",
+                "name": "statement",
+                "prose": "Controls that govern creation, rotation, import, and retirement of cryptographic keys."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.KeyMgmt.C03",
+                "title": "Enforce Automatic Rotation",
+                "parts": [
+                  {
+                    "id": "CCC.KeyMgmt.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure symmetric keys rotate automatically within policy intervals to reduce exposure of key material.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.KeyMgmt.C04",
+                "title": "Validate Imported Keys",
+                "parts": [
+                  {
+                    "id": "CCC.KeyMgmt.C04_smt",
+                    "name": "statement",
+                    "prose": "Accept only externally generated keys that meet approved cryptographic strength and provenance requirements.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.Build",
+        "class": "family",
+        "title": "Build",
+        "parts": [
+          {
+            "id": "CCC.Build_smt",
+            "name": "statement",
+            "prose": "This documents the minimal set of capabilities that should be present\nfor a build service to be considered for use in financial\nservices ecosystems.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "AC",
+            "class": "enhancement",
+            "title": "Access Control",
+            "parts": [
+              {
+                "id": "AC_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Build.C01",
+                "title": "Restrict Allowed Build Agents",
+                "parts": [
+                  {
+                    "id": "CCC.Build.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that builds are executed only on authorized build agents to maintain\ncontrol over the build environment and prevent unauthorized code execution.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Build.C02",
+                "title": "Restrict Allowed External Services for Build Triggers",
+                "parts": [
+                  {
+                    "id": "CCC.Build.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that builds can only be triggered by authorized external services or\nrepositories to prevent unauthorized code execution or tampering.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "NS",
+            "class": "enhancement",
+            "title": "Network Security",
+            "parts": [
+              {
+                "id": "NS_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Build.C03",
+                "title": "Deny External Network Access for Build Environments",
+                "parts": [
+                  {
+                    "id": "CCC.Build.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that build environments do not have external network access to\nprevent unauthorized external access and data exfiltration.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.Monitoring",
+        "class": "family",
+        "title": "Monitoring",
+        "parts": [
+          {
+            "id": "CCC.Monitoring_smt",
+            "name": "statement",
+            "prose": "Provides the ability to continuously observe, track, and analyze\nthe performance, availability, and health of the service resources or\napplications.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "L&",
+            "class": "enhancement",
+            "title": "Logging & Monitoring",
+            "parts": [
+              {
+                "id": "L&_smt",
+                "name": "statement",
+                "prose": "Controls that collect, alert, and retain events from other monitoring services."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Monitor.C01",
+                "title": "Rate Limiting on External Monitoring",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C01_smt",
+                    "name": "statement",
+                    "prose": "Prevent DoS attacks using External Monitoring tools.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Monitor.C02",
+                "title": "Rate Limiting on Metric Generation",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C02_smt",
+                    "name": "statement",
+                    "prose": "Prevent Malicious Actor or misconfiguration from flooding services with metric data.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "Controls designed to prevent unauthorised access to monitoring features."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Monitor.C03",
+                "title": "Access External Monitoring",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C03_smt",
+                    "name": "statement",
+                    "prose": "Control access to Synthetic monitoring solutions using API keys or Certificate based authentication to\nensure they don't become an attack path, preventing monitoring systems from forging network requests to\ngain access to internal systems.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Monitor.C04",
+                "title": "Restrict access to Monitoring Dashboards",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C04_smt",
+                    "name": "statement",
+                    "prose": "Control access to Monitoring Dashboards and reports to ensure they don't highlight an attack path.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Monitor.C05",
+                "title": "Restrict access to silence or acknowledge an alert",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure only a subset of users can silence or acknowledge alerts to prevent attackers hiding their activity.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Monitor.C06",
+                "title": "Metrics pushed for authorised services only",
+                "parts": [
+                  {
+                    "id": "CCC.Monitor.C06_smt",
+                    "name": "statement",
+                    "prose": "Use IAM to control which types of metrics or traces can be pushed by different system to avoid a compromised\nsystem pushing fabricated metrics about a different service\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.LB",
+        "class": "family",
+        "title": "CCC Load Balancer Capabilities",
+        "parts": [
+          {
+            "id": "CCC.LB_smt",
+            "name": "statement",
+            "prose": "This documents the minimual set of capabilities that should be present\nfor a load balancer service to be considered for use in financial\nservices ecosystems.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "L&",
+            "class": "enhancement",
+            "title": "Logging & Monitoring",
+            "parts": [
+              {
+                "id": "L&_smt",
+                "name": "statement",
+                "prose": "Controls that detect anomalous traffic and record load-balancer activity.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.LB.C01",
+                "title": "Enforce and Detect Rate Limiting",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C01_smt",
+                    "name": "statement",
+                    "prose": "Detect and throttle malicious or excessive requests to prevent downstream resource exhaustion and brute-force activity.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.LB.C06",
+                "title": "Secure Health-Check Telemetry",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C06_smt",
+                    "name": "statement",
+                    "prose": "Monitor health-check endpoints for tampering and alert on\nabnormal status changes.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "Controls that restrict who can change or query load-balancer resources.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.LB.C04",
+                "title": "Enforce Distribution Policies",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C04_smt",
+                    "name": "statement",
+                    "prose": "Ensure traffic-splitting weights and algorithms are modified\nonly by trusted identities.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.LB.C05",
+                "title": "Validate Session Affinity",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C05_smt",
+                    "name": "statement",
+                    "prose": "Configure session persistence to minimise fixation and hijacking\nrisks.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.LB.C09",
+                "title": "Restrict Management API Access",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C09_smt",
+                    "name": "statement",
+                    "prose": "Limit load-balancer API calls to authorised identities and\ntrusted networks.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "Controls that preserve availability and confidentiality of\ntraffic processed by the load balancer.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.LB.C02",
+                "title": "Auto-Scale Load Balancer Capacity",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C02_smt",
+                    "name": "statement",
+                    "prose": "Expand load-balancer capacity to maintain availability during traffic\nspikes.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.LB.C07",
+                "title": "Scrub Sensitive Headers",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C07_smt",
+                    "name": "statement",
+                    "prose": "Remove headers that disclose internal details or software\nversions from HTTP responses.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "EE",
+            "class": "enhancement",
+            "title": "Encryption",
+            "parts": [
+              {
+                "id": "EE_smt",
+                "name": "statement",
+                "prose": "Controls that ensure trustworthy TLS certificates and ciphers."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.LB.C08",
+                "title": "Automate Certificate Renewal",
+                "parts": [
+                  {
+                    "id": "CCC.LB.C08_smt",
+                    "name": "statement",
+                    "prose": "Maintain valid TLS certificates by automating renewal and\ndeployment before expiry.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.VPC",
+        "class": "family",
+        "title": "CCC Virtual Private Cloud",
+        "parts": [
+          {
+            "id": "CCC.VPC_smt",
+            "name": "statement",
+            "prose": "This documents the minimal set of capabilities that should be present\nfor a virtual private cloud service to be considered for use in financial\nservices ecosystems.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "NS",
+            "class": "enhancement",
+            "title": "Network Security",
+            "parts": [
+              {
+                "id": "NS_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.VPC.C01",
+                "title": "Restrict Default Network Creation",
+                "parts": [
+                  {
+                    "id": "CCC.VPC.C01_smt",
+                    "name": "statement",
+                    "prose": "Restrict the automatic creation of default virtual networks and related\nresources during subscription initialization to avoid insecure default\nconfigurations and enforce custom network policies.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.VPC.C02",
+                "title": "Limit Resource Creation in Public Subnet",
+                "parts": [
+                  {
+                    "id": "CCC.VPC.C02_smt",
+                    "name": "statement",
+                    "prose": "Restrict the creation of resources in the public subnet with\ndirect access to the internet to minimize attack surfaces.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.VPC.C03",
+                "title": "Restrict VPC Peering to Authorized Accounts",
+                "parts": [
+                  {
+                    "id": "CCC.VPC.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure VPC peering connections are only established with explicitly\nauthorized destinations to limit network exposure and enforce boundary\ncontrols.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.VPC.C04",
+                "title": "Enforce VPC Flow Logs on VPCs",
+                "parts": [
+                  {
+                    "id": "CCC.VPC.C04_smt",
+                    "name": "statement",
+                    "prose": "Ensure VPCs are configured with flow logs enabled to capture traffic\ninformation.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.SecMgmt",
+        "class": "family",
+        "title": "Secret Management",
+        "parts": [
+          {
+            "id": "CCC.SecMgmt_smt",
+            "name": "statement",
+            "prose": "Secret Management is a tool provided by cloud service providers\nto securely stores, retrieves, and manages sensitive data such as\nAPI keys, passwords, database credentials, encryption keys, and certificates\nand makes them accessible only to authorized users or applications.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "DP",
+            "class": "enhancement",
+            "title": "Data Protection",
+            "parts": [
+              {
+                "id": "DP_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.SecMgmt.C01",
+                "title": "Enforce Automatic Secret Rotation",
+                "parts": [
+                  {
+                    "id": "CCC.SecMgmt.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that secrets are automatically rotated on a defined schedule to\nreduce the risk of secret compromise and unauthorized access.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.SecMgmt.C02",
+                "title": "Enforce Secret Replication Policies",
+                "parts": [
+                  {
+                    "id": "CCC.SecMgmt.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that secrets are replicated only to authorized locations as per\norganizational data residency and compliance requirements.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.DataWar",
+        "class": "family",
+        "title": "Data Warehouse",
+        "parts": [
+          {
+            "id": "CCC.DataWar_smt",
+            "name": "statement",
+            "prose": "A data warehouse is a centralized repository designed to\nstore, manage, and analyze large volumes of data from\nvarious sources.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.DataWar.C01",
+                "title": "Enforce Use of Managed Views for Data Access",
+                "parts": [
+                  {
+                    "id": "CCC.DataWar.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that data access is provided through managed views, restricting users\nfrom accessing underlying tables directly and enforcing consistent security policies.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.DataWar.C02",
+                "title": "Enforce Column-Level Security Policies",
+                "parts": [
+                  {
+                    "id": "CCC.DataWar.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that access to sensitive data columns is restricted based on user roles,\npreventing unauthorized access to sensitive information.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.DataWar.C03",
+                "title": "Enforce Row-Level Security Policies",
+                "parts": [
+                  {
+                    "id": "CCC.DataWar.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that access to data rows is restricted based on user roles or attributes,\npreventing unauthorized access to specific subsets of data.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.SvlsComp",
+        "class": "family",
+        "title": "Serverless Computing",
+        "parts": [
+          {
+            "id": "CCC.SvlsComp_smt",
+            "name": "statement",
+            "prose": ""
+          }
+        ],
+        "groups": [
+          {
+            "id": "NS",
+            "class": "enhancement",
+            "title": "Network Security",
+            "parts": [
+              {
+                "id": "NS_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.SvlsComp.C01",
+                "title": "Enforce Use of Private Endpoints for Serverless Function",
+                "parts": [
+                  {
+                    "id": "CCC.SvlsComp.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that the serverless function is accessible only through a private endpoint,\nallowing it to communicate securely within a virtual private network and preventing\nunauthorized external access.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "AA",
+            "class": "enhancement",
+            "title": "Availability",
+            "parts": [
+              {
+                "id": "AA_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.SvlsComp.C02",
+                "title": "Implement Function Invocation Rate Limits",
+                "parts": [
+                  {
+                    "id": "CCC.SvlsComp.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that function invocation is limited to a specified threshold from any single entity,\npreventing resource exhaustion and denial of service attacks.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.Core",
+        "class": "family",
+        "title": "Core",
+        "parts": [
+          {
+            "id": "CCC.Core_smt",
+            "name": "statement",
+            "prose": "Core Controls\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "The Data control family ensures the confidentiality, integrity,\navailability, and sovereignty of data across its lifecycle.\nThese controls govern how data is transmitted, stored,\nreplicated, and protected from unauthorized access, tampering,\nor exposure beyond defined trust perimeters.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Core.C01",
+                "title": "Prevent Unencrypted Requests",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all communications are encrypted in transit to\nprotect data integrity and confidentiality.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C06",
+                "title": "Prevent Deployment in Restricted Regions",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C06_smt",
+                    "name": "statement",
+                    "prose": "Ensure that resources are not provisioned or deployed in\ngeographic regions or cloud availability zones that have been\ndesignated as restricted or prohibited, to comply with\nregulatory requirements and reduce exposure to geopolitical\nrisks.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C08",
+                "title": "Enable Multi-zone or Multi-region Data Replication",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C08_smt",
+                    "name": "statement",
+                    "prose": "Ensure that data is replicated across multiple\nzones or regions to protect against data loss due to hardware\nfailures, natural disasters, or other catastrophic events.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C09",
+                "title": "Prevent Tampering, Deletion, or Unauthorized Access to\nAccess Logs\n",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C09_smt",
+                    "name": "statement",
+                    "prose": "Access logs should always be considered sensitive.\nEnsure that access logs are protected against unauthorized\naccess, tampering, or deletion.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C10",
+                "title": "Prevent Data Replication to Destinations Outside of\nDefined Trust Perimeter\n",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C10_smt",
+                    "name": "statement",
+                    "prose": "Prevent replication of data to untrusted destinations outside\nof defined trust perimeter. An untrusted destination is defined\nas a resource that exists outside of a specified trusted\nidentity or network or data perimeter.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "EE",
+            "class": "enhancement",
+            "title": "Encryption",
+            "parts": [
+              {
+                "id": "EE_smt",
+                "name": "statement",
+                "prose": "The Encryption control family ensures that sensitive data is protected\nthrough robust encryption practices both at rest and in transit.\nThese controls mandate the use of industry-standard encryption algorithms,\nsecure key management practices, and the enforcement of encryption\npolicies to safeguard data from unauthorized access, tampering, or\nexposure.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Core.C02",
+                "title": "Ensure Data Encryption at Rest for All Stored Data",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all data stored is encrypted at rest to maintain\nconfidentiality and integrity.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C11",
+                "title": "Enforce Key Management Policies",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C11_smt",
+                    "name": "statement",
+                    "prose": "Ensure that encryption keys are managed securely by enforcing\nthe use of approved algorithms, regular key rotation, and\ncustomer-managed encryption keys (CMEKs).\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "The Identity and Access Management control family ensures\nthat only trusted and authenticated entities can access\nresources. These controls establish strong authentication,\nenforce multi-factor verification, and restrict access to\napproved sources to prevent unauthorized use or data exfiltration.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Core.C03",
+                "title": "Implement Multi-factor Authentication (MFA) for Access",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all sensitive activities require two or more\nidentity factors during authentication to prevent\nunauthorized access. This may include something you know,\nsomething you have, or something you are. In the case of\nprogrammatically accessible services, such as API endpoints,\nthis includes a combination of API keys or tokens and\nnetwork restrictions.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C05",
+                "title": "Prevent Access from Untrusted Entities",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure that secure access controls prevent unauthorized access,\nmitigate risks of data exfiltration, and block misuse of services\nby adversaries. This includes restricting access based on trust\ncriteria such as IP allowlists, domain restrictions, and tenant\nisolation.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "L&",
+            "class": "enhancement",
+            "title": "Logging & Monitoring",
+            "parts": [
+              {
+                "id": "L&_smt",
+                "name": "statement",
+                "prose": "The Logging & Monitoring control family ensures that access,\nchanges, and security-relevant events are captured, monitored,\nand alerted on in order to provide visibility, support\nincident response, and meet compliance requirements.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Core.C04",
+                "title": "Log All Access and Changes",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C04_smt",
+                    "name": "statement",
+                    "prose": "Ensure that all access and changes are logged to maintain a\ndetailed audit trail for security and compliance purposes.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Core.C07",
+                "title": "Alert on Unusual Enumeration Activity",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C07_smt",
+                    "name": "statement",
+                    "prose": "Ensure that logs and associated alerts are generated when\nunusual enumeration activity is detected that may indicate\nreconnaissance activities.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "NS",
+            "class": "enhancement",
+            "title": "Network Security",
+            "parts": [
+              {
+                "id": "NS_smt",
+                "name": "statement",
+                "prose": "The Network Security control family ensures that access\nto services is restricted to authorized sources through\nleast-privilege network rules. These controls minimize\nthe attack surface by enforcing secure firewall and\nsecurity group configurations and preventing overly\npermissive access.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Core.C12",
+                "title": "Ensure Secure Network Access Rules",
+                "parts": [
+                  {
+                    "id": "CCC.Core.C12_smt",
+                    "name": "statement",
+                    "prose": "Ensure network access to the service is restricted to explicitly\nauthorized IP addresses, ports, and protocols by properly\nconfiguring security group and/or firewall rules. Configuration\nmust follow the principle of least privilege to minimize the\nattack surface and prevent unauthorized  inbound connections.\nOverly permissive rules such as, 0.0.0.0/0 must be disallowed or\nstrictly controlled.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.RDMS",
+        "class": "family",
+        "title": "CCC Relational Database Management System Capabilities",
+        "parts": [
+          {
+            "id": "CCC.RDMS_smt",
+            "name": "statement",
+            "prose": "This documents the minimual set of capabilities that should be present for a RDMS\nservice to be considered for use in financial services ecosystems.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.RDMS.C01",
+                "title": "Password Management",
+                "parts": [
+                  {
+                    "id": "CCC.RDMS.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure default vendor-supplied DB administrator credentials are replaced\nwith strong, unique passwords and that these credentials are properly\nmanaged using a secure password or secrets management solution.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.RDMS.C02",
+                "title": "Account Lockout and Rate-Limiting",
+                "parts": [
+                  {
+                    "id": "CCC.RDMS.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure the database enforces lockouts or rate-limiting after a specified\nnumber of failed authentication attempts. This prevents brute force\nor password-guessing attacks from succeeding.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.RDMS.C04",
+                "title": "Access Control for Backup and Restore Operations",
+                "parts": [
+                  {
+                    "id": "CCC.RDMS.C04_smt",
+                    "name": "statement",
+                    "prose": "Restrict who can initiate, manage, and validate database backup or\nrestore operations through strict role-based or least-privilege\naccess. Prevents accidental or malicious restorations, protecting\ndata integrity and availability.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.RDMS.C05",
+                "title": "Restrict Snapshot Sharing to Authorized Accounts",
+                "parts": [
+                  {
+                    "id": "CCC.RDMS.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure database snapshots can only be shared with explicitly authorized\naccounts, thereby minimizing the risk of data exposure or exfiltration.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "TODO: Describe this control family"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.RDMS.C03",
+                "title": "Enforce and Monitor Automated Backups",
+                "parts": [
+                  {
+                    "id": "CCC.RDMS.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure database backups are automatically scheduled, actively monitored,\nand promptly reported if any disruptions occur. This helps maintain\ndata integrity, facilitates disaster recovery, and supports business\ncontinuity when a system failure or breach occurs.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.AuditLog",
+        "class": "family",
+        "title": "Audit Logging",
+        "parts": [
+          {
+            "id": "CCC.AuditLog_smt",
+            "name": "statement",
+            "prose": "Provides the ability to transmit system events, application activities,\nand/or user interactions to a logging service.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "II",
+            "class": "enhancement",
+            "title": "Integrity",
+            "parts": [
+              {
+                "id": "II_smt",
+                "name": "statement",
+                "prose": "Controls designed to protected the integrity of Audit Log data."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.AuditLog.C01",
+                "title": "Implement Digital Signatures With Hash Chaining",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C01_smt",
+                    "name": "statement",
+                    "prose": "Digital signatures allows for external verification of log data tampering and\nhash chaining allows for deleted log files to be detected.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C02",
+                "title": "Enable And Validate All Audit Log Types",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C02_smt",
+                    "name": "statement",
+                    "prose": "Review audit log configuration and ensure that all audit log types\nare being generated and replicated to configured sinks\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C03",
+                "title": "Alert On Audit Log Changes And Access",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure that specific alerts have been configured to detect changes in\naudit log configuration such as disabling exporting of logs.\nAlerts MUST also be created to detect changes in retention/object lock policies\nfor exported data log sources/buckets.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C04",
+                "title": "Ensure Access Logging Is Enabled on the Audit Log Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C04_smt",
+                    "name": "statement",
+                    "prose": "Ensure that access logging is enabled for the audit log storage bucket to\ncapture all requests made to the bucket, providing an audit trail of data access.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "AA",
+            "class": "enhancement",
+            "title": "Availability",
+            "parts": [
+              {
+                "id": "AA_smt",
+                "name": "statement",
+                "prose": "Controls designed to protected the availability of Audit Log data."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.AuditLog.C05",
+                "title": "Export Audit Logs To Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C05_smt",
+                    "name": "statement",
+                    "prose": "Configure audit logs to be sent to a external bucket where they can be globally replicated\nand can be subject to greater access control and data retention polices.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C06",
+                "title": "Enforce Retention Policy on Audit Log Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C06_smt",
+                    "name": "statement",
+                    "prose": "Configure a custom retention policy on the designated audit log bucket to ensure that logs are\nretained for the correct number of days as defined by your organization's policy.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C07",
+                "title": "Enforce MFA Delete on Audit Log Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C07_smt",
+                    "name": "statement",
+                    "prose": "Enable Multi-Factor Authentication (MFA) delete on the audit log bucket to\nprovide greater protection against accidental or malicious deletion of audit data.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C08",
+                "title": "Enable Object Lock On Audit Log Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C08_smt",
+                    "name": "statement",
+                    "prose": "Ensure that object log is enabled globally on all objects with the bucket.\nThe lock time MUST be configured to meet your organization, legal and compliance goals.\nDeletion attempts before the lock period MUST be denied.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "CC",
+            "class": "enhancement",
+            "title": "Confidentiality",
+            "parts": [
+              {
+                "id": "CC_smt",
+                "name": "statement",
+                "prose": "Controls designed to protected the confidentiality of Audit Log data."
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.AuditLog.C09",
+                "title": "Restrict Field And Log Type Access",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C09_smt",
+                    "name": "statement",
+                    "prose": "Configure access to audit logs to follow the principle of least privilege in particular where technically\npossible limit the log fields users have access to to prevent accidental exposure to sensitive\ninformation such as PII.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.AuditLog.C10",
+                "title": "Ensure Audit Bucket is Not Publicly Accessible",
+                "parts": [
+                  {
+                    "id": "CCC.AuditLog.C10_smt",
+                    "name": "statement",
+                    "prose": "Ensure that audit log storage buckets are not publicly accessible to prevent\nunauthorized exposure of sensitive log data.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CCC.Logging",
+        "class": "family",
+        "title": "Logging",
+        "parts": [
+          {
+            "id": "CCC.Logging_smt",
+            "name": "statement",
+            "prose": "Logging is the process of collecting, storing and analyzing event data\ngenerated by your cloud infrastructure. Logs can cover detailed timestamped\nrecords of activities in your infrastructure or application layer.\n"
+          }
+        ],
+        "groups": [
+          {
+            "id": "DD",
+            "class": "enhancement",
+            "title": "Data",
+            "parts": [
+              {
+                "id": "DD_smt",
+                "name": "statement",
+                "prose": "Controls related to the confidentiality, integrity and availability of log data.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Logging.C01",
+                "title": "Centralized and Comprehensive Log Aggregation",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C01_smt",
+                    "name": "statement",
+                    "prose": "Ensure all operational and security logs from across the cloud environment, including\napplications, operating systems, network traffic, and cloud service activity, are captured\nautomatically and streamed to a central, secure log management service.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Logging.C02",
+                "title": "Enforce Data Retention Policy for Logs",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C02_smt",
+                    "name": "statement",
+                    "prose": "Ensure that the retention period configured for logs aligns with the organization's\ndata retention policy.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Logging.C03",
+                "title": "Enable Object Lock On Log Bucket",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C03_smt",
+                    "name": "statement",
+                    "prose": "Ensure log immutability by enabling Write Once, Read Many (WORM) protection\nusing object lock on log storage buckets. This prevents logs from being modified\nor deleted during the defined retention period, supporting compliance and forensic\nintegrity.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "IA",
+            "class": "enhancement",
+            "title": "Identity and Access Management",
+            "parts": [
+              {
+                "id": "IA_smt",
+                "name": "statement",
+                "prose": "Controls that restrict who can access and modify logs.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Logging.C04",
+                "title": "Restrict Field And Log Type Access",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C04_smt",
+                    "name": "statement",
+                    "prose": "Configure access to logs to follow the principle of least privilege in particular where technically\npossible limit the log fields users have access to to prevent accidental exposure to sensitive\ninformation such as PII.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Logging.C05",
+                "title": "Ensure Log Bucket is Not Publicly Accessible",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C05_smt",
+                    "name": "statement",
+                    "prose": "Ensure that log storage buckets are not publicly accessible to prevent unauthorized\naccess to sensitive log data. In addition, logs should be replicated to another cloud\nregion to enhance availability, durability, and support disaster recovery requirements.\n"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "LA",
+            "class": "enhancement",
+            "title": "Logging and Monitoring",
+            "parts": [
+              {
+                "id": "LA_smt",
+                "name": "statement",
+                "prose": "Controls that collect, alert, and retain logging-related events.\n"
+              }
+            ],
+            "controls": [
+              {
+                "id": "CCC.Logging.C06",
+                "title": "Detect and Alert on Potential Log Exfiltration",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C06_smt",
+                    "name": "statement",
+                    "prose": "Identify and alert on anomalous data access patterns that may indicate an attempt\nto exfiltrate log data.\n"
+                  }
+                ]
+              },
+              {
+                "id": "CCC.Logging.C07",
+                "title": "Detect and Alert on Log Service Tampering",
+                "parts": [
+                  {
+                    "id": "CCC.Logging.C07_smt",
+                    "name": "statement",
+                    "prose": "Alert when any component of the critical logging infrastructure is disabled, modified,\nor deleted, indicating a defense evasion attempt.\n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
