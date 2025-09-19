@@ -36,7 +36,7 @@ stop_aws_and_free() {
 }
 
 start_free() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-aws-free.yml up --remove-orphans -d
 }
 
 stop_free() {
