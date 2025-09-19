@@ -7,9 +7,9 @@ api:
 plugins:
   # Plugin only requires a budget, which is free
   aws_budgets:
-      source: ghcr.io/compliance-framework/plugin-aws-budget:v0.1.0
+      source: ghcr.io/compliance-framework/plugin-aws-budget:v0.1.1
       policies:
-        - ghcr.io/compliance-framework/plugin-aws-budget-policies:v0.1.1
+        - ghcr.io/compliance-framework/plugin-aws-budget-policies:v0.1.2
       config:
         account_id: 448923944987
       labels:

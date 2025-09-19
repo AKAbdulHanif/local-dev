@@ -10,11 +10,13 @@ plugins:
     config:
       token: "" # This token is injected using the CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN variable in .env
       organization: compliance-framework
+      security-team-name: security
     source: ghcr.io/compliance-framework/plugin-dependabot:v0.3.0
     policies:
       - ghcr.io/compliance-framework/plugin-dependabot-policies:v0.3.0
     labels:
       tier: vcs
+      team: ccf
 
   github_compliance_framework:
     schedule: "*/2 * * * *"

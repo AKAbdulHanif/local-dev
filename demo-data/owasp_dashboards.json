@@ -156,7 +156,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.critical_vulnerabilities"
+          "value": "critical_vulnerabilities_count"
         }
       }
     },
@@ -192,7 +192,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.critical_vulnerabilities_dismissal"
+          "value": "critical_vulnerabilities_dismissal"
         }
       }
     },
@@ -210,7 +210,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.high_vulnerabilities_dismissal"
+          "value": "high_vulnerabilities_dismissal"
         }
       }
     },
@@ -228,7 +228,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.medium_vulnerabilities_dismissal"
+          "value": "medium_vulnerabilities_dismissal"
         }
       }
     },
@@ -246,7 +246,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.low_vulnerabilities_dismissal"
+          "value": "low_vulnerabilities_dismissal"
         }
       }
     },
@@ -264,7 +264,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.vulnerability_dismissal_count"
+          "value": "vulnerability_dismissal_count"
         }
       }
     },
@@ -282,7 +282,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.vulnerability_dismissal_date"
+          "value": "vulnerability_dismissal_date"
         }
       }
     },
@@ -300,7 +300,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.vulnerability_patch_available"
+          "value": "vulnerability_patch_available"
         }
       }
     },
@@ -318,7 +318,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.vulnerabilities_dismissed_by_security_team"
+          "value": "vulnerabilities_dismissed_by_security_team"
         }
       }
     },
@@ -336,7 +336,7 @@
         "condition": {
           "label": "_policy",
           "operator": "=",
-          "value": "compliance_framework.check_dependabot_pr_age"
+          "value": "check_dependabot_pr_age"
         }
       }
     },
