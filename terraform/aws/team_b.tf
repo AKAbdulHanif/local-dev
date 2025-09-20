@@ -200,7 +200,7 @@ resource "aws_instance" "app_team_b" {
   }
 }
 
-# 🔹 Generate a Secure Random Password that is allowed by RDS
+# Generate a Secure Random Password that is allowed by RDS
 resource "random_password" "db_master_password_team_b" {
   length           = 16
   special          = false
@@ -209,7 +209,7 @@ resource "random_password" "db_master_password_team_b" {
   numeric          = true
 }
 
-# 🔹 Create a KMS Key for Encryption
+# Create a KMS Key for Encryption
 resource "aws_kms_key" "db_key_team_b" {
   description             = "CCF_demo_team_b KMS key for encrypting RDS password"
   deletion_window_in_days = 10
@@ -233,19 +233,19 @@ resource "aws_db_subnet_group" "database_team_b" {
 }
 
 
-# RDS Aurora PostgreSQL Cluster
-resource "aws_rds_cluster" "aurora_team_b" {
-  cluster_identifier     = "ccf-demo-aurora-team-b-cluster"
-  engine                 = "aurora-postgresql"
-  master_username        = "administrator"
-  master_password        = random_password.db_master_password_team_b.result
-  storage_encrypted      = true
-  kms_key_id             = aws_kms_key.db_key_team_b.arn
-  skip_final_snapshot    = true
-  vpc_security_group_ids = [aws_security_group.db_sg_team_b.id]
-  db_subnet_group_name   = aws_db_subnet_group.database_team_b.name
-
-  tags = {
-    Name = "CCF-demo-RDS-Cluster-team-b"
-  }
-}
+## RDS Aurora PostgreSQL Cluster
+#resource "aws_rds_cluster" "aurora_team_b" {
+#  cluster_identifier     = "ccf-demo-aurora-team-b-cluster"
+#  engine                 = "aurora-postgresql"
+#  master_username        = "administrator"
+#  master_password        = random_password.db_master_password_team_b.result
+#  storage_encrypted      = true
+#  kms_key_id             = aws_kms_key.db_key_team_b.arn
+#  skip_final_snapshot    = true
+#  vpc_security_group_ids = [aws_security_group.db_sg_team_b.id]
+#  db_subnet_group_name   = aws_db_subnet_group.database_team_b.name
+#
+#  tags = {
+#    Name = "CCF-demo-RDS-Cluster-team-b"
+#  }
+#}

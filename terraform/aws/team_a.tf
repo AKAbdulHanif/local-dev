@@ -113,7 +113,7 @@ resource "aws_subnet" "private_spare_team_a" {
   }
 }
 
-# 🔹 Security Groups
+# Security Groups
 resource "aws_security_group" "bastion_sg_team_a" {
   vpc_id = aws_vpc.ccf_demo_vpc_team_a.id
 
@@ -254,7 +254,7 @@ resource "aws_security_group" "violating_sg_team_a" {
   }
 }
 
-# 🔹 EC2 Instances
+# EC2 Instances
 resource "aws_instance" "bastion_team_a" {
   ami             = "ami-0e56583ebfdfc098f"
   instance_type   = "t2.micro"
@@ -277,7 +277,7 @@ resource "aws_instance" "app_team_a" {
   }
 }
 
-# 🔹 Generate a Secure Random Password that is allowed by RDS
+# Generate a Secure Random Password that is allowed by RDS
 resource "random_password" "db_master_password_team_a" {
   length           = 16
   special          = false
@@ -286,7 +286,7 @@ resource "random_password" "db_master_password_team_a" {
   numeric          = true
 }
 
-# 🔹 Create a KMS Key for Encryption
+# Create a KMS Key for Encryption
 resource "aws_kms_key" "db_key_team_a" {
   description             = "CCF_demo_team_a KMS key for encrypting RDS password"
   deletion_window_in_days = 10
@@ -310,19 +310,19 @@ resource "aws_db_subnet_group" "database_team_a" {
 }
 
 
-# 🔹 RDS Aurora PostgreSQL Cluster
-resource "aws_rds_cluster" "aurora_team_a" {
-  cluster_identifier     = "ccf-demo-aurora-team-a-cluster"
-  engine                 = "aurora-postgresql"
-  master_username        = "administrator"
-  master_password        = random_password.db_master_password_team_a.result
-  storage_encrypted      = true
-  kms_key_id             = aws_kms_key.db_key_team_a.arn
-  skip_final_snapshot    = true
-  vpc_security_group_ids = [aws_security_group.db_sg_team_a.id]
-  db_subnet_group_name   = aws_db_subnet_group.database_team_a.name
-
-  tags = {
-    Name = "CCF_demo_RDS_Cluster_team_a"
-  }
-}
+## RDS Aurora PostgreSQL Cluster
+#resource "aws_rds_cluster" "aurora_team_a" {
+#  cluster_identifier     = "ccf-demo-aurora-team-a-cluster"
+#  engine                 = "aurora-postgresql"
+#  master_username        = "administrator"
+#  master_password        = random_password.db_master_password_team_a.result
+#  storage_encrypted      = true
+#  kms_key_id             = aws_kms_key.db_key_team_a.arn
+#  skip_final_snapshot    = true
+#  vpc_security_group_ids = [aws_security_group.db_sg_team_a.id]
+#  db_subnet_group_name   = aws_db_subnet_group.database_team_a.name
+#
+#  tags = {
+#    Name = "CCF_demo_RDS_Cluster_team_a"
+#  }
+#}
