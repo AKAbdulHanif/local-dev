@@ -25,5 +25,5 @@ ghcr-secret.yaml
 .ccf_user_password
 
 # iso 27001 content files (ignored for now due to licensing)
-oscal-content/ISO-27001.json
-oscal-content/ISO-27001-annex.json
+oscal-content/ISO-27001*
+oscal-content/CCC*
