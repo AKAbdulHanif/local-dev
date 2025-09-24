@@ -1,6 +1,6 @@
 services:
   api:
-    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.4.9}
+    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.4.10}
     ports:
       - 8080:8080
     volumes:
