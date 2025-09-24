@@ -1,0 +1,159 @@
+{
+  "profile": {
+    "uuid": "bbb6dea5-0502-48d3-9d90-04b19335d8c2",
+    "metadata": {
+      "title": "Electronic Version of Common Cloud Controls (CCC) Profile - All Controls",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Document creator"
+        },
+        {
+          "id": "contact",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "dbe8b210-df46-49a4-b760-c1c306df7955",
+          "type": "organization",
+          "name": "Container Solutions"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": ["dbe8b210-df46-49a4-b760-c1c306df7955"]
+        }
+      ]
+    },
+    "imports": [
+      {
+        "href": "#efd0337e-d5be-4e39-a345-e3e9735bfa30",
+        "include-controls": [
+          {
+            "with-ids": [
+              "CCC.ObjStor.C01",
+              "CCC.ObjStor.C03",
+              "CCC.ObjStor.C04",
+              "CCC.ObjStor.C05",
+              "CCC.ObjStor.C06",
+              "CCC.ObjStor.C02",
+              "CCC.CntrReg.C01",
+              "CCC.CntrReg.C02",
+              "CCC.IAM.C01",
+              "CCC.IAM.C02",
+              "CCC.IAM.C03",
+              "CCC.IAM.C04",
+              "CCC.IAM.C05",
+              "CCC.IAM.C06",
+              "CCC.IAM.C07",
+              "CCC.IAM.C08",
+              "CCC.IAM.C09",
+              "CCC.IAM.C10",
+              "CCC.IAM.C11",
+              "CCC.MLDE.C01",
+              "CCC.MLDE.C03",
+              "CCC.MLDE.C04",
+              "CCC.MLDE.C02",
+              "CCC.MLDE.C05",
+              "CCC.MLDE.C06",
+              "CCC.MLDE.C07",
+              "CCC.MLDE.C08",
+              "CCC.Message.C01",
+              "CCC.KeyMgmt.C01",
+              "CCC.KeyMgmt.C02",
+              "CCC.KeyMgmt.C03",
+              "CCC.KeyMgmt.C04",
+              "CCC.Build.C01",
+              "CCC.Build.C02",
+              "CCC.Build.C03",
+              "CCC.Monitor.C01",
+              "CCC.Monitor.C02",
+              "CCC.Monitor.C03",
+              "CCC.Monitor.C04",
+              "CCC.Monitor.C05",
+              "CCC.Monitor.C06",
+              "CCC.LB.C01",
+              "CCC.LB.C06",
+              "CCC.LB.C04",
+              "CCC.LB.C05",
+              "CCC.LB.C09",
+              "CCC.LB.C02",
+              "CCC.LB.C07",
+              "CCC.LB.C08",
+              "CCC.VPC.C01",
+              "CCC.VPC.C02",
+              "CCC.VPC.C03",
+              "CCC.VPC.C04",
+              "CCC.SecMgmt.C01",
+              "CCC.SecMgmt.C02",
+              "CCC.DataWar.C01",
+              "CCC.DataWar.C02",
+              "CCC.DataWar.C03",
+              "CCC.SvlsComp.C01",
+              "CCC.SvlsComp.C02",
+              "CCC.Core.C01",
+              "CCC.Core.C06",
+              "CCC.Core.C08",
+              "CCC.Core.C09",
+              "CCC.Core.C10",
+              "CCC.Core.C02",
+              "CCC.Core.C11",
+              "CCC.Core.C03",
+              "CCC.Core.C05",
+              "CCC.Core.C04",
+              "CCC.Core.C07",
+              "CCC.Core.C12",
+              "CCC.RDMS.C01",
+              "CCC.RDMS.C02",
+              "CCC.RDMS.C04",
+              "CCC.RDMS.C05",
+              "CCC.RDMS.C03",
+              "CCC.AuditLog.C01",
+              "CCC.AuditLog.C02",
+              "CCC.AuditLog.C03",
+              "CCC.AuditLog.C04",
+              "CCC.AuditLog.C05",
+              "CCC.AuditLog.C06",
+              "CCC.AuditLog.C07",
+              "CCC.AuditLog.C08",
+              "CCC.AuditLog.C09",
+              "CCC.AuditLog.C10",
+              "CCC.Logging.C01",
+              "CCC.Logging.C02",
+              "CCC.Logging.C03",
+              "CCC.Logging.C04",
+              "CCC.Logging.C05",
+              "CCC.Logging.C06",
+              "CCC.Logging.C07"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    },
+    "modify": {
+      "set-parameters": [],
+      "alters": []
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "efd0337e-d5be-4e39-a345-e3e9735bfa30",
+          "title": "Electronic Version of Common Cloud Controls (CCC)",
+          "rlinks": [
+            {
+              "href": "#C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+              "media-type": "application/ccf+oscal+json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
