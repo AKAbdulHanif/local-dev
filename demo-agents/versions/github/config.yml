@@ -6,7 +6,7 @@ api:
 
 plugins:
   dependabot:
-    schedule: "*/5 * * * *"
+    schedule: "*/2 * * * *"
     config:
       token: "" # This token is injected using the CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN variable in .env
       organization: compliance-framework
@@ -19,7 +19,7 @@ plugins:
       team: ccf
 
   github_compliance_framework:
-    schedule: "*/5 * * * *"
+    schedule: "*/2 * * * *"
     config:
       token: "" # This token is injected using the CCF_PLUGINS_GITHUB_COMPLIANCE_FRAMEWORK_CONFIG_TOKEN variable in .env
       organization: compliance-framework
@@ -31,7 +31,7 @@ plugins:
       team: ccf
 
   github_repos:
-    schedule: "*/5 * * * *"
+    schedule: "*/2 * * * *"
     config:
       token: "" # This token is injected using the CCF_PLUGINS_GITHUB_REPOS_CONFIG_TOKEN variable in .env
       organization: compliance-framework
@@ -44,7 +44,7 @@ plugins:
       team: ccf
 
   github_containersolutions:
-    schedule: "*/5 * * * *"
+    schedule: "*/2 * * * *"
     config:
       token: "" # This token is injected using the CCF_PLUGINS_GITHUB_CONTAINERSOLUTIONS_CONFIG_TOKEN variable in .env
       organization: containersolutions
