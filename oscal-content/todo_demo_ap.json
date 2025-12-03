@@ -1,0 +1,626 @@
+{
+  "assessment-plan": {
+    "uuid": "7a8b9c0d-1e2f-3a4b-5c6d-7e8f9a0b1c2d",
+    "metadata": {
+      "title": "ToDo Demo Application DO-178C Assessment Plan",
+      "last-modified": "2025-12-02T14:10:00-03:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "assessor",
+          "title": "DO-178C Compliance Assessor"
+        },
+        {
+          "id": "ccf-agent",
+          "title": "CCF Automated Assessment Agent"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "e1f2a3b4-c5d6-7e8f-9a0b-1c2d3e4f5a6b",
+          "type": "organization",
+          "name": "Container Solutions"
+        },
+        {
+          "uuid": "f2a3b4c5-d6e7-8f9a-0b1c-2d3e4f5a6b7c",
+          "type": "system",
+          "name": "CCF Agent",
+          "short-name": "ccf-agent"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "assessor",
+          "party-uuids": ["e1f2a3b4-c5d6-7e8f-9a0b-1c2d3e4f5a6b"]
+        },
+        {
+          "role-id": "ccf-agent",
+          "party-uuids": ["f2a3b4c5-d6e7-8f9a-0b1c-2d3e4f5a6b7c"]
+        }
+      ]
+    },
+    "import-ssp": {
+      "href": "todo_demo_ssp.json"
+    },
+    "local-definitions": {
+      "activities": [
+        {
+          "uuid": "a1111111-1111-1111-1111-111111111111",
+          "title": "Verify Software Planning Documentation",
+          "description": "Verify that PLAN.md exists in the repository and contains the required planning elements for DO-178C compliance including development objectives, standards, verification approach, and configuration management practices.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            },
+            {
+              "name": "ccf-labels-repository",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "todo-repo"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a1111111-1111-1111-1111-111111111112",
+              "title": "Check PLAN.md Exists",
+              "description": "Verify that PLAN.md file exists in the repository root using the GitHub repositories plugin."
+            },
+            {
+              "uuid": "a1111111-1111-1111-1111-111111111113",
+              "title": "Verify Plan Content Structure",
+              "description": "Examine PLAN.md to ensure it contains sections for: development objectives, coding standards, verification approach, and configuration management."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.Planning.C01"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a2222222-2222-2222-2222-222222222222",
+          "title": "Verify Requirements Traceability",
+          "description": "Verify that TEST_REQUIREMENT_TRACE.md exists and that test names follow the required naming convention (Test_REQXX_Y_ZZZ_*) to ensure traceability from requirements to source code.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a2222222-2222-2222-2222-222222222223",
+              "title": "Check TEST_REQUIREMENT_TRACE.md Exists",
+              "description": "Verify that TEST_REQUIREMENT_TRACE.md file exists in the repository."
+            },
+            {
+              "uuid": "a2222222-2222-2222-2222-222222222224",
+              "title": "Verify Test Naming Convention",
+              "description": "Parse test files to verify all tests follow the naming convention Test_REQXX_Y_ZZZ_TestGivenXBehavior."
+            },
+            {
+              "uuid": "a2222222-2222-2222-2222-222222222225",
+              "title": "Verify Traceability Matrix Completeness",
+              "description": "Ensure all requirements listed in TEST_REQUIREMENT_TRACE.md have corresponding test cases."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.Development.C01"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a3333333-3333-3333-3333-333333333333",
+          "title": "Verify Source Code Standards Compliance",
+          "description": "Verify that golangci-lint is configured and enforced in the CI/CD pipeline, and that all code passes linting checks.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a3333333-3333-3333-3333-333333333334",
+              "title": "Verify golangci-lint Configuration Exists",
+              "description": "Check that .golangci.yml or .golangci.yaml configuration file exists in the repository."
+            },
+            {
+              "uuid": "a3333333-3333-3333-3333-333333333335",
+              "title": "Verify CI Workflow Includes Linting",
+              "description": "Examine GitHub Actions workflows to confirm golangci-lint is executed on pull requests."
+            },
+            {
+              "uuid": "a3333333-3333-3333-3333-333333333336",
+              "title": "Verify Branch Protection Requires Lint Pass",
+              "description": "Check that branch protection rules require the linting check to pass before merge."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.Development.C02"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a4444444-4444-4444-4444-444444444444",
+          "title": "Verify Requirements-Based Testing",
+          "description": "Verify that the Go testing framework is used and that tests are executed in CI/CD pipeline with results recorded.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a4444444-4444-4444-4444-444444444445",
+              "title": "Verify Test Files Exist",
+              "description": "Check that *_test.go files exist in the repository."
+            },
+            {
+              "uuid": "a4444444-4444-4444-4444-444444444446",
+              "title": "Verify CI Workflow Includes Testing",
+              "description": "Examine GitHub Actions workflows to confirm 'go test' is executed on pull requests and merges."
+            },
+            {
+              "uuid": "a4444444-4444-4444-4444-444444444447",
+              "title": "Verify Branch Protection Requires Tests Pass",
+              "description": "Check that branch protection rules require tests to pass before merge."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.Verification.C01"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a5555555-5555-5555-5555-555555555555",
+          "title": "Verify Test Coverage Analysis",
+          "description": "Verify that 'go tool cover' is used to analyze test coverage and that 100% coverage is enforced in the CI/CD pipeline.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a5555555-5555-5555-5555-555555555556",
+              "title": "Verify Coverage Analysis in CI",
+              "description": "Examine GitHub Actions workflows to confirm coverage analysis is performed using 'go tool cover' or equivalent."
+            },
+            {
+              "uuid": "a5555555-5555-5555-5555-555555555557",
+              "title": "Verify 100% Coverage Threshold",
+              "description": "Check that the CI pipeline enforces a 100% coverage threshold and fails builds that don't meet it."
+            },
+            {
+              "uuid": "a5555555-5555-5555-5555-555555555558",
+              "title": "Verify Coverage Reports Generated",
+              "description": "Confirm that coverage reports are generated and accessible for audit purposes."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.Verification.C02"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a6666666-6666-6666-6666-666666666666",
+          "title": "Verify Configuration Identification",
+          "description": "Verify that CONFIGURATION.md exists and documents all software configuration items, and that all configuration items are under version control.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-repositories"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a6666666-6666-6666-6666-666666666667",
+              "title": "Check CONFIGURATION.md Exists",
+              "description": "Verify that CONFIGURATION.md file exists in the repository."
+            },
+            {
+              "uuid": "a6666666-6666-6666-6666-666666666668",
+              "title": "Verify Configuration Documentation Completeness",
+              "description": "Examine CONFIGURATION.md to ensure it documents all configurable parameters, environment variables, and settings."
+            },
+            {
+              "uuid": "a6666666-6666-6666-6666-666666666669",
+              "title": "Verify Version Control of Config Items",
+              "description": "Confirm that configuration files (.golangci.yml, go.mod, CI workflows) are tracked in version control."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.ConfigMgmt.C01"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        },
+        {
+          "uuid": "a7777777-7777-7777-7777-777777777777",
+          "title": "Verify Change Control",
+          "description": "Verify that Git and GitHub are used for change control with branch protection, pull request requirements, and semantic versioning.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "ccf-plugin",
+              "ns": "https://compliance-framework.dev/ns/oscal",
+              "value": "plugin-github-settings"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a7777777-7777-7777-7777-777777777778",
+              "title": "Verify Branch Protection Enabled",
+              "description": "Check that branch protection is enabled on the main/master branch using the GitHub settings plugin."
+            },
+            {
+              "uuid": "a7777777-7777-7777-7777-777777777779",
+              "title": "Verify Pull Request Requirements",
+              "description": "Confirm that pull requests are required for all changes to protected branches and require at least one approval."
+            },
+            {
+              "uuid": "a7777777-7777-7777-7777-77777777777a",
+              "title": "Verify Semantic Versioning",
+              "description": "Check that releases follow semantic versioning (vX.Y.Z format) by examining git tags."
+            },
+            {
+              "uuid": "a7777777-7777-7777-7777-77777777777b",
+              "title": "Verify Commit Signing or Verification",
+              "description": "Check if commit signing is required or if commits are verified for authenticity."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "DO178C.ConfigMgmt.C02"
+                  }
+                ]
+              }
+            ]
+          },
+          "responsible-roles": [
+            {
+              "role-id": "ccf-agent"
+            }
+          ]
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "control-selections": [
+        {
+          "include-controls": [
+            { "control-id": "DO178C.Planning.C01" },
+            { "control-id": "DO178C.Development.C01" },
+            { "control-id": "DO178C.Development.C02" },
+            { "control-id": "DO178C.Verification.C01" },
+            { "control-id": "DO178C.Verification.C02" },
+            { "control-id": "DO178C.ConfigMgmt.C01" },
+            { "control-id": "DO178C.ConfigMgmt.C02" }
+          ]
+        }
+      ],
+      "control-objective-selections": [
+        {
+          "include-all": {}
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "description": "All components of the ToDo Demo Application system are within scope of this DO-178C assessment, including the application source code, CI/CD pipelines, and supporting documentation.",
+        "include-all": {}
+      }
+    ],
+    "tasks": [
+      {
+        "uuid": "t1111111-1111-1111-1111-111111111111",
+        "type": "action",
+        "title": "Planning Process Assessment",
+        "description": "Assess the software planning documentation to verify DO-178C Planning control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a1111111-1111-1111-1111-111111111111",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task uses the CCF plugin-github-repositories to verify the existence and content of PLAN.md."
+      },
+      {
+        "uuid": "t2222222-2222-2222-2222-222222222222",
+        "type": "action",
+        "title": "Requirements Traceability Assessment",
+        "description": "Assess the requirements traceability implementation to verify DO-178C Development control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a2222222-2222-2222-2222-222222222222",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task verifies that TEST_REQUIREMENT_TRACE.md exists and test naming conventions are followed."
+      },
+      {
+        "uuid": "t3333333-3333-3333-3333-333333333333",
+        "type": "action",
+        "title": "Source Code Standards Assessment",
+        "description": "Assess the source code standards enforcement to verify DO-178C Development control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a3333333-3333-3333-3333-333333333333",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task uses CCF plugins to verify golangci-lint configuration and CI enforcement."
+      },
+      {
+        "uuid": "t4444444-4444-4444-4444-444444444444",
+        "type": "action",
+        "title": "Requirements-Based Testing Assessment",
+        "description": "Assess the requirements-based testing implementation to verify DO-178C Verification control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a4444444-4444-4444-4444-444444444444",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task verifies that Go tests exist and are executed in CI with branch protection enforcement."
+      },
+      {
+        "uuid": "t5555555-5555-5555-5555-555555555555",
+        "type": "action",
+        "title": "Test Coverage Analysis Assessment",
+        "description": "Assess the test coverage analysis implementation to verify DO-178C Verification control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a5555555-5555-5555-5555-555555555555",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task verifies that 'go tool cover' is used and 100% coverage is enforced in CI."
+      },
+      {
+        "uuid": "t6666666-6666-6666-6666-666666666666",
+        "type": "action",
+        "title": "Configuration Identification Assessment",
+        "description": "Assess the configuration identification implementation to verify DO-178C Configuration Management control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a6666666-6666-6666-6666-666666666666",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task verifies that CONFIGURATION.md exists and all config items are version controlled."
+      },
+      {
+        "uuid": "t7777777-7777-7777-7777-777777777777",
+        "type": "action",
+        "title": "Change Control Assessment",
+        "description": "Assess the change control implementation to verify DO-178C Configuration Management control compliance.",
+        "associated-activities": [
+          {
+            "activity-uuid": "a7777777-7777-7777-7777-777777777777",
+            "subjects": [
+              {
+                "type": "component",
+                "include-all": {}
+              }
+            ]
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "ccf-agent"
+          }
+        ],
+        "remarks": "This task uses the CCF plugin-github-settings to verify branch protection, PR requirements, and semantic versioning."
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "r1111111-1111-1111-1111-111111111111",
+          "title": "CCF GitHub Repositories Plugin",
+          "description": "CCF plugin for assessing GitHub repository configurations and file contents",
+          "rlinks": [
+            {
+              "href": "ghcr.io/compliance-framework/plugin-github-repositories:v0.2.0",
+              "media-type": "application/vnd.oci.image.index.v1+json"
+            }
+          ]
+        },
+        {
+          "uuid": "r2222222-2222-2222-2222-222222222222",
+          "title": "CCF GitHub Settings Plugin",
+          "description": "CCF plugin for assessing GitHub organization and repository settings",
+          "rlinks": [
+            {
+              "href": "ghcr.io/compliance-framework/plugin-github-settings:v0.2.0",
+              "media-type": "application/vnd.oci.image.index.v1+json"
+            }
+          ]
+        },
+        {
+          "uuid": "r3333333-3333-3333-3333-333333333333",
+          "title": "ToDo Demo SSP",
+          "description": "System Security Plan for the ToDo Demo Application",
+          "rlinks": [
+            {
+              "href": "todo_demo_ssp.json",
+              "media-type": "application/oscal+json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

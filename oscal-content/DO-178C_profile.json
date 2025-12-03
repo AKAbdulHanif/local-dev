@@ -1,0 +1,72 @@
+{
+  "profile": {
+    "uuid": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+    "metadata": {
+      "title": "DO-178C Profile - All Controls",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Document creator"
+        },
+        {
+          "id": "contact",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "dbe8b210-df46-49a4-b760-c1c306df7955",
+          "type": "organization",
+          "name": "Container Solutions"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": ["dbe8b210-df46-49a4-b760-c1c306df7955"]
+        }
+      ]
+    },
+    "imports": [
+      {
+        "href": "#C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+        "include-controls": [
+          {
+            "with-ids": [
+              "DO178C.Planning.C01",
+              "DO178C.Development.C01",
+              "DO178C.Development.C02",
+              "DO178C.Verification.C01",
+              "DO178C.Verification.C02",
+              "DO178C.ConfigMgmt.C01",
+              "DO178C.ConfigMgmt.C02"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    },
+    "modify": {
+      "set-parameters": [],
+      "alters": []
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+          "title": "Radio Technical Committee for Aeronautics DO-178C Catalog",
+          "rlinks": [
+            {
+              "href": "DO-178C_partial_catalog.json",
+              "media-type": "application/oscal+json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
