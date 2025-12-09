@@ -31,7 +31,7 @@
     },
     "imports": [
       {
-        "href": "#C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+        "href": "#1fc0b86a-2d97-41f0-9709-5d59accdd24b",
         "include-controls": [
           {
             "with-ids": [
@@ -57,12 +57,12 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "C2732F9F-F254-4D4A-AD53-E3AAD9C70388",
+          "uuid": "1fc0b86a-2d97-41f0-9709-5d59accdd24b",
           "title": "Radio Technical Committee for Aeronautics DO-178C Catalog",
           "rlinks": [
             {
-              "href": "DO-178C_partial_catalog.json",
-              "media-type": "application/oscal+json"
+              "href": "#c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+              "media-type": "application/ccf+oscal+json"
             }
           ]
         }
