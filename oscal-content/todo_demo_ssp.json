@@ -1,147 +1,50 @@
-{
-  "system-security-plan": {
-    "uuid": "f8c1a2b3-d4e5-6f7a-8b9c-0d1e2f3a4b5c",
-    "metadata": {
-      "title": "ToDo Demo Application System Security Plan",
-      "last-modified": "2025-12-02T13:37:00-03:00",
-      "version": "1.0.0",
-      "oscal-version": "1.1.3",
-      "roles": [
+  {
+    "system-security-plan": {
+    "back-matter": {
+      "resources": [
         {
-          "id": "owner",
-          "title": "System Owner"
-        },
-        {
-          "id": "developer",
-          "title": "Developer"
-        }
-      ],
-      "parties": [
-        {
-          "uuid": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
-          "type": "organization",
-          "name": "Container Solutions"
-        }
-      ],
-      "responsible-parties": [
-        {
-          "role-id": "owner",
-          "party-uuids": ["a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"]
-        }
-      ]
-    },
-    "import-profile": {
-      "href": "DO-178C_profile.json"
-    },
-    "system-characteristics": {
-      "system-ids": [
-        {
-          "id": "ToDo-demo-001",
-          "identifier-type": "http://ietf.org/rfc/rfc4122"
-        }
-      ],
-      "system-name": "ToDo Demo Application",
-      "description": "A demonstration web application for testing business logic, developed in Go with DO-178C compliance objectives.",
-      "security-sensitivity-level": "moderate",
-      "system-information": {
-        "information-types": [
-          {
-            "uuid": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e",
-            "title": "Business Logic Test Data",
-            "description": "Data used for testing and validating business logic within the application",
-            "confidentiality-impact": {
-              "base": "fips-199-low"
-            },
-            "integrity-impact": {
-              "base": "fips-199-high"
-            },
-            "availability-impact": {
-              "base": "fips-199-moderate"
-            }
-          }
-        ]
-      },
-      "security-impact-level": {
-        "security-objective-confidentiality": "low",
-        "security-objective-integrity": "high",
-        "security-objective-availability": "moderate"
-      },
-      "status": {
-        "state": "under-development"
-      },
-      "authorization-boundary": {
-        "description": "The authorization boundary encompasses the ToDo Demo web application, its source code repository, CI/CD pipeline, and associated development tooling."
-      }
-    },
-    "system-implementation": {
-      "users": [
-        {
-          "uuid": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f",
-          "title": "Developer",
-          "description": "Developers responsible for writing, testing, and maintaining the application code",
-          "authorized-privileges": [
+          "description": "Plan for Software Aspects of Certification - defines development objectives, standards, and activities",
+          "rlinks": [
             {
-              "title": "Development privileges",
-              "functions-performed": [
-                "code-commit",
-                "pr-create",
-                "pr-review",
-                "test-execute"
-              ]
+              "href": "PLAN.md",
+              "media-type": "text/markdown"
             }
-          ]
-        }
-      ],
-      "components": [
-        {
-          "uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
-          "type": "software",
-          "title": "ToDo Demo Application",
-          "description": "A Go-based web application that implements and tests business logic. The application follows DO-178C development practices with full requirements traceability and test coverage.",
-          "purpose": "To demonstrate business logic testing with DO-178C compliant development practices.",
-          "status": {
-            "state": "under-development"
-          }
+          ],
+          "title": "Software Plan (PSAC)",
+          "uuid": "9aaa0a74-86e6-46d8-9362-4dec9ea177aa"
         },
         {
-          "uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-          "type": "service",
-          "title": "GitHub",
-          "description": "A platform for hosting and collaborating on code projects using Git version control. Provides version control, change tracking, and collaboration features.",
-          "purpose": "To provide version control, change management, and collaboration capabilities for the development team. Enforces semantic versioning through tags and releases.",
-          "status": {
-            "state": "operational"
-          }
+          "description": "Complete listing of all software configuration items and parameters",
+          "rlinks": [
+            {
+              "href": "CONFIGURATION.md",
+              "media-type": "text/markdown"
+            }
+          ],
+          "title": "Configuration Documentation",
+          "uuid": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
         },
         {
-          "uuid": "f6a7b8c9-d0e1-2f3a-4b5c-6d7e8f9a0b1c",
-          "type": "software",
-          "title": "Go (Golang)",
-          "description": "The Go programming language runtime and toolchain used to develop, build, and test the ToDo Demo application.",
-          "purpose": "To provide the programming language, compiler, and standard testing framework for application development.",
-          "status": {
-            "state": "operational"
-          }
+          "description": "Mapping of requirements to test cases, generated from test naming convention",
+          "rlinks": [
+            {
+              "href": "TEST_REQUIREMENT_TRACE.md",
+              "media-type": "text/markdown"
+            }
+          ],
+          "title": "Requirements Traceability Matrix",
+          "uuid": "59d4eb57-8bda-4eac-9df2-8d92f6ed922b"
         },
         {
-          "uuid": "a7b8c9d0-e1f2-3a4b-5c6d-7e8f9a0b1c2d",
-          "type": "software",
-          "title": "golangci-lint",
-          "description": "A fast, parallel linter for Go that runs multiple linters concurrently. Enforces coding standards, detects bugs, and ensures code quality.",
-          "purpose": "To enforce source code standards compliance, ensuring readability, maintainability, and adherence to Go best practices.",
-          "status": {
-            "state": "operational"
-          }
-        },
-        {
-          "uuid": "b8c9d0e1-f2a3-4b5c-6d7e-8f9a0b1c2d3e",
-          "type": "software",
-          "title": "Go Test Coverage Tool",
-          "description": "The built-in Go coverage tool (go tool cover) that analyzes test coverage and generates coverage reports.",
-          "purpose": "To analyze and verify that 100% of software structures are exercised by tests, ensuring complete test coverage.",
-          "status": {
-            "state": "operational"
-          }
+          "description": "Radio Technical Committee for Aeronautics DO-178C control catalog",
+          "rlinks": [
+            {
+              "href": "DO-178C_partial_catalog.json",
+              "media-type": "application/oscal+json"
+            }
+          ],
+          "title": "DO-178C Catalog",
+          "uuid": "c95484b1-8cd8-4ec3-8ce6-f1356ebabada"
         }
       ]
     },
@@ -149,208 +52,329 @@
       "description": "This is the control implementation for the ToDo Demo Application, demonstrating DO-178C compliance for a business logic testing web application.",
       "implemented-requirements": [
         {
-          "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd5",
           "control-id": "DO178C.Planning.C01",
           "statements": [
             {
-              "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd6",
-              "statement-id": "DO178C.Planning.C01_smt",
               "by-components": [
                 {
-                  "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd7",
-                  "component-uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
-                  "description": "The software planning process is documented in PLAN.md, which is maintained under version control alongside the application source code. This document defines the development objectives, coding standards (enforced via golangci-lint), verification approach (requirements-based testing with 100% coverage), and configuration management practices. Any changes to development processes require an update to PLAN.md and follow the same change control process as code changes."
+                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
+                  "description": "GitHub maintains the PLAN.md document under version control, ensuring full traceability of planning decisions. Tagged releases include both the software and the plan at that point in time, providing a complete certification baseline.",
+                  "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd8"
                 },
                 {
-                  "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd8",
-                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "GitHub maintains the PLAN.md document under version control, ensuring full traceability of planning decisions. Tagged releases include both the software and the plan at that point in time, providing a complete certification baseline."
+                  "component-uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
+                  "description": "The software planning process is documented in PLAN.md, which is maintained under version control alongside the application source code. This document defines the development objectives, coding standards (enforced via golangci-lint), verification approach (requirements-based testing with 100% coverage), and configuration management practices. Any changes to development processes require an update to PLAN.md and follow the same change control process as code changes.\n\nThis Document is signed by the relevant party -- the application owners",
+                  "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd7"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.Planning.C01_smt",
+              "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd6"
             }
-          ]
+          ],
+          "uuid": "4160ceb0-1d44-41b7-8bba-e858345a4bd5"
         },
         {
-          "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2",
           "control-id": "DO178C.Development.C01",
           "statements": [
             {
-              "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2",
-              "statement-id": "DO178C.Development.C01_smt",
               "by-components": [
                 {
-                  "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2",
                   "component-uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
-                  "description": "Low-level requirements are traced to source code through a structured test naming convention. Each test follows the format Test_REQXX_Y_ZZZ_TestGivenXBehavior, where REQXX identifies the requirement, Y is the sub-requirement, and ZZZ is the test case number. All test cases for a specific requirement collectively provide complete code coverage for that requirement's implementation."
+                  "description": "Low-level requirements are traced to source code through a structured test naming convention. Each test follows the format Test_REQXX_Y_ZZZ_TestGivenXBehavior, where REQXX identifies the requirement, Y is the sub-requirement, and ZZZ is the test case number. All test cases for a specific requirement collectively provide complete code coverage for that requirement's implementation.",
+                  "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2"
                 },
                 {
-                  "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2",
-                  "component-uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
-                  "description": "The TEST_REQUIREMENT_TRACE.md file provides a complete traceability matrix mapping requirements to their corresponding test cases. This file is generated by parsing all test names and is maintained as part of the configuration-controlled documentation."
+                  "component-uuid": "b279692c-5b57-4c00-9269-3e4d6a65a034",
+                  "description": "The document called TEST_REQUIREMENT_TRACE.md exists and provides information on which requirements map out to which test cases. This document is signed by the relevant test-authority party, with signature available on .sigstore/TEST_REQUIREMENT_TRACE.md.bundle .",
+                  "uuid": "2f5bad15-0367-473b-8503-6bd6143f8905"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.Development.C01_smt",
+              "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2"
             }
-          ]
+          ],
+          "uuid": "5678db82-cf82-4f22-a2a0-20fd55a39cc2"
         },
         {
-          "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb8f",
           "control-id": "DO178C.Development.C02",
           "statements": [
             {
-              "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb82",
-              "statement-id": "DO178C.Development.C02_smt",
               "by-components": [
                 {
-                  "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb83",
-                  "component-uuid": "a7b8c9d0-e1f2-3a4b-5c6d-7e8f9a0b1c2d",
-                  "description": "Source code standards are enforced through golangci-lint, which runs as part of the CI/CD pipeline on every pull request. The linter configuration enforces Go best practices, code formatting, error handling patterns, and security checks. Code that does not pass linting cannot be merged into the main branch."
+                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
+                  "description": "GitHub Actions executes golangci-lint on every pull request, blocking merges if standards are not met. The linter configuration is version-controlled and any changes to coding standards are tracked through the same change control process.",
+                  "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb84"
                 },
                 {
-                  "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb84",
-                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "GitHub Actions executes golangci-lint on every pull request, blocking merges if standards are not met. The linter configuration is version-controlled and any changes to coding standards are tracked through the same change control process."
+                  "component-uuid": "a7b8c9d0-e1f2-3a4b-5c6d-7e8f9a0b1c2d",
+                  "description": "Source code standards are enforced through golangci-lint, which runs as part of the CI/CD pipeline on every pull request. The linter configuration enforces Go best practices, code formatting, error handling patterns, and security checks. Code that does not pass linting cannot be merged into the main branch.\n\nLinter configuration is signed by an authorized test authority party and available under `.sigstore/.golangci-lint.yaml.bundle`\n\nLinting results are also exported to a SARIF file to serve as evidence.",
+                  "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb83"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.Development.C02_smt",
+              "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb82"
             }
-          ]
+          ],
+          "uuid": "7bfc1ae7-2978-4407-a66e-0b5890cfbb8f"
         },
         {
-          "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e637b",
           "control-id": "DO178C.Verification.C01",
           "statements": [
             {
-              "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6372",
-              "statement-id": "DO178C.Verification.C01_smt",
               "by-components": [
                 {
-                  "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6373",
                   "component-uuid": "f6a7b8c9-d0e1-2f3a-4b5c-6d7e8f9a0b1c",
-                  "description": "Requirements-based testing is implemented using Go's built-in testing framework. Every software requirement has dedicated unit tests that verify the requirement is correctly implemented. Tests are named using the convention Test_REQXX_Y_ZZZ_TestGivenXBehavior to maintain explicit traceability between requirements and their verification tests."
+                  "description": "Requirements-based testing is implemented using Go's built-in testing framework. Every software requirement has dedicated unit tests that verify the requirement is correctly implemented. Tests are named using the convention Test_REQXX_Y_ZZZ_TestGivenXBehavior to maintain explicit traceability between requirements and their verification tests.",
+                  "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6373"
                 },
                 {
-                  "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6374",
                   "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "GitHub Actions executes all unit tests on every pull request and merge to main. Test results are recorded and must pass before code can be merged. The CI pipeline ensures that requirements-based testing is consistently applied."
+                  "description": "GitHub Actions executes all unit tests on every pull request and merge to main. Test results are recorded and must pass before code can be merged. The CI pipeline ensures that requirements-based testing is consistently applied.",
+                  "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6374"
+                },
+                {
+                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
+                  "description": "A specific GitHub action is designed  to see if Test name conventions are all in place -- and if test names are present in the TEST_REQUIREMENT_TRACE.md file. The failure of this GitHub Action stops any Pull Requests from being approved \u0026 Merged.",
+                  "uuid": "3320ff64-d57e-4582-97c5-8dd613081ef5"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.Verification.C01_smt",
+              "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e6372"
             }
-          ]
+          ],
+          "uuid": "3c8a6dae-3541-43cb-8456-2eeb726e637b"
         },
         {
-          "uuid": "ed128003-a79e-46b9-8f57-8c944a05483e",
           "control-id": "DO178C.Verification.C02",
           "statements": [
             {
-              "uuid": "ed128003-a79e-46b9-8f57-8c944a054831",
-              "statement-id": "DO178C.Verification.C02_smt",
               "by-components": [
                 {
-                  "uuid": "ed128003-a79e-46b9-8f57-8c944a054832",
                   "component-uuid": "b8c9d0e1-f2a3-4b5c-6d7e-8f9a0b1c2d3e",
-                  "description": "Test coverage analysis is performed using 'go tool cover' to verify that 100% of software structures are exercised by tests. Coverage reports are generated on every test run and the CI pipeline enforces a 100% coverage threshold. Any code paths not covered by tests will cause the build to fail."
+                  "description": "Test coverage analysis is performed using 'go tool cover' to verify that 100% of software structures are exercised by tests. Coverage reports are generated on every test run and the CI pipeline enforces a 100% coverage threshold. Any code paths not covered by tests will cause the build to fail.",
+                  "uuid": "ed128003-a79e-46b9-8f57-8c944a054832"
                 },
                 {
-                  "uuid": "ed128003-a79e-46b9-8f57-8c944a054833",
                   "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "GitHub Actions runs coverage analysis as part of the CI pipeline, generating coverage reports and enforcing the 100% coverage requirement. Coverage metrics are tracked over time and any regression in coverage blocks the merge."
+                  "description": "GitHub Actions runs coverage analysis as part of the CI pipeline, generating coverage reports and enforcing the 100% coverage requirement. Coverage metrics are tracked over time and any regression in coverage blocks the merge.",
+                  "uuid": "ed128003-a79e-46b9-8f57-8c944a054833"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.Verification.C02_smt",
+              "uuid": "ed128003-a79e-46b9-8f57-8c944a054831"
             }
-          ]
+          ],
+          "uuid": "ed128003-a79e-46b9-8f57-8c944a05483e"
         },
         {
-          "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e74f",
           "control-id": "DO178C.ConfigMgmt.C01",
           "statements": [
             {
-              "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e741",
-              "statement-id": "DO178C.ConfigMgmt.C01_smt",
               "by-components": [
                 {
-                  "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e742",
                   "component-uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a",
-                  "description": "All software configuration items are documented in CONFIGURATION.md, which provides a complete listing of all configurable parameters, environment variables, and settings for the application. This file is maintained under version control and updated whenever new configuration options are added or existing ones are modified."
+                  "description": "All software configuration items are documented in CONFIGURATION.md, which provides a complete listing of all configurable parameters, environment variables, and settings for the application. This file is maintained under version control and updated whenever new configuration options are added or existing ones are modified.",
+                  "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e742"
                 },
                 {
-                  "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e744",
                   "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "GitHub provides version control for all configuration items including source code, documentation (PLAN.md, CONFIGURATION.md, TEST_REQUIREMENT_TRACE.md), CI/CD configuration, and linter settings. Every configuration item is tracked with full history and can be traced to specific commits and releases."
+                  "description": "GitHub provides version control for all configuration items including source code, documentation (PLAN.md, CONFIGURATION.md, TEST_REQUIREMENT_TRACE.md), CI/CD configuration, and linter settings. Every configuration item is tracked with full history and can be traced to specific commits and releases.",
+                  "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e744"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.ConfigMgmt.C01_smt",
+              "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e741"
             }
-          ]
+          ],
+          "uuid": "e1e1b70f-10ca-4cb4-a9da-1fad7b61e74f"
         },
         {
-          "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f61",
           "control-id": "DO178C.ConfigMgmt.C02",
           "statements": [
             {
-              "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f62",
-              "statement-id": "DO178C.ConfigMgmt.C02_smt",
               "by-components": [
                 {
-                  "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f63",
                   "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "Change control is implemented through Git and GitHub. All changes must be submitted via pull requests, which require review and approval before merging. The git history provides complete traceability of all changes including who made them, when, and why (via commit messages and PR descriptions)."
+                  "description": "Change control is implemented through Git and GitHub. All changes must be submitted via pull requests, which require review and approval before merging. The git history provides complete traceability of all changes including who made them, when, and why (via commit messages and PR descriptions).",
+                  "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f63"
                 },
                 {
-                  "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f64",
                   "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
-                  "description": "Semantic versioning (SemVer) is used for all releases. Version tags follow the MAJOR.MINOR.PATCH format where: MAJOR indicates breaking changes, MINOR indicates new features, and PATCH indicates bug fixes. Each tagged release represents a controlled configuration baseline that can be reproduced at any time."
+                  "description": "Semantic versioning (SemVer) is used for all releases. Version tags follow the MAJOR.MINOR.PATCH format where: MAJOR indicates breaking changes, MINOR indicates new features, and PATCH indicates bug fixes. Each tagged release represents a controlled configuration baseline that can be reproduced at any time.",
+                  "uuid": "2a6935bd-2273-40dc-8501-1f330a58035c"
+                },
+                {
+                  "component-uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b",
+                  "description": "GitHub Releases tracks down changelogs for that release - referencing all the work done via Links to Pull Requests.",
+                  "uuid": "13ec3426-a1a8-4bd3-8e47-ae189023d691"
                 }
-              ]
+              ],
+              "statement-id": "DO178C.ConfigMgmt.C02_smt",
+              "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f62"
             }
-          ]
+          ],
+          "uuid": "d536b669-2bf0-45c8-ba49-8c7705fe3f61"
         }
       ]
     },
-    "back-matter": {
-      "resources": [
+    "import-profile": {
+      "href": "DO-178C_profile.json"
+    },
+    "metadata": {
+      "last-modified": "2025-12-02T16:37:00Z",
+      "oscal-version": "1.1.3",
+      "parties": [
         {
-          "uuid": "9aaa0a74-86e6-46d8-9362-4dec9ea177aa",
-          "title": "Software Plan (PSAC)",
-          "description": "Plan for Software Aspects of Certification - defines development objectives, standards, and activities",
-          "rlinks": [
-            {
-              "href": "PLAN.md",
-              "media-type": "text/markdown"
-            }
-          ]
+          "location-uuids": [],
+          "member-of-organizations": [],
+          "name": "Container Solutions",
+          "type": "organization",
+          "uuid": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "party-uuids": [
+            "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+          ],
+          "role-id": "owner"
+        }
+      ],
+      "roles": [
+        {
+          "id": "owner",
+          "title": "IFA GoodRead Owner"
         },
         {
-          "uuid": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
-          "title": "Configuration Documentation",
-          "description": "Complete listing of all software configuration items and parameters",
-          "rlinks": [
-            {
-              "href": "CONFIGURATION.md",
-              "media-type": "text/markdown"
-            }
-          ]
+          "id": "developer",
+          "title": "IFA GoodRead Developer"
+        }
+      ],
+      "title": "ToDo Demo Application System Security Plan",
+      "version": "1.0.1"
+    },
+    "system-characteristics": {
+      "authorization-boundary": {
+        "description": "The authorization boundary encompasses the ToDo Demo web application, its source code repository, CI/CD pipeline, and associated development tooling."
+      },
+      "description": "A demonstration web application for testing business logic, developed in Go with DO-178C compliance objectives.",
+      "security-impact-level": {
+        "security-objective-availability": "moderate",
+        "security-objective-confidentiality": "low",
+        "security-objective-integrity": "high"
+      },
+      "security-sensitivity-level": "moderate",
+      "status": {
+        "state": "under-development"
+      },
+      "system-ids": [
+        {
+          "id": "ToDo-demo-001",
+          "identifier-type": "http://ietf.org/rfc/rfc4122"
+        }
+      ],
+      "system-information": {
+        "information-types": [
+          {
+            "availability-impact": {
+              "base": "fips-199-moderate"
+            },
+            "confidentiality-impact": {
+              "base": "fips-199-low"
+            },
+            "description": "Data used for testing and validating business logic within the application",
+            "integrity-impact": {
+              "base": "fips-199-high"
+            },
+            "title": "Business Logic Test Data",
+            "uuid": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e"
+          }
+        ]
+      },
+      "system-name": "ToDo Demo Application"
+    },
+    "system-implementation": {
+      "components": [
+        {
+          "description": "A Go-based web application that implements and tests business logic. The application follows DO-178C development practices with full requirements traceability and test coverage.",
+          "purpose": "To demonstrate business logic testing with DO-178C compliant development practices.",
+          "status": {
+            "state": "under-development"
+          },
+          "title": "ToDo Demo Application",
+          "type": "software",
+          "uuid": "d4e5f6a7-b8c9-0d1e-2f3a-4b5c6d7e8f9a"
         },
         {
-          "uuid": "59d4eb57-8bda-4eac-9df2-8d92f6ed922b",
-          "title": "Requirements Traceability Matrix",
-          "description": "Mapping of requirements to test cases, generated from test naming convention",
-          "rlinks": [
-            {
-              "href": "TEST_REQUIREMENT_TRACE.md",
-              "media-type": "text/markdown"
-            }
-          ]
+          "description": "A platform for hosting and collaborating on code projects using Git version control. Provides version control, change tracking, and collaboration features.",
+          "purpose": "To provide version control, change management, and collaboration capabilities for the development team. Enforces semantic versioning through tags and releases.",
+          "status": {
+            "state": "operational"
+          },
+          "title": "GitHub",
+          "type": "service",
+          "uuid": "e5f6a7b8-c9d0-1e2f-3a4b-5c6d7e8f9a0b"
         },
         {
-          "uuid": "c95484b1-8cd8-4ec3-8ce6-f1356ebabada",
-          "title": "DO-178C Catalog",
-          "description": "Radio Technical Committee for Aeronautics DO-178C control catalog",
-          "rlinks": [
+          "description": "The Go programming language runtime and toolchain used to develop, build, and test the ToDo Demo application.",
+          "purpose": "To provide the programming language, compiler, and standard testing framework for application development.",
+          "status": {
+            "state": "operational"
+          },
+          "title": "Go (Golang)",
+          "type": "software",
+          "uuid": "f6a7b8c9-d0e1-2f3a-4b5c-6d7e8f9a0b1c"
+        },
+        {
+          "description": "A fast, parallel linter for Go that runs multiple linters concurrently. Enforces coding standards, detects bugs, and ensures code quality.",
+          "purpose": "To enforce source code standards compliance, ensuring readability, maintainability, and adherence to Go best practices.",
+          "status": {
+            "state": "operational"
+          },
+          "title": "golangci-lint",
+          "type": "software",
+          "uuid": "a7b8c9d0-e1f2-3a4b-5c6d-7e8f9a0b1c2d"
+        },
+        {
+          "description": "The built-in Go coverage tool (go tool cover) that analyzes test coverage and generates coverage reports.",
+          "purpose": "To analyze and verify that 100% of software structures are exercised by tests, ensuring complete test coverage.",
+          "status": {
+            "state": "operational"
+          },
+          "title": "Go Test Coverage Tool",
+          "type": "software",
+          "uuid": "b8c9d0e1-f2a3-4b5c-6d7e-8f9a0b1c2d3e"
+        },
+        {
+          "description": "Requirement Tracing Document captures all Requirements and tests related to each of them. It is available on the Application Repository",
+          "purpose": "The purpose of this file is to capture all of the requirements (low level / high level) against the test cases defined as critical. It provides evidence that Requirements are tracked back to a test case.",
+          "status": {
+            "state": "under-development"
+          },
+          "title": "Requirement Tracing Document",
+          "type": "file",
+          "uuid": "b279692c-5b57-4c00-9269-3e4d6a65a034"
+        }
+      ],
+      "users": [
+        {
+          "authorized-privileges": [
             {
-              "href": "DO-178C_partial_catalog.json",
-              "media-type": "application/oscal+json"
+              "functions-performed": [
+                "code-commit",
+                "pr-create",
+                "pr-review",
+                "test-execute"
+              ],
+              "title": "Development privileges"
             }
-          ]
+          ],
+          "description": "Developers responsible for writing, testing, and maintaining the application code",
+          "title": "Developer",
+          "uuid": "c3d4e5f6-a7b8-9c0d-1e2f-3a4b5c6d7e8f"
         }
       ]
-    }
+    },
+    "uuid": "f8c1a2b3-d4e5-6f7a-8b9c-0d1e2f3a4b5c"
   }
 }
