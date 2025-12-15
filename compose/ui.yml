@@ -1,5 +1,9 @@
 services:
   ui:
+    build:
+      context: ../../ui
+      args:
+        UI_VERSION: ${CCF_UI_VERSION:-2.0.8}
     image: ${CCF_UI_IMAGE:-ghcr.io/compliance-framework/ui:2.0.8}
     ports:
       - 8000:80
