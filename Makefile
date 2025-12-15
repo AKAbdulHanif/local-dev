@@ -44,6 +44,8 @@ demo-destroy-free:    compose-destroy                                           
 demo-up-all:          demo-go-check-all aws-tf azure-tf compose-up-all demo-up-load                  ## Start up demo
 demo-up-aws:          demo-go-check-aws demo-go-check-github aws-tf compose-up-aws demo-up-load      ## Start up AWS demo, and free
 demo-up-free:         demo-go-check-github compose-up-free demo-up-load                              ## Start up demo, just stuff that doesn't cost money
+demo-up-todo:         demo-go-check-github compose-up-todo## Start up demo for todo App (DO178c)
+	DASHBOARD_NAME="demo-data/do178c_dashboards.json" make demo-up-load
 demo-up-load:         check-db-up create-user load-data load-dashboards
 
 demo-status:                                                                                         ## Report on status of demo
@@ -89,6 +91,9 @@ compose-up-aws: build                            # Bring up AWS
 
 compose-up-free: build                            # Bring up free providers
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_free
+
+compose-up-todo: build                            # Bring up free providers
+	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do start_todo
 
 compose-pull: docker-check                   # Update all local images
 	@COMPOSE_COMMAND="$(COMPOSE_COMMAND)" ./scripts/do pull

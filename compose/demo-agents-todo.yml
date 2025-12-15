@@ -1,0 +1,14 @@
+services:
+  # This worker requires a GitHub PAT token with read access to an organisation
+  worker-todo:
+    build:
+      context: ../demo-agents/ubuntu
+      args:
+        AGENT_VERSION: ${CCF_AGENT_VERSION:-0.2.1}
+    image: demo-todo-agent:${CCF_AGENT_VERSION:-0.2.1}
+    hostname: todo-worker-1
+    volumes:
+      - ../demo-agents/versions/todo/config.yml:/config.yml
+    env_file: ../.env
+    networks:
+      - continuous-compliance

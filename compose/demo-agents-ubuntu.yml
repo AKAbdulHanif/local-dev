@@ -16,7 +16,7 @@ services:
       context: ../demo-agents/ubuntu
       args:
         AGENT_VERSION: ${CCF_AGENT_VERSION:-0.2.1}
-    image: demo-agent:${CCF_AGENT_VERSION:-0.2.1}
+    image: demo-ubuntu-agent:${CCF_AGENT_VERSION:-0.2.1}
     hostname: kube-prod-worker-2
     volumes:
       - ../demo-agents/versions/composite/config-2.yml:/config.yml
@@ -28,7 +28,7 @@ services:
       context: ../demo-agents/ubuntu
       args:
         AGENT_VERSION: ${CCF_AGENT_VERSION:-0.2.1}
-    image: demo-agent:${CCF_AGENT_VERSION:-0.2.1}
+    image: demo-ubuntu-agent:${CCF_AGENT_VERSION:-0.2.1}
     hostname: kube-prod-worker-3
     volumes:
       - ../demo-agents/versions/composite/config-3.yml:/config.yml

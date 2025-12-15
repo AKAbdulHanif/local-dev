@@ -1,5 +1,9 @@
 services:
   api:
+    build:
+      context: ../../api
+      args:
+        API_VERSION: ${CCF_API_VERSION:-0.4.10}
     image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.4.10}
     ports:
       - 8080:8080
@@ -9,6 +13,7 @@ services:
     networks:
       - continuous-compliance
     environment:
+      CCF_ENVIRONMENT: local
       CCF_DB_DEBUG: 0
       APP_PORT: 8080
       CCF_DB_DRIVER: postgres

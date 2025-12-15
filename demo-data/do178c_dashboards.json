@@ -1,0 +1,3718 @@
+[
+  {
+    "name": "Track Plan for todo_app",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Planning.C01"
+      }
+    ]
+  },
+  {
+    "name": "Test requirements",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_ctrf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.ctrf_errors"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace//github/workspace/ctrf-report.json"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Verification.C01"
+      }
+    ]
+  },
+  {
+    "name": "CI definition is being tracked for changes.",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Verification.C02"
+      }
+    ]
+  },
+  {
+    "name": "Test Requirement Trace tracked",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Development.C01"
+      }
+    ]
+  },
+  {
+    "name": "Health - Team - CCF",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "team",
+          "operator": "=",
+          "value": "ccf"
+        }
+      }
+    }
+  },
+  {
+    "name": "Golangci Lint is in place and no SARIF errors",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_sarif"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.sarif_errors"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/out_sarif.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Development.C02"
+      }
+    ]
+  },
+  {
+    "name": "Todo App Releases are ok",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_semver"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_notes_reference_issue"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.workflows_deploy_configured"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_notes_exist"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_recency"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.ConfigMgmt.C02"
+      }
+    ]
+  },
+  {
+    "name": "Config is OK",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.ConfigMgmt.C01"
+      }
+    ]
+  },
+  {
+    "name": "Health - Service - GitHub",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "provider",
+          "operator": "=",
+          "value": "github"
+        }
+      }
+    }
+  },
+  {
+    "name": "Health - Service - GitHub",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "provider",
+          "operator": "=",
+          "value": "github"
+        }
+      }
+    }
+  },
+  {
+    "name": "Health - Team - CCF",
+    "filter": {
+      "scope": {
+        "condition": {
+          "label": "team",
+          "operator": "=",
+          "value": "ccf"
+        }
+      }
+    }
+  },
+  {
+    "name": "Track Plan for todo_app",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_plan"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/PLAN.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Planning.C01"
+      }
+    ]
+  },
+  {
+    "name": "Test requirements",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_ctrf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.ctrf_errors"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace//github/workspace/ctrf-report.json"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Verification.C01"
+      }
+    ]
+  },
+  {
+    "name": "CI definition is being tracked for changes.",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_evidence_ci"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.github/workflows/ci.yml"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Verification.C02"
+      }
+    ]
+  },
+  {
+    "name": "Test Requirement Trace tracked",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_test_trace"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Development.C01"
+      }
+    ]
+  },
+  {
+    "name": "Golangci Lint is in place and no SARIF errors",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_sarif"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.sarif_errors"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/out_sarif.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_golangcilint_config"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/.golangci.yml"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Development.C02"
+      }
+    ]
+  },
+  {
+    "name": "Todo App Releases are ok",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_semver"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_notes_reference_issue"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.workflows_deploy_configured"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_notes_exist"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "organization",
+                      "operator": "=",
+                      "value": "compliance-framework"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "github"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "ccf"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "repository",
+                      "operator": "=",
+                      "value": "todo-app"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "repository"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "github_repos"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.change_control_release_recency"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.ConfigMgmt.C02"
+      }
+    ]
+  },
+  {
+    "name": "Config is OK",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "or",
+          "scopes": [
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_digest"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_attestation_signer"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "query": {
+                "operator": "and",
+                "scopes": [
+                  {
+                    "condition": {
+                      "label": "_agent",
+                      "operator": "=",
+                      "value": "concom"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "type",
+                      "operator": "=",
+                      "value": "attestation"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "provider",
+                      "operator": "=",
+                      "value": "file"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "team",
+                      "operator": "=",
+                      "value": "containersolutions"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "tier",
+                      "operator": "=",
+                      "value": "vcs"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_policy",
+                      "operator": "=",
+                      "value": "compliance_framework.critical_file_exists"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "_plugin",
+                      "operator": "=",
+                      "value": "files_todo_app_configuration"
+                    }
+                  },
+                  {
+                    "condition": {
+                      "label": "file",
+                      "operator": "=",
+                      "value": "file:///github/workspace/CONFIGURATION.md"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.ConfigMgmt.C01"
+      }
+    ]
+  }
+]

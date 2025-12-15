@@ -11,7 +11,7 @@ plugins:
       token: "" # This token is injected using the CCF_PLUGINS_DEPENDABOT_CONFIG_TOKEN variable in .env
       organization: compliance-framework
       security-team-name: security
-    source: ghcr.io/compliance-framework/plugin-dependabot:v0.3.0
+    source: ghcr.io/compliance-framework/plugin-dependabot:v0.3.3
     policies:
       - ghcr.io/compliance-framework/plugin-dependabot-policies:v0.3.0
     labels:
@@ -36,9 +36,9 @@ plugins:
       token: "" # This token is injected using the CCF_PLUGINS_GITHUB_REPOS_CONFIG_TOKEN variable in .env
       organization: compliance-framework
       included_repositories: api,ui,agent
-    source: ghcr.io/compliance-framework/plugin-github-repositories:v0.2.0
+    source: ghcr.io/compliance-framework/plugin-github-repositories:v0.3.1
     policies:
-      - ghcr.io/compliance-framework/plugin-github-repositories-policies:v0.2.0
+      - ghcr.io/compliance-framework/plugin-github-repositories-policies:v0.3.0
     labels:
       tier: vcs
       team: ccf

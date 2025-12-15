@@ -43,6 +43,14 @@ stop_free() {
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
 }
 
+start_todo() {
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml up --remove-orphans -d
+}
+
+stop_todo() {
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml down
+}
+
 pull() {
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml pull
 }
