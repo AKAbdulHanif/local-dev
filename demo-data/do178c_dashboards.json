@@ -300,38 +300,6 @@
     ]
   },
   {
-    "name": "Golangci Lint is signed",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_signer"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/\"/github/workspace/.golangci.yml\""
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C02"
-      }
-    ]
-  },
-  {
     "name": "Plan File exists",
     "filter": {
       "scope": {
@@ -382,38 +350,6 @@
                 "label": "file",
                 "operator": "=",
                 "value": "file:///github/workspace/.github/workflows/ci.yml"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C02"
-      }
-    ]
-  },
-  {
-    "name": "CI File digest matches",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_digest"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/\"/github/workspace/.golangci.yml\""
               }
             }
           ]
@@ -506,6 +442,70 @@
       {
         "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
         "id": "DO178C.Verification.C01"
+      }
+    ]
+  },
+  {
+    "name": "CI Digest matches",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "and",
+          "scopes": [
+            {
+              "condition": {
+                "label": "_policy",
+                "operator": "=",
+                "value": "compliance_framework.critical_file_attestation_digest"
+              }
+            },
+            {
+              "condition": {
+                "label": "file",
+                "operator": "=",
+                "value": "file:///github/workspace/.github/workflows/ci.yml"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Verification.C02"
+      }
+    ]
+  },
+  {
+    "name": "Linter Config File is Signed",
+    "filter": {
+      "scope": {
+        "query": {
+          "operator": "and",
+          "scopes": [
+            {
+              "condition": {
+                "label": "_policy",
+                "operator": "=",
+                "value": "compliance_framework.critical_file_attestation_signer"
+              }
+            },
+            {
+              "condition": {
+                "label": "file",
+                "operator": "=",
+                "value": "file:///github/workspace/.golangci.yml"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "controls": [
+      {
+        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+        "id": "DO178C.Development.C02"
       }
     ]
   }
