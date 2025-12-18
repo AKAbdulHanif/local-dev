@@ -1,0 +1,4572 @@
+{
+  "catalog": {
+    "uuid": "fdd9b153-7a2d-426f-b94a-0b3fdcc66caa",
+    "metadata": {
+      "title": "ASVS 5.0.0 - Level 1",
+      "last-modified": "2025-12-17T12:50:30Z",
+      "version": "5.0.0",
+      "oscal-version": "1.1.2",
+      "remarks": "The Application Security Verification Standard is a list of application security requirements that architects, developers, testers, security professionals, tool vendors, and consumers can use to define, build, test, and verify secure applications."
+    },
+    "groups": [
+      {
+        "id": "asvs-V1",
+        "class": "family",
+        "title": "Encoding and Sanitization",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V1"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V1"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V1.2",
+            "class": "asvs-group",
+            "title": "Injection Prevention",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V1.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V1.2.1",
+                "class": "asvs-control",
+                "title": "V1.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that output encoding for an HTTP response, HTML document, or XML document is relevant for the context required, such as encoding the relevant characters for HTML elements, HTML attributes, HTML comments, CSS, or HTTP header fields, to avoid changing the message or document structure."
+                  },
+                  {
+                    "id": "ASVS-V1.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.2 — Injection Prevention"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V1.2.2",
+                "class": "asvs-control",
+                "title": "V1.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that when dynamically building URLs, untrusted data is encoded according to its context (e.g., URL encoding or base64url encoding for query or path parameters). Ensure that only safe URL protocols are permitted (e.g., disallow javascript: or data:)."
+                  },
+                  {
+                    "id": "ASVS-V1.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.2 — Injection Prevention"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V1.2.3",
+                "class": "asvs-control",
+                "title": "V1.2.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.2.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.2.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that output encoding or escaping is used when dynamically building JavaScript content (including JSON), to avoid changing the message or document structure (to avoid JavaScript and JSON injection)."
+                  },
+                  {
+                    "id": "ASVS-V1.2.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.2 — Injection Prevention"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V1.2.4",
+                "class": "asvs-control",
+                "title": "V1.2.4",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.2.4"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.2.4-statement",
+                    "name": "statement",
+                    "prose": "Verify that data selection or database queries (e.g., SQL, HQL, NoSQL, Cypher) use parameterized queries, ORMs, entity frameworks, or are otherwise protected from SQL Injection and other database injection attacks. This is also relevant when writing stored procedures."
+                  },
+                  {
+                    "id": "ASVS-V1.2.4-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.2 — Injection Prevention"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V1.2.5",
+                "class": "asvs-control",
+                "title": "V1.2.5",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.2.5"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.2.5-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application protects against OS command injection and that operating system calls use parameterized OS queries or use contextual command line output encoding."
+                  },
+                  {
+                    "id": "ASVS-V1.2.5-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.2 — Injection Prevention"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V1.3",
+            "class": "asvs-group",
+            "title": "Sanitization",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V1.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V1.3.1",
+                "class": "asvs-control",
+                "title": "V1.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that all untrusted HTML input from WYSIWYG editors or similar is sanitized using a well-known and secure HTML sanitization library or framework feature."
+                  },
+                  {
+                    "id": "ASVS-V1.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.3 — Sanitization"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V1.3.2",
+                "class": "asvs-control",
+                "title": "V1.3.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.3.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.3.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application avoids the use of eval() or other dynamic code execution features such as Spring Expression Language (SpEL). Where there is no alternative, any user input being included must be sanitized before being executed."
+                  },
+                  {
+                    "id": "ASVS-V1.3.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.3 — Sanitization"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V1.5",
+            "class": "asvs-group",
+            "title": "Safe Deserialization",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V1.5"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V1"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V1.5.1",
+                "class": "asvs-control",
+                "title": "V1.5.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V1.5.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V1"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V1.5.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application configures XML parsers to use a restrictive configuration and that unsafe features such as resolving external entities are disabled to prevent XML eXternal Entity (XXE) attacks."
+                  },
+                  {
+                    "id": "ASVS-V1.5.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V1 — Encoding and Sanitization\n\nV1.5 — Safe Deserialization"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V10",
+        "class": "family",
+        "title": "OAuth and OIDC",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V10"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V10"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V10.4",
+            "class": "asvs-group",
+            "title": "OAuth Authorization Server",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V10.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V10"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V10.4.1",
+                "class": "asvs-control",
+                "title": "V10.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V10.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V10"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V10.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the authorization server validates redirect URIs based on a client-specific allowlist of pre-registered URIs using exact string comparison."
+                  },
+                  {
+                    "id": "ASVS-V10.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V10 — OAuth and OIDC\n\nV10.4 — OAuth Authorization Server"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V10.4.2",
+                "class": "asvs-control",
+                "title": "V10.4.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V10.4.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V10"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V10.4.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that, if the authorization server returns the authorization code in the authorization response, it can be used only once for a token request. For the second valid request with an authorization code that has already been used to issue an access token, the authorization server must reject a token request and revoke any issued tokens related to the authorization code."
+                  },
+                  {
+                    "id": "ASVS-V10.4.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V10 — OAuth and OIDC\n\nV10.4 — OAuth Authorization Server"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V10.4.3",
+                "class": "asvs-control",
+                "title": "V10.4.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V10.4.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V10"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V10.4.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that the authorization code is short-lived. The maximum lifetime can be up to 10 minutes for L1 and L2 applications and up to 1 minute for L3 applications."
+                  },
+                  {
+                    "id": "ASVS-V10.4.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V10 — OAuth and OIDC\n\nV10.4 — OAuth Authorization Server"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V10.4.4",
+                "class": "asvs-control",
+                "title": "V10.4.4",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V10.4.4"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V10"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V10.4.4-statement",
+                    "name": "statement",
+                    "prose": "Verify that for a given client, the authorization server only allows the usage of grants that this client needs to use. Note that the grants 'token' (Implicit flow) and 'password' (Resource Owner Password Credentials flow) must no longer be used."
+                  },
+                  {
+                    "id": "ASVS-V10.4.4-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V10 — OAuth and OIDC\n\nV10.4 — OAuth Authorization Server"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V10.4.5",
+                "class": "asvs-control",
+                "title": "V10.4.5",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V10.4.5"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V10"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V10.4.5-statement",
+                    "name": "statement",
+                    "prose": "Verify that the authorization server mitigates refresh token replay attacks for public clients, preferably using sender-constrained refresh tokens, i.e., Demonstrating Proof of Possession (DPoP) or Certificate-Bound Access Tokens using mutual TLS (mTLS). For L1 and L2 applications, refresh token rotation may be used. If refresh token rotation is used, the authorization server must invalidate the refresh token after usage, and revoke all refresh tokens for that authorization if an already used and invalidated refresh token is provided."
+                  },
+                  {
+                    "id": "ASVS-V10.4.5-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V10 — OAuth and OIDC\n\nV10.4 — OAuth Authorization Server"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V11",
+        "class": "family",
+        "title": "Cryptography",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V11"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V11"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V11.3",
+            "class": "asvs-group",
+            "title": "Encryption Algorithms",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V11.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V11"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V11.3.1",
+                "class": "asvs-control",
+                "title": "V11.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V11.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V11"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V11.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that insecure block modes (e.g., ECB) and weak padding schemes (e.g., PKCS#1 v1.5) are not used."
+                  },
+                  {
+                    "id": "ASVS-V11.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V11 — Cryptography\n\nV11.3 — Encryption Algorithms"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V11.3.2",
+                "class": "asvs-control",
+                "title": "V11.3.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V11.3.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V11"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V11.3.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that only approved ciphers and modes such as AES with GCM are used."
+                  },
+                  {
+                    "id": "ASVS-V11.3.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V11 — Cryptography\n\nV11.3 — Encryption Algorithms"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V11.4",
+            "class": "asvs-group",
+            "title": "Hashing and Hash-based Functions",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V11.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V11"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V11.4.1",
+                "class": "asvs-control",
+                "title": "V11.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V11.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V11"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V11.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that only approved hash functions are used for general cryptographic use cases, including digital signatures, HMAC, KDF, and random bit generation. Disallowed hash functions, such as MD5, must not be used for any cryptographic purpose."
+                  },
+                  {
+                    "id": "ASVS-V11.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V11 — Cryptography\n\nV11.4 — Hashing and Hash-based Functions"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V12",
+        "class": "family",
+        "title": "Secure Communication",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V12"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V12"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V12.1",
+            "class": "asvs-group",
+            "title": "General TLS Security Guidance",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V12.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V12"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V12.1.1",
+                "class": "asvs-control",
+                "title": "V12.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V12.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V12"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V12.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that only the latest recommended versions of the TLS protocol are enabled, such as TLS 1.2 and TLS 1.3. The latest version of the TLS protocol must be the preferred option."
+                  },
+                  {
+                    "id": "ASVS-V12.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V12 — Secure Communication\n\nV12.1 — General TLS Security Guidance"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V12.2",
+            "class": "asvs-group",
+            "title": "HTTPS Communication with External Facing Services",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V12.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V12"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V12.2.1",
+                "class": "asvs-control",
+                "title": "V12.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V12.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V12"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V12.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that TLS is used for all connectivity between a client and external facing, HTTP-based services, and does not fall back to insecure or unencrypted communications."
+                  },
+                  {
+                    "id": "ASVS-V12.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V12 — Secure Communication\n\nV12.2 — HTTPS Communication with External Facing Services"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V12.2.2",
+                "class": "asvs-control",
+                "title": "V12.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V12.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V12"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V12.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that external facing services use publicly trusted TLS certificates."
+                  },
+                  {
+                    "id": "ASVS-V12.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V12 — Secure Communication\n\nV12.2 — HTTPS Communication with External Facing Services"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V13",
+        "class": "family",
+        "title": "Configuration",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V13"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V13"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V13.4",
+            "class": "asvs-group",
+            "title": "Unintended Information Leakage",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V13.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V13"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V13.4.1",
+                "class": "asvs-control",
+                "title": "V13.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V13.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V13"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V13.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application is deployed either without any source control metadata, including the .git or .svn folders, or in a way that these folders are inaccessible both externally and to the application itself."
+                  },
+                  {
+                    "id": "ASVS-V13.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V13 — Configuration\n\nV13.4 — Unintended Information Leakage"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V14",
+        "class": "family",
+        "title": "Data Protection",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V14"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V14"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V14.2",
+            "class": "asvs-group",
+            "title": "General Data Protection",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V14.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V14"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V14.2.1",
+                "class": "asvs-control",
+                "title": "V14.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V14.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V14"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V14.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that sensitive data is only sent to the server in the HTTP message body or header fields, and that the URL and query string do not contain sensitive information, such as an API key or session token."
+                  },
+                  {
+                    "id": "ASVS-V14.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V14 — Data Protection\n\nV14.2 — General Data Protection"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V14.3",
+            "class": "asvs-group",
+            "title": "Client-side Data Protection",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V14.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V14"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V14.3.1",
+                "class": "asvs-control",
+                "title": "V14.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V14.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V14"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V14.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that authenticated data is cleared from client storage, such as the browser DOM, after the client or session is terminated. The 'Clear-Site-Data' HTTP response header field may be able to help with this but the client-side should also be able to clear up if the server connection is not available when the session is terminated."
+                  },
+                  {
+                    "id": "ASVS-V14.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V14 — Data Protection\n\nV14.3 — Client-side Data Protection"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V15",
+        "class": "family",
+        "title": "Secure Coding and Architecture",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V15"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V15"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V15.1",
+            "class": "asvs-group",
+            "title": "Secure Coding and Architecture Documentation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V15.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V15"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V15.1.1",
+                "class": "asvs-control",
+                "title": "V15.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V15.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V15"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V15.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that application documentation defines risk based remediation time frames for 3rd party component versions with vulnerabilities and for updating libraries in general, to minimize the risk from these components."
+                  },
+                  {
+                    "id": "ASVS-V15.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V15 — Secure Coding and Architecture\n\nV15.1 — Secure Coding and Architecture Documentation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V15.2",
+            "class": "asvs-group",
+            "title": "Security Architecture and Dependencies",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V15.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V15"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V15.2.1",
+                "class": "asvs-control",
+                "title": "V15.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V15.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V15"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V15.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application only contains components which have not breached the documented update and remediation time frames."
+                  },
+                  {
+                    "id": "ASVS-V15.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V15 — Secure Coding and Architecture\n\nV15.2 — Security Architecture and Dependencies"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V15.3",
+            "class": "asvs-group",
+            "title": "Defensive Coding",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V15.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V15"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V15.3.1",
+                "class": "asvs-control",
+                "title": "V15.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V15.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V15"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V15.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application only returns the required subset of fields from a data object. For example, it should not return an entire data object, as some individual fields should not be accessible to users."
+                  },
+                  {
+                    "id": "ASVS-V15.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V15 — Secure Coding and Architecture\n\nV15.3 — Defensive Coding"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V2",
+        "class": "family",
+        "title": "Validation and Business Logic",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V2"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V2"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V2.1",
+            "class": "asvs-group",
+            "title": "Validation and Business Logic Documentation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V2.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V2.1.1",
+                "class": "asvs-control",
+                "title": "V2.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V2.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V2"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V2.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application's documentation defines input validation rules for how to check the validity of data items against an expected structure. This could be common data formats such as credit card numbers, email addresses, telephone numbers, or it could be an internal data format."
+                  },
+                  {
+                    "id": "ASVS-V2.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V2 — Validation and Business Logic\n\nV2.1 — Validation and Business Logic Documentation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V2.2",
+            "class": "asvs-group",
+            "title": "Input Validation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V2.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V2.2.1",
+                "class": "asvs-control",
+                "title": "V2.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V2.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V2"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V2.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that input is validated to enforce business or functional expectations for that input. This should either use positive validation against an allow list of values, patterns, and ranges, or be based on comparing the input to an expected structure and logical limits according to predefined rules. For L1, this can focus on input which is used to make specific business or security decisions. For L2 and up, this should apply to all input."
+                  },
+                  {
+                    "id": "ASVS-V2.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V2 — Validation and Business Logic\n\nV2.2 — Input Validation"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V2.2.2",
+                "class": "asvs-control",
+                "title": "V2.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V2.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V2"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V2.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application is designed to enforce input validation at a trusted service layer. While client-side validation improves usability and should be encouraged, it must not be relied upon as a security control."
+                  },
+                  {
+                    "id": "ASVS-V2.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V2 — Validation and Business Logic\n\nV2.2 — Input Validation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V2.3",
+            "class": "asvs-group",
+            "title": "Business Logic Security",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V2.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V2.3.1",
+                "class": "asvs-control",
+                "title": "V2.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V2.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V2"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V2.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application will only process business logic flows for the same user in the expected sequential step order and without skipping steps."
+                  },
+                  {
+                    "id": "ASVS-V2.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V2 — Validation and Business Logic\n\nV2.3 — Business Logic Security"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V3",
+        "class": "family",
+        "title": "Web Frontend Security",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V3"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V3"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V3.2",
+            "class": "asvs-group",
+            "title": "Unintended Content Interpretation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V3.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V3.2.1",
+                "class": "asvs-control",
+                "title": "V3.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that security controls are in place to prevent browsers from rendering content or functionality in HTTP responses in an incorrect context (e.g., when an API, a user-uploaded file or other resource is requested directly). Possible controls could include: not serving the content unless HTTP request header fields (such as Sec-Fetch-\\*) indicate it is the correct context, using the sandbox directive of the Content-Security-Policy header field or using the attachment disposition type in the Content-Disposition header field."
+                  },
+                  {
+                    "id": "ASVS-V3.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.2 — Unintended Content Interpretation"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V3.2.2",
+                "class": "asvs-control",
+                "title": "V3.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that content intended to be displayed as text, rather than rendered as HTML, is handled using safe rendering functions (such as createTextNode or textContent) to prevent unintended execution of content such as HTML or JavaScript."
+                  },
+                  {
+                    "id": "ASVS-V3.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.2 — Unintended Content Interpretation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V3.3",
+            "class": "asvs-group",
+            "title": "Cookie Setup",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V3.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V3.3.1",
+                "class": "asvs-control",
+                "title": "V3.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that cookies have the 'Secure' attribute set, and if the '\\__Host-' prefix is not used for the cookie name, the '__Secure-' prefix must be used for the cookie name."
+                  },
+                  {
+                    "id": "ASVS-V3.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.3 — Cookie Setup"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V3.4",
+            "class": "asvs-group",
+            "title": "Browser Security Mechanism Headers",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V3.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V3.4.1",
+                "class": "asvs-control",
+                "title": "V3.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that a Strict-Transport-Security header field is included on all responses to enforce an HTTP Strict Transport Security (HSTS) policy. A maximum age of at least 1 year must be defined, and for L2 and up, the policy must apply to all subdomains as well."
+                  },
+                  {
+                    "id": "ASVS-V3.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.4 — Browser Security Mechanism Headers"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V3.4.2",
+                "class": "asvs-control",
+                "title": "V3.4.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.4.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.4.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the Cross-Origin Resource Sharing (CORS) Access-Control-Allow-Origin header field is a fixed value by the application, or if the Origin HTTP request header field value is used, it is validated against an allowlist of trusted origins. When 'Access-Control-Allow-Origin: *' needs to be used, verify that the response does not include any sensitive information."
+                  },
+                  {
+                    "id": "ASVS-V3.4.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.4 — Browser Security Mechanism Headers"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V3.5",
+            "class": "asvs-group",
+            "title": "Browser Origin Separation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V3.5"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V3.5.1",
+                "class": "asvs-control",
+                "title": "V3.5.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.5.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.5.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that, if the application does not rely on the CORS preflight mechanism to prevent disallowed cross-origin requests to use sensitive functionality, these requests are validated to ensure they originate from the application itself. This may be done by using and validating anti-forgery tokens or requiring extra HTTP header fields that are not CORS-safelisted request-header fields. This is to defend against browser-based request forgery attacks, commonly known as cross-site request forgery (CSRF)."
+                  },
+                  {
+                    "id": "ASVS-V3.5.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.5 — Browser Origin Separation"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V3.5.2",
+                "class": "asvs-control",
+                "title": "V3.5.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.5.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.5.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that, if the application relies on the CORS preflight mechanism to prevent disallowed cross-origin use of sensitive functionality, it is not possible to call the functionality with a request which does not trigger a CORS-preflight request. This may require checking the values of the 'Origin' and 'Content-Type' request header fields or using an extra header field that is not a CORS-safelisted header-field."
+                  },
+                  {
+                    "id": "ASVS-V3.5.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.5 — Browser Origin Separation"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V3.5.3",
+                "class": "asvs-control",
+                "title": "V3.5.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V3.5.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V3"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V3.5.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that HTTP requests to sensitive functionality use appropriate HTTP methods such as POST, PUT, PATCH, or DELETE, and not methods defined by the HTTP specification as \"safe\" such as HEAD, OPTIONS, or GET. Alternatively, strict validation of the Sec-Fetch-* request header fields can be used to ensure that the request did not originate from an inappropriate cross-origin call, a navigation request, or a resource load (such as an image source) where this is not expected."
+                  },
+                  {
+                    "id": "ASVS-V3.5.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V3 — Web Frontend Security\n\nV3.5 — Browser Origin Separation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V4",
+        "class": "family",
+        "title": "API and Web Service",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V4"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V4"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V4.1",
+            "class": "asvs-group",
+            "title": "Generic Web Service Security",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V4.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V4.1.1",
+                "class": "asvs-control",
+                "title": "V4.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V4.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V4"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V4.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that every HTTP response with a message body contains a Content-Type header field that matches the actual content of the response, including the charset parameter to specify safe character encoding (e.g., UTF-8, ISO-8859-1) according to IANA Media Types, such as \"text/\", \"/+xml\" and \"/xml\"."
+                  },
+                  {
+                    "id": "ASVS-V4.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V4 — API and Web Service\n\nV4.1 — Generic Web Service Security"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V4.4",
+            "class": "asvs-group",
+            "title": "WebSocket",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V4.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V4.4.1",
+                "class": "asvs-control",
+                "title": "V4.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V4.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V4"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V4.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that WebSocket over TLS (WSS) is used for all WebSocket connections."
+                  },
+                  {
+                    "id": "ASVS-V4.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V4 — API and Web Service\n\nV4.4 — WebSocket"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V5",
+        "class": "family",
+        "title": "File Handling",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V5"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V5"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V5.2",
+            "class": "asvs-group",
+            "title": "File Upload and Content",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V5.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V5.2.1",
+                "class": "asvs-control",
+                "title": "V5.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V5.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V5"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V5.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application will only accept files of a size which it can process without causing a loss of performance or a denial of service attack."
+                  },
+                  {
+                    "id": "ASVS-V5.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V5 — File Handling\n\nV5.2 — File Upload and Content"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V5.2.2",
+                "class": "asvs-control",
+                "title": "V5.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V5.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V5"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V5.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that when the application accepts a file, either on its own or within an archive such as a zip file, it checks if the file extension matches an expected file extension and validates that the contents correspond to the type represented by the extension. This includes, but is not limited to, checking the initial 'magic bytes', performing image re-writing, and using specialized libraries for file content validation. For L1, this can focus just on files which are used to make specific business or security decisions. For L2 and up, this must apply to all files being accepted."
+                  },
+                  {
+                    "id": "ASVS-V5.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V5 — File Handling\n\nV5.2 — File Upload and Content"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V5.3",
+            "class": "asvs-group",
+            "title": "File Storage",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V5.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V5.3.1",
+                "class": "asvs-control",
+                "title": "V5.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V5.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V5"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V5.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that files uploaded or generated by untrusted input and stored in a public folder, are not executed as server-side program code when accessed directly with an HTTP request."
+                  },
+                  {
+                    "id": "ASVS-V5.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V5 — File Handling\n\nV5.3 — File Storage"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V5.3.2",
+                "class": "asvs-control",
+                "title": "V5.3.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V5.3.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V5"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V5.3.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that when the application creates file paths for file operations, instead of user-submitted filenames, it uses internally generated or trusted data, or if user-submitted filenames or file metadata must be used, strict validation and sanitization must be applied. This is to protect against path traversal, local or remote file inclusion (LFI, RFI), and server-side request forgery (SSRF) attacks."
+                  },
+                  {
+                    "id": "ASVS-V5.3.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V5 — File Handling\n\nV5.3 — File Storage"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V6",
+        "class": "family",
+        "title": "Authentication",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V6"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V6"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V6.1",
+            "class": "asvs-group",
+            "title": "Authentication Documentation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V6.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V6.1.1",
+                "class": "asvs-control",
+                "title": "V6.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that application documentation defines how controls such as rate limiting, anti-automation, and adaptive response, are used to defend against attacks such as credential stuffing and password brute force. The documentation must make clear how these controls are configured and prevent malicious account lockout."
+                  },
+                  {
+                    "id": "ASVS-V6.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.1 — Authentication Documentation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V6.2",
+            "class": "asvs-group",
+            "title": "Password Security",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V6.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V6.2.1",
+                "class": "asvs-control",
+                "title": "V6.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that user set passwords are at least 8 characters in length although a minimum of 15 characters is strongly recommended."
+                  },
+                  {
+                    "id": "ASVS-V6.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.2",
+                "class": "asvs-control",
+                "title": "V6.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that users can change their password."
+                  },
+                  {
+                    "id": "ASVS-V6.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.3",
+                "class": "asvs-control",
+                "title": "V6.2.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that password change functionality requires the user's current and new password."
+                  },
+                  {
+                    "id": "ASVS-V6.2.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.4",
+                "class": "asvs-control",
+                "title": "V6.2.4",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.4"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.4-statement",
+                    "name": "statement",
+                    "prose": "Verify that passwords submitted during account registration or password change are checked against an available set of, at least, the top 3000 passwords which match the application's password policy, e.g. minimum length."
+                  },
+                  {
+                    "id": "ASVS-V6.2.4-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.5",
+                "class": "asvs-control",
+                "title": "V6.2.5",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.5"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.5-statement",
+                    "name": "statement",
+                    "prose": "Verify that passwords of any composition can be used, without rules limiting the type of characters permitted. There must be no requirement for a minimum number of upper or lower case characters, numbers, or special characters."
+                  },
+                  {
+                    "id": "ASVS-V6.2.5-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.6",
+                "class": "asvs-control",
+                "title": "V6.2.6",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.6"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.6-statement",
+                    "name": "statement",
+                    "prose": "Verify that password input fields use type=password to mask the entry. Applications may allow the user to temporarily view the entire masked password, or the last typed character of the password."
+                  },
+                  {
+                    "id": "ASVS-V6.2.6-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.7",
+                "class": "asvs-control",
+                "title": "V6.2.7",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.7"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.7-statement",
+                    "name": "statement",
+                    "prose": "Verify that \"paste\" functionality, browser password helpers, and external password managers are permitted."
+                  },
+                  {
+                    "id": "ASVS-V6.2.7-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.2.8",
+                "class": "asvs-control",
+                "title": "V6.2.8",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.2.8"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.2.8-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application verifies the user's password exactly as received from the user, without any modifications such as truncation or case transformation."
+                  },
+                  {
+                    "id": "ASVS-V6.2.8-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.2 — Password Security"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V6.3",
+            "class": "asvs-group",
+            "title": "General Authentication Security",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V6.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V6.3.1",
+                "class": "asvs-control",
+                "title": "V6.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that controls to prevent attacks such as credential stuffing and password brute force are implemented according to the application's security documentation."
+                  },
+                  {
+                    "id": "ASVS-V6.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.3 — General Authentication Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.3.2",
+                "class": "asvs-control",
+                "title": "V6.3.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.3.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.3.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that default user accounts (e.g., \"root\", \"admin\", or \"sa\") are not present in the application or are disabled."
+                  },
+                  {
+                    "id": "ASVS-V6.3.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.3 — General Authentication Security"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V6.4",
+            "class": "asvs-group",
+            "title": "Authentication Factor Lifecycle and Recovery",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V6.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V6.4.1",
+                "class": "asvs-control",
+                "title": "V6.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that system generated initial passwords or activation codes are securely randomly generated, follow the existing password policy, and expire after a short period of time or after they are initially used. These initial secrets must not be permitted to become the long term password."
+                  },
+                  {
+                    "id": "ASVS-V6.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.4 — Authentication Factor Lifecycle and Recovery"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V6.4.2",
+                "class": "asvs-control",
+                "title": "V6.4.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V6.4.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V6"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V6.4.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that password hints or knowledge-based authentication (so-called \"secret questions\") are not present."
+                  },
+                  {
+                    "id": "ASVS-V6.4.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V6 — Authentication\n\nV6.4 — Authentication Factor Lifecycle and Recovery"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V7",
+        "class": "family",
+        "title": "Session Management",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V7"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V7"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V7.2",
+            "class": "asvs-group",
+            "title": "Fundamental Session Management Security",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V7.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V7"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V7.2.1",
+                "class": "asvs-control",
+                "title": "V7.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application performs all session token verification using a trusted, backend service."
+                  },
+                  {
+                    "id": "ASVS-V7.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.2 — Fundamental Session Management Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V7.2.2",
+                "class": "asvs-control",
+                "title": "V7.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application uses either self-contained or reference tokens that are dynamically generated for session management, i.e. not using static API secrets and keys."
+                  },
+                  {
+                    "id": "ASVS-V7.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.2 — Fundamental Session Management Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V7.2.3",
+                "class": "asvs-control",
+                "title": "V7.2.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.2.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.2.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that if reference tokens are used to represent user sessions, they are unique and generated using a cryptographically secure pseudo-random number generator (CSPRNG) and possess at least 128 bits of entropy."
+                  },
+                  {
+                    "id": "ASVS-V7.2.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.2 — Fundamental Session Management Security"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V7.2.4",
+                "class": "asvs-control",
+                "title": "V7.2.4",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.2.4"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.2.4-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application generates a new session token on user authentication, including re-authentication, and terminates the current session token."
+                  },
+                  {
+                    "id": "ASVS-V7.2.4-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.2 — Fundamental Session Management Security"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V7.4",
+            "class": "asvs-group",
+            "title": "Session Termination",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V7.4"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V7"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V7.4.1",
+                "class": "asvs-control",
+                "title": "V7.4.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.4.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.4.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that when session termination is triggered (such as logout or expiration), the application disallows any further use of the session. For reference tokens or stateful sessions, this means invalidating the session data at the application backend. Applications using self-contained tokens will need a solution such as maintaining a list of terminated tokens, disallowing tokens produced before a per-user date and time or rotating a per-user signing key."
+                  },
+                  {
+                    "id": "ASVS-V7.4.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.4 — Session Termination"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V7.4.2",
+                "class": "asvs-control",
+                "title": "V7.4.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V7.4.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V7"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V7.4.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application terminates all active sessions when a user account is disabled or deleted (such as an employee leaving the company)."
+                  },
+                  {
+                    "id": "ASVS-V7.4.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V7 — Session Management\n\nV7.4 — Session Termination"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V8",
+        "class": "family",
+        "title": "Authorization",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V8"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V8"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V8.1",
+            "class": "asvs-group",
+            "title": "Authorization Documentation",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V8.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V8"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V8.1.1",
+                "class": "asvs-control",
+                "title": "V8.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V8.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V8"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V8.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that authorization documentation defines rules for restricting function-level and data-specific access based on consumer permissions and resource attributes."
+                  },
+                  {
+                    "id": "ASVS-V8.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V8 — Authorization\n\nV8.1 — Authorization Documentation"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V8.2",
+            "class": "asvs-group",
+            "title": "General Authorization Design",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V8.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V8"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V8.2.1",
+                "class": "asvs-control",
+                "title": "V8.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V8.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V8"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V8.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application ensures that function-level access is restricted to consumers with explicit permissions."
+                  },
+                  {
+                    "id": "ASVS-V8.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V8 — Authorization\n\nV8.2 — General Authorization Design"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V8.2.2",
+                "class": "asvs-control",
+                "title": "V8.2.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V8.2.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V8"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V8.2.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application ensures that data-specific access is restricted to consumers with explicit permissions to specific data items to mitigate insecure direct object reference (IDOR) and broken object level authorization (BOLA)."
+                  },
+                  {
+                    "id": "ASVS-V8.2.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V8 — Authorization\n\nV8.2 — General Authorization Design"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V8.3",
+            "class": "asvs-group",
+            "title": "Operation Level Authorization",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V8.3"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V8"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V8.3.1",
+                "class": "asvs-control",
+                "title": "V8.3.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V8.3.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V8"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V8.3.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that the application enforces authorization rules at a trusted service layer and doesn't rely on controls that an untrusted consumer could manipulate, such as client-side JavaScript."
+                  },
+                  {
+                    "id": "ASVS-V8.3.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V8 — Authorization\n\nV8.3 — Operation Level Authorization"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      },
+      {
+        "id": "asvs-V9",
+        "class": "family",
+        "title": "Self-contained Tokens",
+        "props": [
+          {
+            "name": "asvs-shortcode",
+            "value": "V9"
+          },
+          {
+            "name": "asvs-chapter-id",
+            "value": "V9"
+          }
+        ],
+        "controls": [],
+        "groups": [
+          {
+            "id": "asvs-V9.1",
+            "class": "asvs-group",
+            "title": "Token source and integrity",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V9.1"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V9"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V9.1.1",
+                "class": "asvs-control",
+                "title": "V9.1.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V9.1.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V9"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V9.1.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that self-contained tokens are validated using their digital signature or MAC to protect against tampering before accepting the token's contents."
+                  },
+                  {
+                    "id": "ASVS-V9.1.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V9 — Self-contained Tokens\n\nV9.1 — Token source and integrity"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V9.1.2",
+                "class": "asvs-control",
+                "title": "V9.1.2",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V9.1.2"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V9"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V9.1.2-statement",
+                    "name": "statement",
+                    "prose": "Verify that only algorithms on an allowlist can be used to create and verify self-contained tokens, for a given context. The allowlist must include the permitted algorithms, ideally only either symmetric or asymmetric algorithms, and must not include the 'None' algorithm. If both symmetric and asymmetric must be supported, additional controls will be needed to prevent key confusion."
+                  },
+                  {
+                    "id": "ASVS-V9.1.2-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V9 — Self-contained Tokens\n\nV9.1 — Token source and integrity"
+                  }
+                ]
+              },
+              {
+                "id": "ASVS-V9.1.3",
+                "class": "asvs-control",
+                "title": "V9.1.3",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V9.1.3"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V9"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V9.1.3-statement",
+                    "name": "statement",
+                    "prose": "Verify that key material that is used to validate self-contained tokens is from trusted pre-configured sources for the token issuer, preventing attackers from specifying untrusted sources and keys. For JWTs and other JWS structures, headers such as 'jku', 'x5u', and 'jwk' must be validated against an allowlist of trusted sources."
+                  },
+                  {
+                    "id": "ASVS-V9.1.3-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V9 — Self-contained Tokens\n\nV9.1 — Token source and integrity"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          },
+          {
+            "id": "asvs-V9.2",
+            "class": "asvs-group",
+            "title": "Token content",
+            "props": [
+              {
+                "name": "asvs-shortcode",
+                "value": "V9.2"
+              },
+              {
+                "name": "asvs-chapter-id",
+                "value": "V9"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ASVS-V9.2.1",
+                "class": "asvs-control",
+                "title": "V9.2.1",
+                "props": [
+                  {
+                    "name": "label",
+                    "value": "V9.2.1"
+                  },
+                  {
+                    "name": "asvs-chapter-id",
+                    "value": "V9"
+                  },
+                  {
+                    "name": "asvs-level",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-level-logic",
+                    "value": "inverted"
+                  },
+                  {
+                    "name": "asvs-included-levels-filter",
+                    "value": "1"
+                  },
+                  {
+                    "name": "asvs-l1",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l2",
+                    "value": "true"
+                  },
+                  {
+                    "name": "asvs-l3",
+                    "value": "true"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ASVS-V9.2.1-statement",
+                    "name": "statement",
+                    "prose": "Verify that, if a validity time span is present in the token data, the token and its content are accepted only if the verification time is within this validity time span. For example, for JWTs, the claims 'nbf' and 'exp' must be verified."
+                  },
+                  {
+                    "id": "ASVS-V9.2.1-context",
+                    "name": "guidance",
+                    "title": "Hierarchy context",
+                    "prose": "V9 — Self-contained Tokens\n\nV9.2 — Token content"
+                  }
+                ]
+              }
+            ],
+            "groups": []
+          }
+        ]
+      }
+    ]
+  }
+}
