@@ -1,20 +1,19 @@
 services:
   api:
-    build:
-      context: ../../api
-      args:
-        API_VERSION: ${CCF_API_VERSION:-0.4.10}
-    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.4.10}
+    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.5.1}
     ports:
       - 8080:8080
     volumes:
       - ../oscal-content:/oscal-content
       - ../demo-data:/demo-data
+      - ./sso.yaml:/sso.yaml
     networks:
       - continuous-compliance
+    env_file: ../.env
     environment:
       CCF_ENVIRONMENT: local
       CCF_DB_DEBUG: 0
+      CCF_SSO_CONFIG: /sso.yaml
       APP_PORT: 8080
       CCF_DB_DRIVER: postgres
       CCF_DB_CONNECTION: host=postgres user=postgres password=postgres dbname=ccf port=5432 sslmode=disable

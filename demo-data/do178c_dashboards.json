@@ -1,512 +1,582 @@
 [
-  {
-    "name": "Configuration File Exists",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_exists"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/CONFIGURATION.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C01"
-      }
-    ]
-  },
-  {
-    "name": "Configuration File Digest matches",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_digest"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/CONFIGURATION.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C01"
-      }
-    ]
-  },
-  {
-    "name": "Configuration File is Attested",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_signer"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/CONFIGURATION.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C01"
-      }
-    ]
-  },
-  {
-    "name": "Releases are Recent",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.change_control_release_recency"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C02"
-      }
-    ]
-  },
-  {
-    "name": "Releases follow SemVer",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.change_control_release_semver"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C02"
-      }
-    ]
-  },
-  {
-    "name": "Releases reference tracked work",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.change_control_release_notes_reference_issue"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C02"
-      }
-    ]
-  },
-  {
-    "name": "Repositories Have Change Notes",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.change_control_release_notes_exist"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.ConfigMgmt.C02"
-      }
-    ]
-  },
-  {
-    "name": "Trace file exists",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_exists"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C01"
-      }
-    ]
-  },
-  {
-    "name": "Trace File Is Signed",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_signer"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C01"
-      }
-    ]
-  },
-  {
-    "name": "Trace File Digest Matches",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_digest"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C01"
-      }
-    ]
-  },
-  {
-    "name": "Workflows are Running",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.workflow_health"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C01"
-      }
-    ]
-  },
-  {
-    "name": "SARIF report is fine",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.sarif_errors"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C02"
-      }
-    ]
-  },
-  {
-    "name": "Plan File exists",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_exists"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/PLAN.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Planning.C01"
-      }
-    ]
-  },
-  {
-    "name": "CI file is signed",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_signer"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/.github/workflows/ci.yml"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C02"
-      }
-    ]
-  },
-  {
-    "name": "CI File exists",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_exists"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/.github/workflows/ci.yml"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C02"
-      }
-    ]
-  },
-  {
-    "name": "Trace file Exists",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_exists"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C01"
-      }
-    ]
-  },
-  {
-    "name": "CTRF Reports pass",
-    "filter": {
-      "scope": {
-        "condition": {
-          "label": "_policy",
-          "operator": "=",
-          "value": "compliance_framework.ctrf_errors"
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C01"
-      }
-    ]
-  },
-  {
-    "name": "CI Digest matches",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_digest"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/.github/workflows/ci.yml"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Verification.C02"
-      }
-    ]
-  },
-  {
-    "name": "Linter Config File is Signed",
-    "filter": {
-      "scope": {
-        "query": {
-          "operator": "and",
-          "scopes": [
-            {
-              "condition": {
-                "label": "_policy",
-                "operator": "=",
-                "value": "compliance_framework.critical_file_attestation_signer"
-              }
-            },
-            {
-              "condition": {
-                "label": "file",
-                "operator": "=",
-                "value": "file:///github/workspace/.golangci.yml"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "controls": [
-      {
-        "catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
-        "id": "DO178C.Development.C02"
-      }
-    ]
-  }
+	{
+		"name": "Configuration File Exists",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_exists"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/CONFIGURATION.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C01"
+			}
+		]
+	},
+	{
+		"name": "Configuration File Digest matches",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_digest"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/CONFIGURATION.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C01"
+			}
+		]
+	},
+	{
+		"name": "Configuration File is Attested",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_signer"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/CONFIGURATION.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C01"
+			}
+		]
+	},
+	{
+		"name": "Releases are Recent",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.change_control_release_recency"
+							}
+						},
+						{
+							"condition": {
+								"label": "repository",
+								"operator": "=",
+								"value": "todo-app"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C02"
+			}
+		]
+	},
+	{
+		"name": "Releases follow SemVer",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.change_control_release_semver"
+							}
+						},
+						{
+							"condition": {
+								"label": "repository",
+								"operator": "=",
+								"value": "todo-app"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C02"
+			}
+		]
+	},
+	{
+		"name": "Releases reference tracked work",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.change_control_release_notes_reference_issue"
+							}
+						},
+						{
+							"condition": {
+								"label": "repository",
+								"operator": "=",
+								"value": "todo-app"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C02"
+			}
+		]
+	},
+	{
+		"name": "Repositories Have Change Notes",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.change_control_release_notes_exist"
+							}
+						},
+						{
+							"condition": {
+								"label": "repository",
+								"operator": "=",
+								"value": "todo-app"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.ConfigMgmt.C02"
+			}
+		]
+	},
+	{
+		"name": "Trace file exists",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_exists"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C01"
+			}
+		]
+	},
+	{
+		"name": "Trace File Is Signed",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_signer"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C01"
+			}
+		]
+	},
+	{
+		"name": "Trace File Digest Matches",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_digest"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C01"
+			}
+		]
+	},
+	{
+		"name": "Workflows are Running",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.workflow_health"
+							}
+						},
+						{
+							"condition": {
+								"label": "repository",
+								"operator": "=",
+								"value": "todo-app"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C01"
+			}
+		]
+	},
+	{
+		"name": "SARIF report is fine",
+		"filter": {
+			"scope": {
+				"condition": {
+					"label": "_policy",
+					"operator": "=",
+					"value": "compliance_framework.sarif_errors"
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C02"
+			}
+		]
+	},
+	{
+		"name": "Plan File exists",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_exists"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/PLAN.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Planning.C01"
+			}
+		]
+	},
+	{
+		"name": "CI file is signed",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_signer"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/.github/workflows/ci.yml"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Verification.C02"
+			}
+		]
+	},
+	{
+		"name": "CI File exists",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_exists"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/.github/workflows/ci.yml"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Verification.C02"
+			}
+		]
+	},
+	{
+		"name": "Trace file Exists",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_exists"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/TEST_REQUIREMENT_TRACE.md"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Verification.C01"
+			}
+		]
+	},
+	{
+		"name": "CTRF Reports pass",
+		"filter": {
+			"scope": {
+				"condition": {
+					"label": "_policy",
+					"operator": "=",
+					"value": "compliance_framework.ctrf_errors"
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Verification.C01"
+			}
+		]
+	},
+	{
+		"name": "CI Digest matches",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_digest"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/.github/workflows/ci.yml"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Verification.C02"
+			}
+		]
+	},
+	{
+		"name": "Linter Config File is Signed",
+		"filter": {
+			"scope": {
+				"query": {
+					"operator": "and",
+					"scopes": [
+						{
+							"condition": {
+								"label": "_policy",
+								"operator": "=",
+								"value": "compliance_framework.critical_file_attestation_signer"
+							}
+						},
+						{
+							"condition": {
+								"label": "file",
+								"operator": "=",
+								"value": "file:///github/workspace/.golangci.yml"
+							}
+						}
+					]
+				}
+			}
+		},
+		"controls": [
+			{
+				"catalog_id": "c2732f9f-f254-4d4a-ad53-e3aad9c70389",
+				"id": "DO178C.Development.C02"
+			}
+		]
+	}
 ]
