@@ -1,0 +1,18 @@
+# Email Configuration for CCF
+# Environment variables can be used with ${VAR_NAME} syntax
+
+enabled: true
+provider: "smtp"
+providers:
+  smtp:
+    name: SMTP
+    provider: "smtp"
+    enabled: true
+    host: "smtp4dev"
+    port: 25
+    username: "testuser"
+    password: "testpass"
+    from: "noreply@compliance-framework.local"
+    from_name: "Compliance Framework"
+    use_ssl: false
+    use_tls: true

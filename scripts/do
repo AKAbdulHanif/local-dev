@@ -1,9 +1,16 @@
 #!/bin/bash
 
-cd "$(dirname "$0")/../compose" || exit 1
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CERT_SCRIPT="${SCRIPT_DIR}/generate-smtp4dev-certs.sh"
+cd "${SCRIPT_DIR}/../compose" || exit 1
 COMPOSE_COMMAND="${COMPOSE_COMMAND:-podman-compose}"
 
+ensure_smtp_certs() {
+    "${CERT_SCRIPT}"
+}
+
 start_common() {
+    ensure_smtp_certs
     ${COMPOSE_COMMAND} -f common.yml -f ui.yml up --remove-orphans -d
 }
 
@@ -12,6 +19,7 @@ stop_common() {
 }
 
 start_api() {
+    ensure_smtp_certs
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml up --remove-orphans -d
 }
 
@@ -20,14 +28,16 @@ stop_api() {
 }
 
 start_all() {
+    ensure_smtp_certs
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
 stop_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f smtp4dev.yml down
 }
 
 start_aws_and_free() {
+    ensure_smtp_certs
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
@@ -36,6 +46,7 @@ stop_aws_and_free() {
 }
 
 start_free() {
+    ensure_smtp_certs
     ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml up --remove-orphans -d
 }
 
@@ -44,28 +55,30 @@ stop_free() {
 }
 
 start_todo() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml up --remove-orphans -d
+    ensure_smtp_certs
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml -f smtp4dev.yml up --remove-orphans -d
 }
 
 stop_todo() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml down
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-todo.yml -f smtp4dev.yml down
 }
 
 pull() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml pull
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f smtp4dev.yml pull
 }
 
 destroy_all() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml down -v
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f demo-agents-todo.yml -f smtp4dev.yml down -v
 }
 
 build() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml build
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f smtp4dev.yml build
 }
 
 # Run is the default function. No need to call its name.
 run() {
-    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml "$@"
+    ensure_smtp_certs
+    ${COMPOSE_COMMAND} -f common.yml -f api.yml -f ui.yml -f demo-agents-aws.yml -f demo-agents-azure.yml -f demo-agents-github.yml -f demo-agents-ubuntu.yml -f smtp4dev.yml "$@"
 }
 
 # Check if the function exists

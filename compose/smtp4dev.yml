@@ -1,0 +1,21 @@
+services:
+  smtp4dev:
+    image: rnwood/smtp4dev:latest
+    ports:
+      - "3000:80"    # Web UI
+      - "2525:25"    # SMTP port
+    networks:
+      - continuous-compliance
+    environment:
+      - ServerOptions__HostName=smtp4dev
+      - ServerOptions__Port=25
+      - ServerOptions__AllowRemoteConnections=true
+      - ServerOptions__TlsMode=StartTls
+      - ServerOptions__TlsCertificate=/certs/smtp4dev.pem
+      - ServerOptions__TlsCertificatePrivateKey=/certs/smtp4dev.key
+    volumes:
+      - smtp4dev-data:/smtp4dev/data
+      - ./certs:/certs:ro
+
+volumes:
+  smtp4dev-data:

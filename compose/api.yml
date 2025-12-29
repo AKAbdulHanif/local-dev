@@ -1,12 +1,14 @@
 services:
   api:
-    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.5.1}
+    image: ${CCF_API_IMAGE:-ghcr.io/compliance-framework/api:0.6.0}
     ports:
       - 8080:8080
     volumes:
       - ../oscal-content:/oscal-content
       - ../demo-data:/demo-data
       - ./sso.yaml:/sso.yaml
+      - ./email.yaml:/email.yaml
+      - ./certs:/certs:ro
     networks:
       - continuous-compliance
     env_file: ../.env
@@ -14,10 +16,12 @@ services:
       CCF_ENVIRONMENT: local
       CCF_DB_DEBUG: 0
       CCF_SSO_CONFIG: /sso.yaml
+      CCF_EMAIL_CONFIG: /email.yaml
       APP_PORT: 8080
       CCF_DB_DRIVER: postgres
       CCF_DB_CONNECTION: host=postgres user=postgres password=postgres dbname=ccf port=5432 sslmode=disable
       CCF_API_ALLOWED_ORIGINS: http://localhost:3000,http://localhost:8000
+      SSL_CERT_DIR: /certs
 
 volumes:
   oscal-content:
